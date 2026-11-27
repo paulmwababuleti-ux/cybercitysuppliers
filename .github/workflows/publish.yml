@@ -1,21 +1,40 @@
 name: Publish website
+
+# Runs when any website*.zip is uploaded, or when you press "Run workflow".
 on:
   push:
-    paths: ['website.zip']
+    branches: [main]
+    paths: ['website*.zip']
   workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
-  unpack:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack the website
-        run: unzip -o website.zip -d .
-      - name: Save the unpacked files
+        with:
+          fetch-depth: 0
+
+      - name: Unpack the newest website zip
         run: |
-          git config user.name "CCS website bot"
-          git config user.email "actions@users.noreply.github.com"
+          shopt -s nullglob
+          zips=(website*.zip)
+          if [ ${#zips[@]} -eq 0 ]; then echo "No website zip found - nothing to do."; exit 0; fi
+          newest=""; best=0
+          for z in "${zips[@]}"; do t=$(git log -1 --format=%ct -- "$z"); if [ "${t:-0}" -ge "$best" ]; then best=${t:-0}; newest="$z"; fi; done
+          echo "Publishing: $newest"
+          unzip -o "$newest" -d .
+          git rm -q --cached -- website*.zip || true
+          rm -f -- website*.zip
+
+      - name: Save and publish
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
           git add -A
-          git commit -m "Publish website" || echo "Nothing new to publish"
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git commit -m "Publish website"
           git push
