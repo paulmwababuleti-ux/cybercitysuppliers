@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cyber City Suppliers — Software that runs Zambian businesses</title>
+<meta name="description" content="Cyber City Suppliers builds business systems, apps and websites for Zambian businesses. Home of CCS POS — point of sale, stock and expiry control for pharmacies, agro-dealers and shops.">
+<meta property="og:title" content="Cyber City Suppliers — Software that runs Zambian businesses">
+<meta property="og:description" content="Home of CCS POS. Stop losing money to expiry, theft and empty shelves.">
+<meta property="og:image" content="/assets/img/dashboard.webp">
+<meta name="theme-color" content="#07224A">
+<link rel="icon" href="/assets/img/cyber-city-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.hero{position:relative;isolation:isolate;padding:clamp(48px,8vw,96px) 0 clamp(64px,9vw,120px)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--green-d),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin:22px 0 32px}
+.hero .trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;color:var(--ink-2);font-size:14.5px}
+.hero .trust span{display:inline-flex;align-items:center;gap:8px}
+.hero .trust svg{width:18px;height:18px;color:var(--green-d)}
+.stage{position:relative;aspect-ratio:1;max-width:480px;justify-self:center;width:100%}
+.stage svg.rings{width:78%;position:absolute;left:11%;top:11%;filter:drop-shadow(0 30px 40px rgba(7,34,74,.15))}
+.rings .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s var(--ease) forwards}
+.rings .g{animation-delay:.5s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.rings{animation:float 9s ease-in-out 2.4s infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(-1.5deg)}}
+.chip{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow-lg);font-size:13.5px;display:flex;gap:10px;align-items:center;opacity:0;animation:pop .8s var(--ease) forwards, bob 7s ease-in-out infinite}
+.chip b{display:block;font-family:var(--display);font-size:15px;color:var(--navy)}
+.chip small{color:var(--ink-3);font-size:12px}
+.chip .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}
+.chip.c1{left:-4%;top:12%;animation-delay:1.6s,2.4s}
+.chip.c2{right:-6%;top:44%;animation-delay:2s,3s}
+.chip.c3{left:4%;bottom:6%;animation-delay:2.4s,3.6s}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes bob{50%{translate:0 -8px}}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.stage{max-width:360px;order:-1}.chip{font-size:12.5px;padding:10px 12px}.chip b{font-size:14px}}
+.feature{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center;background:linear-gradient(160deg,#f7fbf3,#f3f6fb);border:1px solid var(--line);border-radius:28px;padding:clamp(28px,5vw,56px);overflow:hidden}
+.feature ul{list-style:none;padding:0;margin:22px 0 30px;display:grid;gap:12px}
+.feature li{display:flex;gap:12px;color:var(--ink-2)}
+.feature li svg{flex:none;width:22px;height:22px;color:var(--green-d);margin-top:2px}
+.feature .shot{border-radius:16px;box-shadow:var(--shadow-lg);border:1px solid var(--line);transform:perspective(1400px) rotateY(-8deg) rotateX(3deg);transition:transform 1.2s var(--ease)}
+.feature:hover .shot{transform:perspective(1400px) rotateY(-3deg) rotateX(1deg)}
+@media (max-width:900px){.feature{grid-template-columns:1fr}.feature .shot{transform:none}}
+.steps{counter-reset:s}
+.steps .card{position:relative}
+.steps .card:before{counter-increment:s;content:counter(s);font:700 15px var(--display);color:var(--green-d);background:var(--green-l);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;margin-bottom:16px}
+.founder{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;max-width:860px;margin:0 auto}
+.founder .badge{width:96px;height:96px;border-radius:28px;background:var(--navy);display:grid;place-items:center}
+.founder .badge img{width:64px}
+.founder blockquote{margin:0;font:500 clamp(19px,2.4vw,24px)/1.5 var(--display);color:var(--navy)}
+.founder cite{display:block;margin-top:14px;font-style:normal;color:var(--ink-2);font-size:15px}
+@media (max-width:640px){.founder{grid-template-columns:1fr}}
+.supply{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;border:1px dashed #cdd6e3;border-radius:22px;padding:28px 32px}
+.band{background:var(--navy);color:#fff;border-radius:28px;padding:clamp(36px,6vw,64px);position:relative;overflow:hidden;isolation:isolate}
+.band h2{color:#fff}
+.band .lead{color:#c9d3e6;margin:14px 0 28px}
+.band:after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;border:44px solid rgba(91,185,18,.18);z-index:-1}
+</style>
+</head>
+<body>
+<div data-header></div>
+
+<main>
+<section class="hero">
+  <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div>
+      <span class="pill"><span class="dot"></span> Built in Lusaka · supported in person</span>
+      <h1 style="margin-top:20px">We build the software that <em>runs Zambian businesses.</em></h1>
+      <p class="lead">Business systems, apps and websites that stop money leaking, save your team hours, and show you every kwacha. Calm, simple, and made for how business really works here.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="/ccs-pos">See CCS POS <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="/start">Free business check</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Works offline</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Laptop, tablet &amp; phone</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>We train your team</span>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <svg class="rings" viewBox="0 0 240 240">
+        <defs><clipPath id="t3"><rect x="-393" y="-370" width="800" height="490"/></clipPath><clipPath id="b3"><rect x="-393" y="120" width="800" height="400"/></clipPath></defs>
+        <circle class="draw" pathLength="1" cx="85" cy="120" r="58" fill="none" stroke="#07224A" stroke-width="28" transform="rotate(-90 85 120)"/>
+        <path class="draw g" pathLength="1" d="M198.10 158.81A58 58 0 1 1 198.10 81.19" fill="none" stroke="#5BB912" stroke-width="28"/>
+        <g clip-path="url(#t3)"><path class="draw g" pathLength="1" d="M198.10 158.81A58 58 0 1 1 198.10 81.19" fill="none" stroke="#FFFFFF" stroke-width="37"/><path class="draw g" pathLength="1" d="M198.10 158.81A58 58 0 1 1 198.10 81.19" fill="none" stroke="#5BB912" stroke-width="28"/></g>
+        <g clip-path="url(#b3)"><circle class="draw" pathLength="1" cx="85" cy="120" r="58" fill="none" stroke="#FFFFFF" stroke-width="37" transform="rotate(-90 85 120)"/><circle class="draw" pathLength="1" cx="85" cy="120" r="58" fill="none" stroke="#07224A" stroke-width="28" transform="rotate(-90 85 120)"/></g>
+      </svg>
+      <div class="chip c1"><span class="ic" style="background:#EEF7E6;color:#3F850C"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><div><b>K1,630 today</b><small>Sales · Cairo Road</small></div></div>
+      <div class="chip c2"><span class="ic" style="background:#fff4ed;color:#c2410c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/></svg></span><div><b>4 expiring soon</b><small>Push to another outlet</small></div></div>
+      <div class="chip c3"><span class="ic" style="background:#e8eef8;color:#07224A"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><b>3 outlets, 1 screen</b><small>Admin dashboard</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="feature reveal">
+      <div>
+        <span class="eyebrow">Our #1 product</span>
+        <h2 style="margin-top:14px">CCS POS — the till, the stock and the money, under control.</h2>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Never lose stock to expiry: alerts 90, 60 and 30 days ahead.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Quick Prescribe: tap "Flu", see what's in stock, sell more.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Every outlet on one dashboard, even when the internet is off.</li>
+        </ul>
+        <div class="btns"><a class="btn btn-primary" href="/ccs-pos">Explore CCS POS</a><a class="btn btn-ghost" href="/downloads">Try it free</a></div>
+      </div>
+      <img class="shot" src="/assets/img/dashboard.webp" alt="CCS POS Admin dashboard showing sales, profit and stock across 3 outlets" width="1100" height="688" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:24px">
+  <div class="wrap">
+    <div class="center reveal"><span class="eyebrow">What we build</span><h2 style="margin-top:12px">Software made for your business, not the other way round.</h2></div>
+    <div class="grid g3" style="margin-top:44px">
+      <a class="card reveal d1" href="/ccs-pos"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Business systems</h3><p>Point of sale, stock, expiry, banking and reports for pharmacies, agro-dealers, shops, clinics and bakeries.</p></a>
+      <a class="card reveal d2" href="/start"><div class="icon navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>Custom business apps</h3><p>Loan management, bookings, records, staff and field apps, built around the way your team already works.</p></a>
+      <a class="card reveal d3" href="/start"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></div><h3>Websites that sell</h3><p>Fast, phone-first websites that capture leads and send them straight to your WhatsApp.</p></a>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="center reveal"><span class="eyebrow">How we work</span><h2 style="margin-top:12px">From first chat to running smoothly.</h2></div>
+    <div class="grid g4 steps" style="margin-top:44px">
+      <div class="card reveal d1"><h3>We listen</h3><p>A short visit or call to see where your time and money go.</p></div>
+      <div class="card reveal d2"><h3>We set it up</h3><p>Installed, your stock imported from Excel, accounts created.</p></div>
+      <div class="card reveal d3"><h3>We train your team</h3><p>Your staff sell confidently in days, not weeks.</p></div>
+      <div class="card reveal d3"><h3>We stay with you</h3><p>Support on WhatsApp and in person, all year.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="founder reveal">
+      <div class="badge"><img src="/assets/img/cyber-city-mark.svg" alt="" width="64" height="64" style="filter:brightness(0) invert(1)"></div>
+      <div>
+        <blockquote>"I spent four years in a multi-branch pharmacy, from data entry to assistant branch manager. I watched money leave through expired stock, empty shelves and missing cash. We built CCS POS to close those leaks."</blockquote>
+        <cite><b>Mwaba Buleti</b> · Founder, Cyber City Suppliers · BSc ICT (CBU)</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="supply reveal">
+      <div style="max-width:640px"><span class="eyebrow">We also supply</span><h3 style="margin-top:10px;font-size:24px">Procurement &amp; tenders</h3><p class="muted" style="margin-top:8px">Sourcing and supply of soya and agricultural commodities for businesses and tenders.</p></div>
+      <a class="btn btn-ghost" id="supplyBtn" href="#">Ask for a quote</a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="band reveal">
+      <span class="eyebrow" style="color:#9fe06a">Free · 2 minutes</span>
+      <h2 style="margin-top:12px;max-width:640px">Where is your business losing money?</h2>
+      <p class="lead">Answer a few quick questions with Max, our assistant, and get your own leak report: expiry, theft, empty shelves and weak selling, in kwacha.</p>
+      <div class="btns"><a class="btn btn-green" href="/start">Start my free check</a><a class="btn btn-ghost" href="/leak-calculator">Pharmacy leak calculator</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div data-footer></div>
+<script src="/assets/site.js"></script>
+<script>document.getElementById('supplyBtn').href = CCS.wa('Hi Cyber City, I would like a quote for supplies:');</script>
+</body>
+</html>

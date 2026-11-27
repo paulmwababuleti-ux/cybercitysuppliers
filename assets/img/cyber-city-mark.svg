@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="1024" height="1024" xmlns:c2pa="http://c2pa.org/manifest">
+  <title>Cyber City Suppliers</title>
+  
+  <defs>
+    <clipPath id="t3"><rect x="-393.0" y="-370.0" width="800" height="490"/></clipPath>
+    <clipPath id="b3"><rect x="-393.0" y="120.0" width="800" height="400"/></clipPath>
+  </defs>
+  <circle cx="85.0" cy="120.0" r="58" fill="none" stroke="#07224A" stroke-width="28"/>
+  <path d="M198.10 158.81A58 58 0 1 1 198.10 81.19" fill="none" stroke="#5BB912" stroke-width="28"/>
+  <g clip-path="url(#t3)"><path d="M198.10 158.81A58 58 0 1 1 198.10 81.19" fill="none" stroke="#FFFFFF" stroke-width="37"/><path d="M198.10 158.81A58 58 0 1 1 198.10 81.19" fill="none" stroke="#5BB912" stroke-width="28"/></g>
+  <g clip-path="url(#b3)"><circle cx="85.0" cy="120.0" r="58" fill="none" stroke="#FFFFFF" stroke-width="37"/><circle cx="85.0" cy="120.0" r="58" fill="none" stroke="#07224A" stroke-width="28"/></g>
+</svg>

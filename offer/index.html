@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>This month's CCS POS offer — Cyber City Suppliers</title>
+<meta name="description" content="CCS POS installed, your stock loaded and your staff trained. Live in 7 days, guaranteed. Only 5 new clients a month.">
+<meta name="theme-color" content="#07224A">
+<link rel="icon" href="/assets/img/cyber-city-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+body{background:var(--navy)}
+.o{max-width:760px;margin:0 auto;padding:clamp(32px,6vw,64px) 20px 60px;color:#dfe6f3;position:relative;isolation:isolate}
+.o:before{content:"";position:absolute;right:-160px;top:-60px;width:420px;height:420px;border-radius:50%;border:56px solid rgba(91,185,18,.14);z-index:-1}
+.o h1{color:#fff;font-size:clamp(34px,6vw,58px)}
+.o h1 em{font-style:normal;color:var(--green)}
+.o .lead{color:#c4cee2;margin-top:16px}
+.count{display:flex;gap:10px;margin:26px 0}
+.count div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 0;width:76px;text-align:center}
+.count b{display:block;font:700 28px var(--display);color:#fff;font-variant-numeric:tabular-nums}
+.count small{font-size:11.5px;letter-spacing:.1em;color:#9fb0cf}
+.panel{background:#fff;color:var(--ink);border-radius:24px;padding:clamp(22px,4vw,36px);margin-top:20px}
+.stack{list-style:none;padding:0;margin:16px 0;display:grid;gap:12px}
+.stack li{display:flex;gap:12px}
+.stack svg{width:22px;height:22px;color:var(--green-d);flex:none;margin-top:2px}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price b{font:700 clamp(46px,9vw,64px)/1 var(--display);color:var(--navy);letter-spacing:-.03em}
+.plans{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.plans span{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14.5px}
+.plans b{color:var(--navy)}
+.g{display:flex;gap:14px;align-items:center;background:var(--green-l);border-radius:16px;padding:16px;margin-top:18px;color:#24510a}
+.g svg{width:36px;height:36px;color:var(--green-d);flex:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:560px){.two{grid-template-columns:1fr}}
+.over{text-align:center;padding:40px 20px}
+</style>
+</head>
+<body>
+<div data-header></div>
+<main class="o">
+  <span class="pill" style="background:rgba(91,185,18,.18);color:#bff08f" id="tag"><span class="dot"></span> This month's offer</span>
+  <h1 style="margin-top:18px">Your outlet, <em>under control</em> in 7 days.</h1>
+  <p class="lead">We install CCS POS, load your stock and train your team. If you're not live within 7 days, your first 2 months are free.</p>
+  <div class="count" id="count" hidden aria-label="Time left"><div><b id="cd">0</b><small>DAYS</small></div><div><b id="ch">0</b><small>HOURS</small></div><div><b id="cm">0</b><small>MINS</small></div></div>
+
+  <div class="panel" id="panel">
+    <h2 style="font-size:26px" id="oname">The Never-Expire Pharmacy System</h2>
+    <ul class="stack">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>CCS POS installed</b> at your outlet, ready to sell</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Your stock imported</b> from Excel, with batches and expiry dates</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Your staff trained</b> to sell more and stop expiry</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Expiry alerts</b> 90 / 60 / 30 days ahead, with proof of every warning</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Support on WhatsApp</b> and in person</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Founder's privilege:</b> Payroll + Leave Management free when released</span></li>
+    </ul>
+    <div class="price" id="pricebox" hidden><b id="setup"></b><span class="muted">per outlet, once</span></div>
+    <div class="plans" id="plans"></div>
+    <p class="muted" id="ask">Ask us for this month's founding price.</p>
+    <div class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>Live in 7 days, guaranteed.</b> Your outlet live with your stock loaded within 7 days, or your first 2 months are free.</div></div>
+    <p style="margin-top:16px;font-weight:600;color:var(--navy)">Only 5 new clients a month. When they're taken, the price goes up for good.</p>
+
+    <form id="claim" novalidate style="display:grid;gap:12px;margin-top:22px;border-top:1px solid var(--line);padding-top:22px">
+      <h3>Claim your place</h3>
+      <div class="two"><div class="field"><label for="cn">Your name</label><input class="input" id="cn" autocomplete="name"></div>
+        <div class="field"><label for="cb">Business name</label><input class="input" id="cb" autocomplete="organization"></div></div>
+      <div class="two"><div class="field"><label for="cty">Type of business</label><select class="input" id="cty"><option value="pharmacy">Pharmacy</option><option value="agro">Agro-dealer</option><option value="shop">Shop / supermarket</option><option value="clinic">Clinic / lab</option><option value="bakery">Bakery</option><option value="other">Other</option></select></div>
+        <div class="field"><label for="co">Number of outlets</label><input class="input" id="co" type="number" min="1" inputmode="numeric" value="1"></div></div>
+      <div class="two"><div class="field"><label for="cw">WhatsApp number</label><input class="input" id="cw" type="tel" inputmode="tel" placeholder="097…"></div>
+        <div class="field"><label for="ctown">Town</label><input class="input" id="ctown" placeholder="e.g. Lusaka"></div></div>
+      <div class="err" id="cerr" role="alert"></div>
+      <button class="btn btn-green" type="submit">Claim my place</button>
+    </form>
+    <div id="claimed" hidden style="margin-top:22px;border-top:1px solid var(--line);padding-top:22px"><h3>Your place is reserved.</h3><p class="muted" style="margin:8px 0 16px">Tap below to confirm on WhatsApp, and we'll book your setup day.</p><a class="btn btn-green" id="cwa" href="#">Confirm on WhatsApp</a></div>
+  </div>
+</main>
+<div data-footer></div>
+<script src="/assets/site.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  let promo = null;
+  CCS.offers().then((d) => {
+    promo = CCS.currentPromo(d); if (!promo) return;
+    $('tag').lastChild.textContent = ' ' + promo.name;
+    $('setup').textContent = CCS.K(promo.setup); $('pricebox').hidden = false; $('ask').hidden = true;
+    $('plans').innerHTML = [promo.firstMonthFree ? '<span><b>Month 1 free</b></span>' : '', `<span>then <b>${CCS.K(promo.monthly)}</b>/month</span>`, promo.m3 != null ? `<span><b>${CCS.K(promo.m3)}</b> for 3 months</span>` : '', promo.m6 != null ? `<span><b>${CCS.K(promo.m6)}</b> for 6 months</span>` : ''].join('');
+    const end = new Date(promo.until + 'T23:59:59+02:00').getTime();
+    const tick = () => { const s = Math.max(0, Math.floor((end - Date.now()) / 1000)); $('cd').textContent = Math.floor(s / 86400); $('ch').textContent = Math.floor((s % 86400) / 3600); $('cm').textContent = Math.floor((s % 3600) / 60); };
+    $('count').hidden = false; tick(); setInterval(tick, 30000);
+  });
+  const k = CCS.knownLead(); if (k) { $('cn').value = k.name || ''; $('cb').value = k.business || ''; $('cw').value = k.whatsapp || ''; $('ctown').value = k.town || ''; if (k.businessType) $('cty').value = k.businessType; if (k.outlets) $('co').value = k.outlets; }
+  $('claim').addEventListener('submit', async (e) => {
+    e.preventDefault(); const v = (id) => $(id).value.trim(); const err = $('cerr');
+    if (!v('cn')) { err.textContent = 'Please type your name.'; $('cn').focus(); return; }
+    if (!v('cw')) { err.textContent = 'Please give your WhatsApp number so we can book your setup.'; $('cw').focus(); return; }
+    const btn = e.target.querySelector('button'); btn.disabled = true; btn.textContent = 'Reserving…'; err.textContent = '';
+    try {
+      await CCS.saveLead({ source: 'offer', name: v('cn'), business: v('cb'), businessType: $('cty').value, outlets: v('co'), town: v('ctown'), whatsapp: v('cw'), answers: { Offer: promo ? promo.name : 'Monthly offer', Price: promo ? CCS.K(promo.setup) + ' per outlet' : '' } });
+      $('claim').hidden = true; $('claimed').hidden = false;
+      $('cwa').href = CCS.wa(`Hi Cyber City, I'm ${v('cn')}${v('cb') ? ' from ' + v('cb') : ''}. I'd like to claim the ${promo ? promo.name : 'monthly'} offer for ${v('co') || 1} outlet(s) in ${v('ctown') || 'Zambia'}.`);
+    } catch (ex) { err.textContent = ex.message || 'Could not reserve. Check your internet and try again.'; btn.disabled = false; btn.textContent = 'Claim my place'; }
+  });
+})();
+</script>
+</body>
+</html>

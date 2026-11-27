@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CCS POS tutorials — install, set up and sell</title>
+<meta name="description" content="Step-by-step guides for CCS POS: download and install, set up your company and staff, add products, import stock from Excel, make a sale and find your way around.">
+<meta name="theme-color" content="#07224A">
+<link rel="icon" href="/assets/img/cyber-city-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.tut{max-width:1040px;margin:0 auto;padding:clamp(36px,6vw,72px) 20px 40px;display:grid;grid-template-columns:240px 1fr;gap:40px}
+.toc{position:sticky;top:90px;align-self:start;display:grid;gap:4px}
+.toc a{text-decoration:none;color:var(--ink-2);padding:8px 12px;border-radius:10px;font-weight:500;font-size:15px}
+.toc a:hover{background:var(--bg-2);color:var(--navy)}
+.lesson{scroll-margin-top:90px;padding-bottom:36px;margin-bottom:36px;border-bottom:1px solid var(--line)}
+.lesson h2{font-size:clamp(24px,3vw,30px)}
+.video{aspect-ratio:16/9;border-radius:16px;background:linear-gradient(135deg,var(--navy),#0d3166);display:grid;place-items:center;color:#c9d3e6;margin:18px 0;overflow:hidden}
+.video iframe{width:100%;height:100%;border:0}
+.video .soon{display:grid;justify-items:center;gap:8px;font-size:14px}
+.video .soon span{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center}
+ol.steps{padding-left:22px;display:grid;gap:8px;color:var(--ink-2)}
+ol.steps b{color:var(--navy)}
+.tip{background:var(--green-l);color:#2c5f08;border-radius:12px;padding:12px 14px;font-size:15px;margin-top:14px}
+@media (max-width:860px){.tut{grid-template-columns:1fr}.toc{position:static;grid-auto-flow:column;overflow-x:auto;padding-bottom:6px}.toc a{white-space:nowrap;border:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div data-header></div>
+<div class="wrap" style="padding-top:clamp(36px,6vw,64px)"><span class="eyebrow">Tutorials</span><h1 style="font-size:clamp(32px,5vw,50px);margin-top:12px">Learn CCS POS in an afternoon.</h1><p class="lead" style="margin-top:14px">Short videos and plain steps. Stuck? <a id="waHelp" href="#">WhatsApp us</a> and we'll help.</p></div>
+<main class="tut">
+  <nav class="toc" aria-label="Lessons"><a href="#install">1. Download &amp; install</a><a href="#setup">2. Set up your company</a><a href="#staff">3. Add your staff</a><a href="#products">4. Add products</a><a href="#import">5. Import from Excel</a><a href="#sell">6. Make a sale</a><a href="#stock">7. Receive stock</a><a href="#tour">8. Find your way around</a></nav>
+  <div>
+    <article class="lesson" id="install"><h2>1. Download &amp; install</h2><div class="video" data-video=""></div>
+      <ol class="steps"><li>Go to <a href="/downloads">Download</a>, fill in your details and choose <b>Windows</b> or <b>Mac</b>.</li><li><b>Windows:</b> open the setup file. If you see "Windows protected your PC", tap <b>More info → Run anyway</b>.</li><li><b>Mac:</b> open the .dmg, drag CCS POS into Applications, then the first time <b>right-click → Open → Open</b>.</li><li>Open <b>CCS POS</b> from the desktop shortcut or Applications.</li></ol></article>
+    <article class="lesson" id="setup"><h2>2. Set up your company</h2><div class="video" data-video=""></div>
+      <ol class="steps"><li>On "Welcome to CCS POS", choose <b>what kind of business</b> it is (pharmacy, clinic, bakery, shop…).</li><li>Type your <b>business name</b> and <b>this shop / outlet name</b>. Phone, email, address and TPIN are optional.</li><li>Create the <b>Admin</b> account: full name, username and a <b>PIN</b> (type it twice).</li><li>Press <b>Start using CCS POS</b>. Your free trial starts today, and everything saves on this computer, even without internet.</li></ol>
+      <p class="tip">Keep the Admin PIN private. The Admin is the only person who can see everything and change settings.</p></article>
+    <article class="lesson" id="staff"><h2>3. Add your staff</h2><div class="video" data-video=""></div>
+      <ol class="steps"><li>Go to <b>Settings → Users</b> and add each person with their own username, PIN and phone number.</li><li>Choose their role: <b>Cashier</b>, <b>Pharmacist / Manager</b> or <b>Admin</b>.</li><li>Fine-tune what each person may do (for example, cashiers never see cost prices).</li></ol></article>
+    <article class="lesson" id="products"><h2>4. Add products</h2><div class="video" data-video=""></div>
+      <ol class="steps"><li>Open <b>Stock Levels → New product</b>.</li><li>Fill in the <b>product name</b>, <b>unit / pack</b> (strip, bottle, box…), <b>category</b> and <b>selling price</b>.</li><li>Add the <b>opening stock quantity</b>, its <b>expiry date</b> and <b>batch number</b>.</li><li>For many products at once, use <b>Multi stock entry</b>, like a spreadsheet.</li></ol></article>
+    <article class="lesson" id="import"><h2>5. Import your stock from Excel</h2><div class="video" data-video=""></div>
+      <ol class="steps"><li>Export your stock list to Excel from your old system, or type it into Excel.</li><li>Open <b>Stock Levels → Import from Excel</b> and choose the file.</li><li>CCS POS guesses each column (name, code, price, quantity, expiry, batch). Check them and fix any that are wrong.</li><li>Look at the preview, then save. Lines with a problem are listed so you can fix them.</li></ol>
+      <p class="tip">Rather not do it yourself? We import it for you for K500. <a id="waImport" href="#">Ask on WhatsApp</a>.</p></article>
+    <article class="lesson" id="sell"><h2>6. Make a sale</h2><div class="video" data-video=""></div>
+      <ol class="steps"><li>Open <b>Make a Sale</b> and open your shift with the cash in the drawer.</li><li>Search or scan a product, or tap a <b>Quick Prescribe</b> card like "Flu".</li><li>Press <b>Pay</b>, choose cash, mobile money, card or a split, and print or share the receipt on WhatsApp.</li><li>At the end of the day, <b>close your shift</b> and count the cash.</li></ol></article>
+    <article class="lesson" id="stock"><h2>7. Receive stock</h2><div class="video" data-video=""></div>
+      <ol class="steps"><li>Open <b>Purchases</b>, choose the supplier and add the products that arrived.</li><li>Enter each line's quantity, cost, <b>batch number</b> and <b>expiry date</b>.</li><li>Save. The stock is added, and CCS POS starts watching those expiry dates for you.</li></ol></article>
+    <article class="lesson" id="tour" style="border-bottom:0"><h2>8. Find your way around</h2><div class="video" data-video=""></div>
+      <ol class="steps"><li><b>Home</b> shows today's sales and anything that needs attention (expiring, out of stock).</li><li><b>Stock Levels</b> has every product, filters, the To-Order List and the Stock Control Card.</li><li><b>Transactions</b> has sales, credits, returns and reports.</li><li>The <b>Admin dashboard</b> shows every outlet together.</li><li>On a phone, use the tabs at the bottom: Home, Sell, Stock, Alerts, More.</li></ol></article>
+  </div>
+</main>
+<div data-footer></div>
+<script src="/assets/site.js"></script>
+<script>
+document.getElementById('waHelp').href = CCS.wa('Hi Cyber City, I need help with CCS POS:');
+document.getElementById('waImport').href = CCS.wa('Hi Cyber City, please import my stock into CCS POS (K500).');
+// Videos: put a YouTube video id in data-video and it appears; empty = "coming soon".
+document.querySelectorAll('.video').forEach((v) => {
+  const id = v.dataset.video;
+  v.innerHTML = id ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="Tutorial video" loading="lazy" allowfullscreen></iframe>`
+    : '<div class="soon"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>Video coming soon</div>';
+});
+</script>
+</body>
+</html>

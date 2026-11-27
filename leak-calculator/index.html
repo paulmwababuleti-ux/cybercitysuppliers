@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pharmacy Leak Calculator — what is your outlet losing every month?</title>
+<meta name="description" content="Free calculator: see how much one pharmacy outlet loses every month to expired goods, theft, empty shelves and weak selling.">
+<meta name="theme-color" content="#07224A">
+<link rel="icon" href="/assets/img/cyber-city-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+body{background:var(--bg-2)}
+.calc{max-width:600px;margin:0 auto;padding:36px 18px 80px;display:grid;gap:16px}
+.calc h1{font-size:clamp(30px,7vw,44px)}
+.calc h1 em{font-style:normal;color:var(--green-d)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px;box-shadow:var(--shadow)}
+.big{font:600 15px var(--display);color:var(--navy);display:grid;gap:8px}
+.money{position:relative}.money span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink-3);font-weight:600}
+.money input{width:100%;font:700 24px var(--display);color:var(--navy);background:var(--bg-2);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px 12px 34px;font-variant-numeric:tabular-nums}
+.money input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px rgba(91,185,18,.15)}
+.extra{display:grid;gap:8px}.extra .row{display:grid;grid-template-columns:1fr 44px;gap:8px}.extra .money input{font-size:18px}
+.add{justify-self:start;font:600 15px var(--body);color:var(--green-d);background:none;border:1.5px dashed #bfe29c;border-radius:12px;padding:10px 14px;cursor:pointer;min-height:44px}
+.del{border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;color:var(--ink-3)}
+.k{font-size:11.5px;letter-spacing:.14em;font-weight:700;color:var(--ink-3)}
+.leak{display:grid;grid-template-columns:auto auto 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.leak input{width:20px;height:20px;accent-color:var(--green-d);margin:0}
+.leak.off{opacity:.4}.leak.off .v{text-decoration:line-through}
+.pct{width:56px;height:56px;border-radius:50%;background:var(--loss-l);color:var(--loss);font:700 15px var(--display);display:grid;place-items:center}
+.leak b{display:block;font:600 15px var(--display);color:var(--navy)}
+.leak small{color:var(--ink-2);font-size:13px;display:block;line-height:1.35}
+.leak .v{font:700 18px var(--display);color:var(--loss);font-variant-numeric:tabular-nums;text-align:right}
+.month{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--navy);padding-top:12px}
+.month span{font:600 16px var(--display);color:var(--navy)}
+.month .v{font:800 26px var(--display);color:var(--loss)}
+.year{background:var(--navy);color:#fff;border-radius:20px;padding:22px;display:grid;gap:6px;position:relative;overflow:hidden;isolation:isolate}
+.year:after{content:"";position:absolute;right:-70px;top:-70px;width:200px;height:200px;border-radius:50%;border:30px solid rgba(91,185,18,.18);z-index:-1}
+.year .k{color:var(--green)}
+.year .n{font:800 clamp(38px,11vw,54px)/1 var(--display);font-variant-numeric:tabular-nums}
+.year p{color:#c4cee2;font-size:14px}
+details{font-size:14px;color:var(--ink-2)}summary{cursor:pointer;font-weight:600}
+.rates{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.rates label{display:grid;gap:4px;font-size:12px}
+.rates input{width:100%;font:600 15px var(--body);padding:8px;border:1.5px solid var(--line);border-radius:10px}
+@media (max-width:440px){.rates{grid-template-columns:1fr 1fr}}
+.foot{font-size:12px;color:var(--ink-3)}
+.cta{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:12px;box-shadow:var(--shadow)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:520px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div data-header></div>
+<main class="calc">
+  <span class="eyebrow">Free tool</span>
+  <h1>What is one outlet <em>losing every month?</em></h1>
+
+  <section class="panel">
+    <label class="big" for="s1">This outlet's sales last month
+      <div class="money"><span>K</span><input id="s1" type="number" min="0" inputmode="numeric" value="100000"></div></label>
+    <div class="extra" id="extra"></div>
+    <button class="add" id="add" type="button">+ Add another outlet</button>
+  </section>
+
+  <section class="panel" aria-live="polite">
+    <div class="k" id="mLabel">EVERY MONTH</div>
+    <div class="leak"><input type="checkbox" id="cExp" checked aria-label="Include expired goods"><div class="pct" id="pExp">1%</div><div><b>Expired goods</b><small>Stock that expires on the shelf</small></div><div class="v" id="vExp">K0</div></div>
+    <div class="leak"><input type="checkbox" id="cThe" checked aria-label="Include theft and pilferage"><div class="pct" id="pThe">1.4%</div><div><b>Theft and pilferage</b><small>Stock and cash that goes missing</small></div><div class="v" id="vThe">K0</div></div>
+    <div class="leak"><input type="checkbox" id="cOut" checked aria-label="Include empty shelves"><div class="pct" id="pOut">4%</div><div><b>Empty shelves</b><small>Customers who walk out when stock runs out</small></div><div class="v" id="vOut">K0</div></div>
+    <div class="leak" style="border-bottom:0"><input type="checkbox" id="cSel" checked aria-label="Include weak selling"><div class="pct" id="pSel">2%</div><div><b>Weak selling</b><small>Add-ons and slow stock nobody offered</small></div><div class="v" id="vSel">K0</div></div>
+    <div class="month"><span>Lost this month</span><span class="v" id="vMonth">K0</span></div>
+  </section>
+
+  <section class="year"><div class="k">IN ONE YEAR</div><div class="n" id="vYear">K0</div><p id="yNote"></p></section>
+
+  <details><summary>Change the percentages</summary>
+    <div class="rates">
+      <label for="rExp">Expiry %<input id="rExp" type="number" step="0.1" min="0" value="1"></label>
+      <label for="rThe">Theft %<input id="rThe" type="number" step="0.1" min="0" value="1.4"></label>
+      <label for="rOut">Empty shelves %<input id="rOut" type="number" step="0.1" min="0" value="4"></label>
+      <label for="rSel">Weak selling %<input id="rSel" type="number" step="0.1" min="0" value="2"></label>
+    </div></details>
+
+  <form class="cta" id="lead" novalidate>
+    <h2 style="font-size:24px">Get this report + how to fix each leak</h2>
+    <p class="muted">We'll send your numbers and a short plan to close each leak, on WhatsApp or email.</p>
+    <div class="two"><div class="field"><label for="ln">Your name</label><input class="input" id="ln" autocomplete="name"></div>
+      <div class="field"><label for="lb">Pharmacy / business name</label><input class="input" id="lb" autocomplete="organization"></div></div>
+    <div class="two"><div class="field"><label for="lw">WhatsApp number</label><input class="input" id="lw" type="tel" inputmode="tel" placeholder="097…"></div>
+      <div class="field"><label for="lt">Town</label><input class="input" id="lt" placeholder="e.g. Lusaka"></div></div>
+    <div class="field"><label for="le">Email (optional)</label><input class="input" id="le" type="email" autocomplete="email"></div>
+    <div class="err" id="lerr" role="alert"></div>
+    <button class="btn btn-green" type="submit">Send me the report</button>
+  </form>
+  <div id="thanks" hidden class="cta"><h2 style="font-size:24px">Sent. Thank you!</h2><p class="muted">We'll be in touch shortly. Want to see how CCS POS closes these leaks right now?</p>
+    <div class="btns"><a class="btn btn-primary" href="/ccs-pos">See CCS POS</a><a class="btn btn-ghost" id="twa" href="#">WhatsApp "DEMO"</a></div></div>
+
+  <p class="foot">Expiry ~1% (Wits University study of expired medication, Johannesburg). Theft 1.4% of sales (US National Retail Security Survey). Empty shelves ~4% of sales (global retail average; Duke Fuqua). Weak selling is an estimate: adjust it to your own view. Manual pharmacies usually lose at least this much.</p>
+</main>
+<div data-footer></div>
+<script src="/assets/site.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const num = (el) => { const x = parseFloat(el.value); return isFinite(x) && x > 0 ? x : 0; };
+  let count = 1; let last = {};
+  $('add').addEventListener('click', () => {
+    count++; const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = `<div class="money"><span>K</span><input type="number" min="0" inputmode="numeric" aria-label="Outlet ${count} sales last month" placeholder="Outlet ${count} sales"></div><button type="button" class="del" aria-label="Remove outlet">✕</button>`;
+    row.querySelector('.del').addEventListener('click', () => { row.remove(); calc(); });
+    row.querySelector('input').addEventListener('input', calc); $('extra').appendChild(row); row.querySelector('input').focus(); calc();
+  });
+  ['s1', 'rExp', 'rThe', 'rOut', 'rSel', 'cExp', 'cThe', 'cOut', 'cSel'].forEach((id) => $(id).addEventListener('input', calc));
+  function calc() {
+    const inputs = [$('s1'), ...$('extra').querySelectorAll('input')];
+    const sales = inputs.reduce((a, el) => a + num(el), 0);
+    const outlets = inputs.filter((el) => num(el) > 0).length || 1;
+    const r = { Exp: num($('rExp')), The: num($('rThe')), Out: num($('rOut')), Sel: num($('rSel')) };
+    let month = 0; const parts = {};
+    for (const k in r) { const on = $('c' + k).checked; const v = (sales * r[k]) / 100; if (on) month += v; parts[k] = on ? Math.round(v) : 0; $('v' + k).textContent = CCS.K(v); $('p' + k).textContent = r[k] + '%'; $('c' + k).closest('.leak').classList.toggle('off', !on); }
+    $('vMonth').textContent = CCS.K(month); $('vYear').textContent = CCS.K(month * 12);
+    $('mLabel').textContent = outlets > 1 ? 'EVERY MONTH · ' + outlets + ' OUTLETS' : 'EVERY MONTH';
+    $('yNote').innerHTML = CCS.K(month) + ' a month × 12 months, from <b>' + (outlets > 1 ? outlets + ' outlets' : 'one outlet') + '</b>.';
+    last = { salesMonthly: Math.round(sales), outlets, rates: r, parts, monthly: Math.round(month), yearly: Math.round(month * 12) };
+  }
+  calc();
+  const k = CCS.knownLead(); if (k) { $('ln').value = k.name || ''; $('lb').value = k.business || ''; $('lw').value = k.whatsapp || ''; $('lt').value = k.town || ''; $('le').value = k.email || ''; }
+  $('twa').href = CCS.wa('Hi Cyber City, I used the leak calculator. DEMO please.');
+  $('lead').addEventListener('submit', async (e) => {
+    e.preventDefault(); const v = (id) => $(id).value.trim(); const err = $('lerr');
+    if (!v('ln')) { err.textContent = 'Please type your name.'; $('ln').focus(); return; }
+    if (!v('lw') && !v('le')) { err.textContent = 'Please give a WhatsApp number or an email.'; $('lw').focus(); return; }
+    const btn = e.target.querySelector('button'); btn.disabled = true; btn.textContent = 'Sending…'; err.textContent = '';
+    try {
+      await CCS.saveLead({ source: 'leak-calculator', name: v('ln'), business: v('lb'), businessType: 'pharmacy', outlets: last.outlets, town: v('lt'), whatsapp: v('lw'), email: v('le'), answers: { 'Sales per month (all outlets)': CCS.K(last.salesMonthly) }, report: last });
+      $('lead').hidden = true; $('thanks').hidden = false; $('thanks').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (ex) { err.textContent = ex.message || 'Could not send. Check your internet and try again.'; btn.disabled = false; btn.textContent = 'Send me the report'; }
+  });
+})();
+</script>
+</body>
+</html>

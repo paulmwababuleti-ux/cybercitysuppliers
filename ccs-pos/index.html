@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CCS POS — Stop losing money to expiry, theft and empty shelves</title>
+<meta name="description" content="CCS POS: point of sale, stock and expiry control for pharmacies, agro-dealers, shops, clinics and bakeries in Zambia. Expiry alerts, Quick Prescribe, every outlet on one dashboard, works offline.">
+<meta property="og:title" content="CCS POS by Cyber City Suppliers">
+<meta property="og:description" content="Never lose stock to expiry. See every outlet on one screen. Works offline.">
+<meta property="og:image" content="/assets/img/dashboard.webp">
+<meta name="theme-color" content="#07224A">
+<link rel="icon" href="/assets/img/cyber-city-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.hero{position:relative;isolation:isolate;padding:clamp(36px,6vw,80px) 0 clamp(56px,8vw,110px)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
+.switch{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:22px;font-weight:600;color:var(--ink-2);font-size:15px}
+.switch button{font:600 14px var(--body);border:1.5px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;transition:all .2s var(--ease)}
+.switch button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.hero h1{font-size:clamp(34px,5.4vw,60px)}
+.hero h1 em{font-style:normal;color:var(--green-d)}
+.hero .lead{margin:20px 0 30px}
+.swap{transition:opacity .35s var(--ease),transform .45s var(--ease)}
+.swap.out{opacity:0;transform:translateY(8px)}
+/* floating tablet */
+.tablet-stage{perspective:1600px;display:grid;place-items:center;position:relative}
+.tablet{width:min(100%,600px);aspect-ratio:4/3;background:#0b1220;border-radius:30px;padding:16px;box-shadow:0 60px 90px -40px rgba(7,34,74,.55),0 0 0 1px rgba(255,255,255,.06) inset;transform:rotateY(-14deg) rotateX(8deg) rotateZ(1deg);animation:tilt 12s ease-in-out infinite alternate;transform-style:preserve-3d;position:relative}
+@keyframes tilt{0%{transform:rotateY(-14deg) rotateX(8deg) rotateZ(1deg) translateY(0)}100%{transform:rotateY(-6deg) rotateX(4deg) rotateZ(-.5deg) translateY(-14px)}}
+.tablet .screen{width:100%;height:100%;border-radius:16px;overflow:hidden;background:#fff;position:relative}
+.tablet .screen img{width:100%;animation:scrollstock 16s cubic-bezier(.45,0,.55,1) 1s infinite alternate}
+@keyframes scrollstock{0%,12%{transform:translateY(0)}88%,100%{transform:translateY(calc(-100% + 420px))}}
+.tablet:after{content:"";position:absolute;inset:0;border-radius:30px;background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 40%);pointer-events:none}
+.toast{position:absolute;right:-2%;top:16%;width:250px;background:#fff;border-radius:16px;padding:14px;box-shadow:var(--shadow-lg);border:1px solid var(--line);display:flex;gap:12px;font-size:13.5px;opacity:0;animation:toast 9s var(--ease) 2.2s infinite}
+.toast .ic{width:38px;height:38px;border-radius:11px;background:#fff4ed;color:#c2410c;display:grid;place-items:center;flex:none}
+.toast b{display:block;font:600 14.5px var(--display);color:var(--navy)}
+.toast small{color:var(--ink-2)}
+@keyframes toast{0%{opacity:0;transform:translateY(14px) scale(.96)}8%,70%{opacity:1;transform:none}80%,100%{opacity:0;transform:translateY(-8px)}}
+.shadow-floor{position:absolute;bottom:-30px;width:70%;height:40px;background:radial-gradient(closest-side,rgba(7,34,74,.25),transparent);filter:blur(10px);animation:floor 12s ease-in-out infinite alternate}
+@keyframes floor{100%{transform:scale(.9);opacity:.7}}
+@media (max-width:960px){.hero .wrap{grid-template-columns:1fr}.tablet-stage{margin-top:10px}.toast{right:2%;top:auto;bottom:-14px;width:230px}}
+/* leaks */
+.leak{display:flex;gap:16px;align-items:flex-start}
+.leak .pct{flex:none;width:64px;height:64px;border-radius:50%;background:var(--loss-l);color:var(--loss);display:grid;place-items:center;font:700 18px var(--display)}
+.leak h3{font-size:18px}
+.note{font-size:13px;color:var(--ink-3);margin-top:18px}
+/* feature rows */
+.frow{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center;padding:clamp(40px,6vw,72px) 0}
+.frow.rev > :first-child{order:2}
+.frow img.shot{border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow-lg)}
+.frow .phone{max-width:300px;margin:0 auto;border-radius:36px;border:10px solid #0b1220;box-shadow:var(--shadow-lg)}
+.frow ul{padding-left:20px;color:var(--ink-2);margin:18px 0 0}
+.frow li{margin:6px 0}
+@media (max-width:900px){.frow{grid-template-columns:1fr;gap:28px}.frow.rev > :first-child{order:0}}
+.mini .card{padding:22px}
+.mini h3{font-size:17px}
+/* demo */
+.demo{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.logins{border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:15px}
+.logins div{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.logins div:last-child{border-bottom:0}
+.logins b{color:var(--navy)} .logins span{color:var(--green-d);font-weight:700;white-space:nowrap}
+@media (max-width:900px){.demo{grid-template-columns:1fr}}
+/* offer */
+.offer{display:grid;grid-template-columns:1.25fr .75fr;gap:20px}
+.offer .main{background:var(--navy);color:#dfe6f3;border-radius:28px;padding:clamp(28px,4vw,44px);position:relative;overflow:hidden;isolation:isolate}
+.offer .main h2,.offer .main h3{color:#fff}
+.offer .main:after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;border:40px solid rgba(91,185,18,.16);z-index:-1}
+.stack{list-style:none;padding:0;margin:22px 0;display:grid;gap:10px}
+.stack li{display:flex;gap:12px;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:10px}
+.stack li span:first-child{display:flex;gap:10px}
+.stack svg{width:20px;height:20px;color:var(--green);flex:none;margin-top:2px}
+.stack .val{color:#9fb0cf;white-space:nowrap}
+.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:8px 0 4px}
+.price b{font:700 clamp(44px,6vw,60px)/1 var(--display);color:#fff;letter-spacing:-.03em}
+.price s{color:#8fa0c0}
+.plans{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.plans span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px 12px;font-size:14px}
+.plans b{color:#fff}
+.guarantee{display:flex;gap:14px;align-items:center;background:rgba(91,185,18,.12);border:1px solid rgba(91,185,18,.35);border-radius:16px;padding:14px 16px;margin-top:18px}
+.guarantee svg{width:34px;height:34px;color:var(--green);flex:none}
+.scarce{display:flex;gap:6px;margin-top:6px}
+.scarce i{width:28px;height:8px;border-radius:4px;background:rgba(255,255,255,.18)}
+.scarce i.on{background:var(--green)}
+.offer .side{display:grid;gap:20px}
+.offer .side .card h3{margin:6px 0 6px}
+.big{font:700 34px var(--display);color:var(--navy)}
+/* faq */
+details.q{border-bottom:1px solid var(--line);padding:18px 0}
+details.q summary{cursor:pointer;font:600 17px var(--display);color:var(--navy);list-style:none;display:flex;justify-content:space-between;gap:16px}
+details.q summary:after{content:"+";font-size:24px;line-height:1;color:var(--green-d);transition:transform .3s var(--ease)}
+details.q[open] summary:after{transform:rotate(45deg)}
+details.q p{color:var(--ink-2);margin-top:10px}
+.testi{border:1.5px dashed #cfd7e4;border-radius:20px;padding:28px;text-align:center;color:var(--ink-2)}
+@media (max-width:900px){.offer{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div data-header></div>
+<main>
+
+<section class="hero">
+  <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div>
+      <div class="switch" role="group" aria-label="Your type of business">I run a
+        <button data-t="pharmacy" aria-pressed="true">Pharmacy</button><button data-t="agro" aria-pressed="false">Agro-dealer</button><button data-t="shop" aria-pressed="false">Shop</button><button data-t="clinic" aria-pressed="false">Clinic / lab</button><button data-t="bakery" aria-pressed="false">Bakery</button>
+      </div>
+      <h1 class="swap" id="hH">Never throw away <em>expired stock</em> again.</h1>
+      <p class="lead swap" id="hP">CCS POS runs your till, tracks every batch and expiry date, and shows you every outlet on one screen, even when the internet is off.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="/start">Free business check</a>
+        <a class="btn btn-ghost" href="/downloads">Download free · 21 days</a>
+      </div>
+      <p class="faint" style="margin-top:16px;font-size:14px">Windows · Mac · works on tablets and phones · made in Zambia</p>
+    </div>
+    <div class="tablet-stage" aria-hidden="true">
+      <div class="tablet"><div class="screen"><img src="/assets/img/stock-tall.webp" alt="" width="960" height="1425"></div></div>
+      <div class="toast"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/></svg></span><div><b>Expires in 29 days</b><small>Paracetamol Syrup · 35 units. Push to Kabwata?</small></div></div>
+      <div class="shadow-floor"></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="reveal" style="max-width:720px"><span class="eyebrow">The problem</span><h2 style="margin-top:12px" id="probH">A busy outlet can leak 8% of its sales every month, without anyone noticing.</h2></div>
+    <div class="grid g4" style="margin-top:40px">
+      <div class="card leak reveal d1"><div class="pct">1%</div><div><h3>Expired goods</h3><p>Stock that quietly expires on the shelf.</p></div></div>
+      <div class="card leak reveal d2"><div class="pct">1.4%</div><div><h3>Theft</h3><p>Stock and cash that goes missing.</p></div></div>
+      <div class="card leak reveal d3"><div class="pct">4%</div><div><h3>Empty shelves</h3><p>Customers walk out when it's out of stock.</p></div></div>
+      <div class="card leak reveal d3"><div class="pct">2%</div><div><h3>Weak selling</h3><p>Add-ons and slow stock nobody offered.</p></div></div>
+    </div>
+    <p class="note reveal">Expiry ~1% (Wits University study of expired medication, Johannesburg). Theft 1.4% of sales (US National Retail Security Survey). Empty shelves ~4% (global retail average). Weak selling is an estimate. <a href="/leak-calculator">Work out your own numbers →</a></p>
+  </div>
+</section>
+
+<section style="padding-bottom:20px">
+  <div class="wrap">
+    <div class="center reveal"><span class="eyebrow">The solution</span><h2 style="margin-top:12px">Close every leak, from one calm screen.</h2></div>
+
+    <div class="frow">
+      <div class="reveal"><span class="pill">Expiry control</span><h2 style="margin-top:14px;font-size:clamp(26px,3.4vw,36px)">Know 90 days before anything expires.</h2>
+        <p class="lead" style="margin-top:14px">Every batch is tracked with its own expiry date. CCS POS warns you at 90, 60 and 30 days and sells the oldest stock first.</p>
+        <ul><li>One tap pushes short-dated stock to the outlet that can sell it.</li><li>Put it on promotion until it's gone, then the price returns to normal.</li><li>An alert log proves every warning, so nothing is "forgotten".</li></ul></div>
+      <img class="shot reveal d1" src="/assets/img/home-alerts.webp" alt="CCS POS Home screen with red expiry and out-of-stock alerts" width="1100" height="688" loading="lazy">
+    </div>
+
+    <div class="frow rev">
+      <div class="reveal"><span class="pill navy">Quick Prescribe by CCS POS</span><h2 style="margin-top:14px;font-size:clamp(26px,3.4vw,36px)" id="qpH">Your newest cashier sells like a pharmacist.</h2>
+        <p class="lead" style="margin-top:14px" id="qpP">Tap "Flu", "Pain" or "Malaria" and see only what's in stock to recommend, what to ask first, when to refer, and what to offer alongside. It never gives doses.</p>
+        <ul><li>Tags show what sells fast, what to push and what earns most.</li><li>Prescription-only items stay hidden from cashiers.</li><li>Bigger baskets, every day.</li></ul></div>
+      <img class="phone reveal d1" src="/assets/img/phone-quick-prescribe.webp" alt="Quick Prescribe on a phone: Flu card showing in-stock products" width="420" height="909" loading="lazy">
+    </div>
+
+    <div class="frow">
+      <div class="reveal"><span class="pill">Admin dashboard</span><h2 style="margin-top:14px;font-size:clamp(26px,3.4vw,36px)">Every outlet. One screen. From anywhere.</h2>
+        <p class="lead" style="margin-top:14px">Sales, profit, stock value, credit owed and expiring stock across all your outlets, with a sales calendar and an outlet league table.</p>
+        <ul><li>Reports print to PDF or Excel in one click.</li><li>Cash and bank deposits are checked against sales.</li><li>Cashiers never see cost prices or margins.</li></ul></div>
+      <img class="shot reveal d1" src="/assets/img/dashboard.webp" alt="CCS POS Admin dashboard with KPIs and a daily sales calendar" width="1100" height="688" loading="lazy">
+    </div>
+
+    <div class="grid g3 mini" style="margin-top:10px">
+      <div class="card reveal d1"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5h11M9 12h11M9 19h11M4 5l1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2"/></svg></div><h3>Smart To-Order List</h3><p>What's running low, how much to order, fast and slow movers, last supplier.</p></div>
+      <div class="card reveal d2"><div class="icon navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 8h11a3 3 0 010 6H8a3 3 0 000 6h11"/></svg></div><h3>Money you can trust</h3><p>Shifts, cash-ups, split payments, credit customers and supplier balances.</p></div>
+      <div class="card reveal d3"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8.8a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 20h.01"/></svg></div><h3>Works offline</h3><p>Keep selling through load-shedding and bad internet; it syncs when you're back.</p></div>
+      <div class="card reveal d1"><div class="icon navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div><h3>Stock Control Card</h3><p>A ZAMRA-style card for every product: every receipt, issue, transfer and count.</p></div>
+      <div class="card reveal d2"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v6H4zM4 14h7v6H4zM15 14h5v6h-5z"/></svg></div><h3>Import from Excel</h3><p>Bring your whole stock list from any system in minutes, not days.</p></div>
+      <div class="card reveal d3"><div class="icon navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Wholesale to outlets</h3><p>Send stock between outlets with box-to-strip conversion and counted receiving.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap demo">
+    <div class="reveal">
+      <span class="eyebrow">Live demo</span><h2 style="margin-top:12px">Try the real thing, right now.</h2>
+      <p class="lead" style="margin-top:14px">The full CCS POS runs in your browser with a demo pharmacy chain: three outlets, real stock, 30 days of sales. Nothing you do affects anyone.</p>
+      <div class="btns" style="margin-top:24px"><a class="btn btn-primary" id="demoBtn" href="https://claude.ai/artifact/6NUVppFGyzpJHuUqTfHBEf" target="_blank" rel="noopener">Open the pharmacy demo</a><a class="btn btn-ghost" href="https://claude.ai/artifact/JqorvP2xLoMcSgXRuF3VcQ" target="_blank" rel="noopener">Clinic demo</a></div>
+      <p class="faint" style="font-size:14px;margin-top:14px">Tip: tap the dark "DEMO · logins &amp; outlets" button and choose the outlet first.</p>
+    </div>
+    <div class="logins reveal d1" aria-label="Demo logins">
+      <div><b>Demo Admin</b><small class="muted">All outlets</small><span>PIN 1234</span></div>
+      <div><b>Grace Phiri</b><small class="muted">Pharmacist · Cairo Road</small><span>PIN 2222</span></div>
+      <div><b>John Banda</b><small class="muted">Cashier · Cairo Road</small><span>PIN 3333</span></div>
+      <div><b>Mary Tembo</b><small class="muted">Pharmacist · Kabwata</small><span>PIN 4444</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="offer" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="center reveal" style="margin-bottom:40px"><span class="eyebrow">Two ways to start</span><h2 style="margin-top:12px">Done for you, or do it yourself.</h2></div>
+    <div class="offer">
+      <div class="main reveal" id="promo">
+        <span class="pill" style="background:rgba(91,185,18,.18);color:#bff08f" id="promoTag"><span class="dot"></span> This month's offer</span>
+        <h2 style="margin-top:16px" id="promoName">The Never-Expire Pharmacy System</h2>
+        <ul class="stack">
+          <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>CCS POS installed at your outlet</span></li>
+          <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Your stock imported from Excel (no retyping)</span></li>
+          <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Staff trained to sell and stop expiry</span></li>
+          <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Expiry alert log + support on WhatsApp</span></li>
+          <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Founders: Payroll + Leave Management free when released</span></li>
+        </ul>
+        <div class="price" id="promoPrice" hidden><b id="promoSetup"></b><span>per outlet, once</span></div><p id="promoAsk" style="margin:10px 0 18px">Ask us for this month's founding price.</p>
+        <div class="plans" id="promoPlans"></div>
+        <div class="btns"><a class="btn btn-green" id="promoBtn" href="/offer">Claim this offer</a></div>
+        <div style="margin-top:20px;font-size:14px">Only 5 new clients a month. After that, the price goes up for good.<div class="scarce" id="scarce" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="guarantee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b style="color:#fff">Live in 7 days, guaranteed.</b><br>Your outlet live with your stock loaded within 7 days, or your first 2 months are free.</div></div>
+      </div>
+      <div class="side">
+        <div class="card reveal d1"><span class="pill navy">Do it yourself</span><h3>Free self-install</h3><div class="big" id="freePrice">K0</div><p>Download, install and use CCS POS free for <b id="freeDays">21</b> days. Then <b id="freeMonthly">K500</b> a month.</p><div class="btns" style="margin-top:16px"><a class="btn btn-primary" href="/downloads">Download free</a></div></div>
+        <div class="card reveal d2"><span class="pill">Add-on</span><h3>We load your data</h3><div class="big">K500</div><p>Send us your stock in our Excel template and we import it for you, remotely, anywhere.</p><div class="btns" style="margin-top:16px"><a class="btn btn-ghost" id="migBtn" href="#">Ask on WhatsApp</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="center reveal"><span class="eyebrow">Clients</span><h2 style="margin-top:12px">Our founding clients are going live now.</h2></div>
+    <div class="testi reveal" style="margin-top:32px;max-width:720px;margin-left:auto;margin-right:auto">Your business could be featured here. Founding clients get the lowest price we will ever offer, and free Payroll + Leave Management when it's released.</div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap" style="max-width:820px">
+    <div class="center reveal"><span class="eyebrow">Questions</span><h2 style="margin-top:12px">Good questions, straight answers.</h2></div>
+    <div style="margin-top:30px" class="reveal">
+      <details class="q"><summary>Does it work without internet?</summary><p>Yes. Every sale saves on the computer first. When the internet comes back, it syncs your outlets in the background.</p></details>
+      <details class="q"><summary>Which computers does it run on?</summary><p>Windows and Mac computers, including older budget laptops (4 GB RAM). The screens also fit tablets and phones.</p></details>
+      <details class="q"><summary>Can I bring my stock from my current system?</summary><p>Yes. Export to Excel from any system and import it into CCS POS in minutes, or send it to us and we load it for you (K500).</p></details>
+      <details class="q"><summary>Can my cashiers see my cost prices?</summary><p>No. Cashiers never see costs or margins, and you decide exactly what each person can do.</p></details>
+      <details class="q"><summary>I have several outlets. Can I see them all?</summary><p>Yes. Each outlet keeps its own stock and prices, and the Admin dashboard shows all of them together, from anywhere.</p></details>
+      <details class="q"><summary>What happens after the free trial?</summary><p>CCS POS asks for the monthly subscription. Pay by Airtel Money to 0975 673 717 (Mwaba Buleti), send the reference in the app, and it unlocks. Your data is never deleted.</p></details>
+      <details class="q"><summary>Is it only for pharmacies?</summary><p>No. It's set up for pharmacies, clinics and labs, bakeries, agro-dealers, supermarkets, hardware and other shops. You choose your type when you start.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap"><div class="card reveal" style="text-align:center;padding:clamp(32px,5vw,56px);background:linear-gradient(160deg,#f7fbf3,#f3f6fb)">
+    <h2>See your own numbers in 2 minutes.</h2><p class="lead" style="margin:14px auto 26px">Max, our assistant, asks a few quick questions and shows where your business is leaking money.</p>
+    <div class="btns" style="justify-content:center"><a class="btn btn-primary" href="/start">Start my free check</a><a class="btn btn-ghost" id="waBtn" href="#">WhatsApp "DEMO"</a></div>
+  </div></div>
+</section>
+</main>
+<div data-footer></div>
+<script src="/assets/site.js"></script>
+<script>
+(function () {
+  const T = {
+    pharmacy: ['Never throw away <em>expired stock</em> again.', 'CCS POS runs your till, tracks every batch and expiry date, and shows you every outlet on one screen, even when the internet is off.', 'Your newest cashier sells like a pharmacist.', 'Tap "Flu", "Pain" or "Malaria" and see only what\'s in stock to recommend, what to ask first, when to refer, and what to offer alongside. It never gives doses.', 'The Never-Expire Pharmacy System'],
+    agro: ['Know exactly what\'s in your <em>store and on credit</em>.', 'Seeds, fertiliser, chemicals and vet products: track every batch and expiry, every customer on credit, and every branch on one screen.', 'Your counter staff sell like an agronomist.', 'Make your own quick cards ("Maize planting", "Tomato pests") so staff see what\'s in stock to recommend, in one tap.', 'The Agro-dealer Control System'],
+    shop: ['Know every kwacha <em>in every shop</em>.', 'A fast till, live stock, theft control and every shop on one dashboard, working with or without internet.', 'Bigger baskets, every sale.', 'Quick cards and "also offer" suggestions help every cashier sell the extra item, and push slow stock before it goes bad.', 'The Shop Control System'],
+    clinic: ['Patients, tests and dispensary, <em>in one system</em>.', 'Patient files, visits, tests and results, a dispensary that never sells expired stock, and every site on one screen.', 'Your dispensary works like your best pharmacist.', 'Doctors send the bill straight to the till; tests use up their reagents automatically, so you see the real profit per test.', 'The Clinic & Lab System'],
+    bakery: ['Bake to sell, <em>not to throw away</em>.', 'Recipes, baking, waste and every shop\'s sales on one screen, so you know what to bake tomorrow.', 'Every shop sells what\'s fresh first.', 'See baked vs sold vs wasted for every product and every shop, with a "bake less of…" hint.', 'The Bakery Control System'],
+  };
+  const swap = (el, html) => { el.classList.add('out'); setTimeout(() => { el.innerHTML = html; el.classList.remove('out'); }, 220); };
+  let cur = 'pharmacy';
+  const set = (t, save) => {
+    if (!T[t]) return; cur = t;
+    document.querySelectorAll('.switch button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === t)));
+    swap(document.getElementById('hH'), T[t][0]); swap(document.getElementById('hP'), T[t][1]);
+    document.getElementById('qpH').textContent = T[t][2]; document.getElementById('qpP').textContent = T[t][3];
+    document.getElementById('promoName').textContent = T[t][4];
+    if (save) try { localStorage.setItem('ccs-type', t); } catch { /* ignore */ }
+  };
+  document.querySelectorAll('.switch button').forEach((b) => b.addEventListener('click', () => set(b.dataset.t, true)));
+  const qp = new URLSearchParams(location.search).get('type'); let saved = null; try { saved = localStorage.getItem('ccs-type'); } catch { /* ignore */ }
+  if (qp || saved) set(qp || saved);
+
+  document.getElementById('waBtn').href = CCS.wa('Hi Cyber City, DEMO');
+  document.getElementById('migBtn').href = CCS.wa('Hi Cyber City, I would like you to load my stock into CCS POS (K500).');
+  CCS.offers().then((d) => {
+    if (!d) return;
+    const p = CCS.currentPromo(d); const f = CCS.freeOffer(d);
+    if (f) { document.getElementById('freeMonthly').textContent = CCS.K(f.monthly); document.getElementById('freeDays').textContent = f.trialDays || d.trialDays; }
+    if (p) {
+      document.getElementById('promoTag').lastChild.textContent = ' ' + p.name + ' · ends ' + new Date(p.until + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+      document.getElementById('promoSetup').textContent = CCS.K(p.setup); document.getElementById('promoPrice').hidden = false; document.getElementById('promoAsk').hidden = true;
+      const plans = [p.firstMonthFree ? '<span><b>Month 1 free</b></span>' : '', `<span>then <b>${CCS.K(p.monthly)}</b>/month</span>`, p.m3 != null ? `<span><b>${CCS.K(p.m3)}</b> for 3 months</span>` : '', p.m6 != null ? `<span><b>${CCS.K(p.m6)}</b> for 6 months</span>` : ''];
+      document.getElementById('promoPlans').innerHTML = plans.join('');
+      document.getElementById('promoBtn').href = '/offer';
+    }
+  });
+})();
+</script>
+</body>
+</html>

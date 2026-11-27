@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free business check with Max — Cyber City Suppliers</title>
+<meta name="description" content="Answer a few quick questions and get your own leak report: where your business loses money to expiry, theft, empty shelves and weak selling.">
+<meta name="theme-color" content="#07224A">
+<link rel="icon" href="/assets/img/cyber-city-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+body{background:var(--bg-2)}
+.chat{max-width:640px;margin:0 auto;padding:28px 18px 120px;min-height:80vh}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.progress{height:6px;background:#e4e9f1;border-radius:6px;overflow:hidden;flex:1}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green-d),var(--green));border-radius:6px;transition:width .6s var(--ease)}
+.msg{display:flex;gap:12px;align-items:flex-end;margin:18px 0;animation:in .55s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.av{width:40px;height:40px;border-radius:14px;background:var(--navy);display:grid;place-items:center;flex:none}
+.av img{width:28px;filter:brightness(0) invert(1)}
+.bubble{background:#fff;border:1px solid var(--line);border-radius:20px 20px 20px 6px;padding:14px 18px;box-shadow:var(--shadow);max-width:88%;font-size:16.5px}
+.bubble b{color:var(--navy)}
+.bubble .who{font:600 12.5px var(--display);color:var(--green-d);display:block;margin-bottom:2px}
+.me{justify-content:flex-end}
+.me .bubble{background:var(--navy);color:#fff;border-color:var(--navy);border-radius:20px 20px 6px 20px}
+.typing{display:inline-flex;gap:5px;padding:6px 2px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#b7c1d2;animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:.25;transform:translateY(-2px)}}
+.choices{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 10px 52px;animation:in .5s var(--ease) both}
+.choice{font:600 15.5px var(--body);background:#fff;border:1.5px solid var(--line);color:var(--navy);border-radius:14px;padding:12px 16px;min-height:48px;cursor:pointer;transition:all .18s var(--ease)}
+.choice:hover{border-color:var(--green);background:var(--green-l)}
+.choice:active{transform:scale(.97)}
+.choice.sel{background:var(--navy);border-color:var(--navy);color:#fff}
+.done-btn{margin-left:52px}
+.teaser{background:var(--navy);color:#dfe6f3;border-radius:22px;padding:22px;margin:16px 0 0 52px;animation:in .6s var(--ease) both}
+.teaser .n{font:700 clamp(36px,9vw,52px)/1 var(--display);color:#fff;letter-spacing:-.02em;margin:6px 0}
+.teaser .k{font-size:12px;letter-spacing:.14em;color:var(--green);font-weight:700}
+.blur{filter:blur(5px);user-select:none}
+.form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;margin:16px 0 0 52px;display:grid;gap:14px;box-shadow:var(--shadow);animation:in .6s var(--ease) both}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.report{margin:16px 0 0 52px;display:grid;gap:14px;animation:in .6s var(--ease) both}
+.lrow{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.lrow:last-child{border-bottom:0}
+.lrow b{color:var(--navy);display:block}
+.lrow small{color:var(--ink-2);display:block}
+.lrow .v{font:700 18px var(--display);color:var(--loss);white-space:nowrap}
+.fix{display:flex;gap:10px;font-size:14.5px;color:var(--ink-2);margin-top:6px}
+.fix svg{width:18px;height:18px;color:var(--green-d);flex:none;margin-top:2px}
+@media (max-width:560px){.choices,.teaser,.form,.report,.done-btn{margin-left:0}.form .two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div data-header></div>
+<main class="chat" id="chat" aria-live="polite">
+  <div class="top"><div class="progress" aria-hidden="true"><i id="bar"></i></div><span class="faint" style="font-size:13px" id="step">Free · 2 minutes</span></div>
+</main>
+<div data-footer></div>
+<script src="/assets/site.js"></script>
+<script>
+(function () {
+  const chat = document.getElementById('chat');
+  const A = { answers: {} };
+  const RATES = { expiry: 1, theft: 1.4, empty: 4, selling: 2 };
+  const TYPES = { pharmacy: 'Pharmacy', agro: 'Agro-dealer', shop: 'Shop / supermarket', clinic: 'Clinic / lab', bakery: 'Bakery', other: 'Other business' };
+  const SALES = [['Under K50,000', 30000], ['K50,000 – K100,000', 75000], ['K100,000 – K250,000', 175000], ['K250,000 – K500,000', 375000], ['Over K500,000', 650000]];
+  const total = 8; let stepN = 0;
+  const wait = (ms) => new Promise((r) => setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ms));
+  const scroll = () => setTimeout(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }), 60);
+  const progress = () => { stepN++; document.getElementById('bar').style.width = Math.min(100, (stepN / total) * 100) + '%'; document.getElementById('step').textContent = stepN >= total ? 'Your report' : `Question ${stepN} of ${total - 1}`; };
+
+  async function max(html, delay = 650) {
+    const m = document.createElement('div'); m.className = 'msg';
+    m.innerHTML = '<div class="av"><img src="/assets/img/cyber-city-mark.svg" alt=""></div><div class="bubble"><span class="who">Max · CCS</span><span class="typing"><i></i><i></i><i></i></span></div>';
+    chat.appendChild(m); scroll(); await wait(delay);
+    m.querySelector('.bubble').innerHTML = '<span class="who">Max · CCS</span>' + html; scroll();
+  }
+  function me(text) { const m = document.createElement('div'); m.className = 'msg me'; m.innerHTML = `<div class="bubble">${CCS.esc(text)}</div>`; chat.appendChild(m); scroll(); }
+  function ask(options, { multi = false } = {}) {
+    return new Promise((resolve) => {
+      const box = document.createElement('div'); box.className = 'choices'; const picked = new Set();
+      options.forEach(([label, value]) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'choice'; b.textContent = label;
+        b.onclick = () => {
+          if (!multi) { box.remove(); me(label); resolve(value); return; }
+          b.classList.toggle('sel'); if (picked.has(value)) picked.delete(value); else picked.add(value);
+          done.disabled = !picked.size;
+        };
+        box.appendChild(b);
+      });
+      let done;
+      if (multi) { done = document.createElement('button'); done.className = 'btn btn-primary'; done.textContent = 'Done'; done.disabled = true; done.style.marginTop = '4px';
+        done.onclick = () => { const labels = options.filter(([, v]) => picked.has(v)).map(([l]) => l); box.remove(); me(labels.join(', ')); resolve([...picked]); }; box.appendChild(done); }
+      chat.appendChild(box); scroll(); box.querySelector('button')?.focus({ preventScroll: true });
+    });
+  }
+
+  async function run() {
+    const known = CCS.knownLead();
+    await max(`Hi${known?.name ? ' ' + CCS.esc(known.name.split(' ')[0]) : ''}! I'm <b>Max</b> from Cyber City. In about 2 minutes I'll show you <b>where your business is losing money</b>, in kwacha. Ready?`, 900);
+    await ask([['Yes, let\'s go', 1]]);
+
+    progress();
+    await max('What kind of business do you run?');
+    A.type = await ask(Object.entries(TYPES).map(([v, l]) => [l, v])); A.answers.Business = TYPES[A.type];
+    const typeTip = {
+      pharmacy: 'Pharmacies usually lose the most to <b>expiry</b> and <b>empty shelves</b>. Let\'s see how yours looks.',
+      agro: 'Agro-dealers often lose money to <b>expired chemicals and seed</b>, and to <b>credit that never comes back</b>. Let\'s check.',
+      shop: 'Shops usually leak through <b>theft</b> and <b>stock that runs out</b> on busy days. Let\'s check yours.',
+      clinic: 'Clinics leak through the <b>dispensary</b> (expiry) and through <b>tests that cost more than they earn</b>. Let\'s look.',
+      bakery: 'Bakeries leak through <b>waste</b>: baking more than sells. Let\'s see.',
+      other: 'Most businesses leak in the same four places. Let\'s find yours.',
+    };
+    await max(typeTip[A.type]);
+
+    progress();
+    await max('How many outlets or branches do you have?');
+    A.outlets = await ask([['1', 1], ['2', 2], ['3', 3], ['4 – 6', 5], ['7 or more', 8]]); A.answers.Outlets = A.outlets;
+    await max(A.outlets > 1 ? `With ${A.outlets} outlets, stock that expires in one shop could often sell in another. Moving it in time is one of the fastest wins.` : 'One outlet is the perfect place to get control early, before you open the next one.');
+
+    progress();
+    await max('Roughly, how much does <b>one outlet</b> sell in a month?');
+    A.sales = await ask(SALES.map(([l, v]) => [l, v])); A.answers['Sales per outlet'] = SALES.find(([, v]) => v === A.sales)[0];
+
+    progress();
+    await max('How do you keep track of <b>expiry dates</b> today?');
+    A.expiry = await ask([['We don\'t really', 'none'], ['Paper or Excel', 'paper'], ['Our system warns us', 'system']]); A.answers['Expiry tracking'] = A.expiry;
+    if (A.expiry !== 'system') await max('That\'s very common, and it\'s exactly where stock quietly expires on the shelf. Noted.'); else await max('Great, that already protects you. Let\'s look at the other leaks.');
+
+    progress();
+    await max('Is the cash counted and checked at the end of <b>every shift</b>?');
+    A.cash = await ask([['Yes, every shift', 'always'], ['Sometimes', 'sometimes'], ['Not really', 'no']]); A.answers['Cash counted'] = A.cash;
+
+    progress();
+    await max('Do customers ever leave because something they wanted was <b>out of stock</b>?');
+    A.empty = await ask([['Often', 'often'], ['Sometimes', 'sometimes'], ['Rarely', 'rarely']]); A.answers['Out of stock'] = A.empty;
+
+    progress();
+    await max('Last one. What are your biggest headaches? Pick all that apply.');
+    A.pain = await ask([['Expired stock', 'expiry'], ['Theft / missing cash', 'theft'], ['Running out of stock', 'stockouts'], ['Training staff', 'staff'], ['Knowing my profit', 'reports'], ['Customers on credit', 'credit']], { multi: true });
+    A.answers.Headaches = A.pain.join(', ');
+
+    // Work out the leaks found (industry averages, applied to their sales)
+    const sales = A.sales * A.outlets;
+    const leaks = [];
+    if (A.expiry !== 'system' || A.pain.includes('expiry')) leaks.push(['expiry', 'Expired goods', 'Stock expiring on the shelf', 'Alerts at 90, 60 and 30 days, oldest stock sold first, one-tap push to another outlet.']);
+    if (A.cash !== 'always' || A.pain.includes('theft')) leaks.push(['theft', 'Theft and missing cash', 'Stock and cash that goes missing', 'Blind cash-ups every shift, cashiers never see costs, bank deposits checked against sales.']);
+    if (A.empty !== 'rarely' || A.pain.includes('stockouts')) leaks.push(['empty', 'Empty shelves', 'Customers walking out', 'A Smart To-Order List that warns before you run out, with how much to order.']);
+    leaks.push(['selling', 'Weak selling', 'Add-ons and slow stock nobody offered', 'Quick Prescribe and "also offer" suggestions so every cashier sells the extra item.']);
+    const monthly = leaks.reduce((a, [k]) => a + (sales * RATES[k]) / 100, 0);
+    A.report = { monthly: Math.round(monthly), yearly: Math.round(monthly * 12), leaks: leaks.map(([k, t]) => ({ key: k, title: t, monthly: Math.round((sales * RATES[k]) / 100) })), salesMonthly: sales };
+
+    progress();
+    await max(`Done. I found <b>${leaks.length} leaks</b> in your business.`, 1100);
+    const t = document.createElement('div'); t.className = 'teaser';
+    t.innerHTML = `<div class="k">ESTIMATED LOSS EVERY YEAR</div><div class="n">${CCS.K(A.report.yearly)}</div><div style="font-size:14px">About <b style="color:#fff">${CCS.K(A.report.monthly)}</b> a month across ${A.outlets > 1 ? A.outlets + ' outlets' : 'your outlet'}.</div>
+      <div class="blur" aria-hidden="true" style="margin-top:12px;font-size:14px">${leaks.map(([, title]) => title).join(' · ')} — and how to fix each one</div>`;
+    chat.appendChild(t); scroll();
+    await max('Where should I send your <b>full report</b>, with the fix for each leak?', 900);
+    form();
+  }
+
+  function form() {
+    const k = CCS.knownLead() || {};
+    const f = document.createElement('form'); f.className = 'form'; f.noValidate = true;
+    f.innerHTML = `<div class="two"><div class="field"><label for="fn">Your name</label><input class="input" id="fn" autocomplete="name" required value="${CCS.esc(k.name || '')}"></div>
+      <div class="field"><label for="fb">Business name</label><input class="input" id="fb" autocomplete="organization" value="${CCS.esc(k.business || '')}"></div></div>
+      <div class="two"><div class="field"><label for="fw">WhatsApp number</label><input class="input" id="fw" type="tel" inputmode="tel" autocomplete="tel" placeholder="097…" value="${CCS.esc(k.whatsapp || '')}"></div>
+      <div class="field"><label for="ft">Town</label><input class="input" id="ft" autocomplete="address-level2" placeholder="e.g. Lusaka" value="${CCS.esc(k.town || '')}"></div></div>
+      <div class="field"><label for="fe">Email (optional)</label><input class="input" id="fe" type="email" autocomplete="email" value="${CCS.esc(k.email || '')}"></div>
+      <div class="err" id="ferr" role="alert"></div>
+      <button class="btn btn-green" type="submit">Show my full report</button>
+      <p class="faint" style="font-size:13px">We only use this to send your report and help you. No spam.</p>`;
+    chat.appendChild(f); scroll(); setTimeout(() => f.querySelector('#fn').focus({ preventScroll: true }), 400);
+    f.onsubmit = async (e) => {
+      e.preventDefault();
+      const v = (id) => f.querySelector('#' + id).value.trim();
+      const err = f.querySelector('#ferr');
+      if (!v('fn')) { err.textContent = 'Please type your name.'; f.querySelector('#fn').focus(); return; }
+      if (!v('fw') && !v('fe')) { err.textContent = 'Please give a WhatsApp number or an email so I can send the report.'; f.querySelector('#fw').focus(); return; }
+      const btn = f.querySelector('button'); btn.disabled = true; btn.textContent = 'Preparing your report…'; err.textContent = '';
+      try {
+        await CCS.saveLead({ source: 'business-check', name: v('fn'), business: v('fb'), businessType: A.type, outlets: A.outlets, town: v('ft'), whatsapp: v('fw'), email: v('fe'), answers: A.answers, report: A.report });
+        A.name = v('fn'); f.remove(); me(`${v('fn')}${v('fb') ? ', ' + v('fb') : ''}`); report();
+      } catch (ex) { err.textContent = ex.message || 'Could not save. Check your internet and try again.'; btn.disabled = false; btn.textContent = 'Show my full report'; }
+    };
+  }
+
+  async function report() {
+    await max(`Thank you, ${CCS.esc(A.name.split(' ')[0])}. Here's your leak report.`, 700);
+    const r = document.createElement('div'); r.className = 'report';
+    const many = A.outlets > 1;
+    r.innerHTML = `<div class="card" style="padding:22px">
+        ${A.report.leaks.map((l) => `<div class="lrow"><div><b>${CCS.esc(l.title)}</b><div class="fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>${CCS.esc(({ expiry: 'Alerts at 90, 60 and 30 days, oldest stock first, one-tap push to another outlet.', theft: 'Blind cash-ups every shift, cashiers never see costs, bank deposits checked against sales.', empty: 'Smart To-Order List warns before you run out, with how much to order.', selling: 'Quick Prescribe and "also offer" suggestions help every cashier sell more.' })[l.key])}</span></div></div><span class="v">${CCS.K(l.monthly)}/mo</span></div>`).join('')}
+        <div class="lrow" style="border-top:2px solid var(--navy)"><b>Total every year</b><span class="v" style="font-size:22px">${CCS.K(A.report.yearly)}</span></div>
+        <p class="faint" style="font-size:12.5px;margin-top:8px">Estimate using industry averages (expiry ~1%, theft 1.4%, empty shelves ~4%, weak selling ~2% of sales) applied to your answers.</p></div>`;
+    chat.appendChild(r); scroll();
+    await max(many
+      ? `With ${A.outlets} outlets, the fastest way to close these leaks is our <b>done-for-you setup</b>: we install CCS POS, load your stock and train your team, and you're <b>live in 7 days, guaranteed</b>.`
+      : 'You can start closing these leaks today: <b>download CCS POS free for 21 days</b>, or let us set it up for you.', 900);
+    const offers = await CCS.offers(); const promo = CCS.currentPromo(offers);
+    const b = document.createElement('div'); b.className = 'choices';
+    const waText = `Hi Cyber City, I did the free business check. ${A.answers.Business}, ${A.outlets} outlet(s). Estimated leak ${CCS.K(A.report.yearly)} a year. I'd like a demo.`;
+    b.innerHTML = `<a class="btn btn-green" href="${CCS.wa(waText)}">${CCS.WA_ICON} Book a free demo on WhatsApp</a>
+      ${promo ? `<a class="btn btn-primary" href="/offer">See the ${CCS.esc(promo.name)} offer</a>` : ''}
+      <a class="btn btn-ghost" href="/downloads">Download free</a>`;
+    chat.appendChild(b); scroll();
+  }
+  run();
+})();
+</script>
+</body>
+</html>
