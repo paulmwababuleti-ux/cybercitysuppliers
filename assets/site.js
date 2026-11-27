@@ -27,7 +27,7 @@
   CCS.saveLead = async (lead) => {
     const res = await rpc('ccs_lead_submit', { p: { page: location.pathname, ...lead } });
     try { fetch(`${CCS.cloud.url}/functions/v1/ccs-lead-notify`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); } catch { /* ignore */ }
-    try { localStorage.setItem('ccs-lead', JSON.stringify({ name: lead.name, business: lead.business, whatsapp: lead.whatsapp, phone: lead.phone, email: lead.email, businessType: lead.businessType, outlets: lead.outlets, town: lead.town, years: lead.years, id: res?.id, token: res?.token, at: Date.now() })); } catch { /* ignore */ }
+    try { localStorage.setItem('ccs-lead', JSON.stringify({ name: lead.name, business: lead.business, whatsapp: lead.whatsapp, phone: lead.phone, email: lead.email, businessType: lead.businessType, outlets: lead.outlets, town: lead.town, years: lead.years, id: res?.id, token: res?.token, code: res?.code, at: Date.now() })); } catch { /* ignore */ }
     return res;
   };
   // Add more answers to a lead saved earlier (same visitor). Falls back to a new lead if the link is lost.

@@ -32,7 +32,7 @@
 .scene svg{width:100%;height:auto;display:block}
 .sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite}
 @keyframes sway{50%{transform:rotate(3deg)}}
-.glow{animation:glo 4s ease-in-out infinite}@keyframes glo{50%{opacity:.55}}
+.sglow{animation:glo 4s ease-in-out infinite}@keyframes glo{50%{opacity:.55}}
 .cone{animation:cone 6s ease-in-out infinite}@keyframes cone{50%{opacity:.35}}
 .paper{animation:paper 5s ease-in-out infinite}@keyframes paper{0%,20%{transform:translateY(0)}60%,80%{transform:translateY(-10px)}100%{transform:translateY(0)}}
 .spark{animation:spark 5s ease-in-out infinite;opacity:0}.spark.s2{animation-delay:1.6s}.spark.s3{animation-delay:3.2s}
@@ -308,6 +308,7 @@
 .tl small{font-size:13.5px;color:var(--ink-2);max-width:170px}
 /* pricing */
 .cards2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px;align-items:start}
+#flow .cards2{grid-template-columns:1fr;margin-top:18px}
 @media (max-width:760px){.cards2{grid-template-columns:1fr}}
 .pk{margin-top:0}
 .pk.hot{position:relative}
@@ -353,7 +354,7 @@
 <header class="hero">
   <div class="wrap">
     <div>
-      <h1 class="in">Forget everything you know about messy shop tills.<em>Catch expiring stock and missing cash — automatically.</em></h1>
+      <h1 class="in">What if your shop has been losing money<em>and you just haven't been able to see it?</em></h1>
       <p class="sub in d1">Built for Zambian pharmacies and retail shops. Take our free 60-second Leak Check to see what your shop is losing, and get a custom 30-day fix on WhatsApp.</p>
       <div class="go in d2"><a class="btn btn-green pulse" href="#flow" id="start">See what I'm losing — free (1 min)</a><small>No sign-up to see your number.</small></div>
     </div>
@@ -373,7 +374,7 @@
           <rect x="164" y="84" width="18" height="36" rx="9" fill="#f3c4c4"/><rect x="188" y="90" width="28" height="30" rx="4" fill="#bcd3f2"/><rect x="222" y="82" width="22" height="38" rx="4" fill="#cfe8bb"/><rect x="250" y="96" width="44" height="24" rx="4" fill="#e2e8f0"/>
           <rect x="74" y="156" width="34" height="34" rx="4" fill="#f8d9b5"/><rect x="114" y="150" width="20" height="40" rx="10" fill="#cfe8bb"/><rect x="140" y="160" width="40" height="30" rx="4" fill="#bcd3f2"/>
           <rect x="186" y="152" width="24" height="38" rx="4" fill="#f3c4c4"/><rect x="216" y="158" width="32" height="32" rx="4" fill="#e2e8f0"/><rect x="254" y="148" width="22" height="42" rx="11" fill="#f8d9b5"/><rect x="280" y="160" width="20" height="30" rx="4" fill="#cfe8bb"/>
-          <rect x="248" y="104" width="12" height="4" rx="2" fill="#f59e0b" class="glow"/>
+          <rect x="248" y="104" width="12" height="4" rx="2" fill="#f59e0b" class="sglow"/>
         </g>
         <!-- lamp -->
         <line x1="400" y1="20" x2="400" y2="96" stroke="#9aa6bb" stroke-width="2"/>
@@ -393,11 +394,11 @@
         <!-- POS terminal -->
         <rect x="300" y="250" width="110" height="14" rx="5" fill="#cbd5e1"/>
         <rect x="346" y="224" width="18" height="30" fill="#94a3b8"/>
-        <circle cx="355" cy="170" r="80" fill="url(#scr)" class="glow" opacity=".7"/>
+        <circle cx="355" cy="170" r="80" fill="url(#scr)" class="sglow" opacity=".7"/>
         <rect x="290" y="120" width="130" height="104" rx="12" fill="#0b1730"/>
         <rect x="298" y="128" width="114" height="88" rx="7" fill="#fff"/>
         <rect x="306" y="136" width="60" height="7" rx="3" fill="#07224A"/>
-        <rect x="306" y="150" width="98" height="12" rx="4" fill="#EEF7E6"/><rect x="306" y="166" width="98" height="12" rx="4" fill="#fff4e0" class="glow"/><rect x="306" y="182" width="98" height="12" rx="4" fill="#EEF7E6"/>
+        <rect x="306" y="150" width="98" height="12" rx="4" fill="#EEF7E6"/><rect x="306" y="166" width="98" height="12" rx="4" fill="#fff4e0" class="sglow"/><rect x="306" y="182" width="98" height="12" rx="4" fill="#EEF7E6"/>
         <rect x="350" y="199" width="54" height="11" rx="4" fill="#5BB912"/>
         <!-- basket -->
         <rect x="440" y="236" width="56" height="26" rx="6" fill="#bcd3f2"/><rect x="448" y="226" width="14" height="14" rx="3" fill="#f3c4c4"/><rect x="466" y="222" width="12" height="18" rx="6" fill="#cfe8bb"/>
@@ -501,7 +502,7 @@
   </section>
 
   <!-- 2 result -->
-  <section class="scr" data-s="result" data-p="22">
+  <section class="scr" data-s="result" data-p="15">
     <div class="say st"><span class="av"><img src="/assets/img/cyber-city-mark.svg" alt=""></span><div class="bub" id="sayResult"></div></div>
     <div class="loss st">
       <div class="od" id="lossMonth">K0</div>
@@ -518,7 +519,7 @@
   </section>
 
   <!-- 3 who -->
-  <section class="scr" data-s="who" data-p="35">
+  <section class="scr" data-s="who" data-p="25">
     <div class="say st"><span class="av"><img src="/assets/img/cyber-city-mark.svg" alt=""></span><div class="bub">Before I show you how to stop it — who am I talking to?</div></div>
     <div class="q st"><div class="field"><label for="n">Your first name</label><input class="input" id="n" autocomplete="given-name" placeholder="e.g. Ketty"></div></div>
     <div class="q st"><label>What kind of business?</label>
@@ -528,7 +529,7 @@
   </section>
 
   <!-- 4 pains -->
-  <section class="scr" data-s="pains" data-p="48">
+  <section class="scr" data-s="pains" data-p="38">
     <div class="say st"><span class="av"><img src="/assets/img/cyber-city-mark.svg" alt=""></span><div class="bub" id="sayPains"></div></div>
     <h2 class="st">What gives you the most headaches?</h2>
     <p class="hint st">Pick up to 3.</p>
@@ -538,7 +539,7 @@
   </section>
 
   <!-- 5 cheer + fixes -->
-  <section class="scr" data-s="cheer" data-p="62">
+  <section class="scr" data-s="cheer" data-p="50">
     <div class="cheer st">
       <div class="medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0z"/><path d="M17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg></div>
       <h2 id="cheerTitle">Well done.</h2>
@@ -551,7 +552,7 @@
   </section>
 
   <!-- 6 dream -->
-  <section class="scr" data-s="dream" data-p="74">
+  <section class="scr" data-s="dream" data-p="60">
     <div class="say st"><span class="av"><img src="/assets/img/cyber-city-mark.svg" alt=""></span><div class="bub">Now picture all of that sorted…</div></div>
     <h2 class="st">How would your life be different?</h2>
     <p class="hint st">Pick the one that matters most.</p>
@@ -562,14 +563,14 @@
   </section>
 
   <!-- 7 plan -->
-  <section class="scr" data-s="plan" data-p="86">
+  <section class="scr" data-s="plan" data-p="70">
     <div class="say st"><span class="av"><img src="/assets/img/cyber-city-mark.svg" alt=""></span><div class="bub" id="sayPlan"></div></div>
     <div class="st" id="planBox"></div>
     <div class="go2 st"><button class="btn btn-green" data-next="send">Send me this plan</button></div>
   </section>
 
   <!-- 8 send -->
-  <section class="scr" data-s="send" data-p="94">
+  <section class="scr" data-s="send" data-p="80">
     <div class="say st"><span class="av"><img src="/assets/img/cyber-city-mark.svg" alt=""></span><div class="bub" id="saySend"></div></div>
     <h2 class="st">Your custom 30-day profit-protection plan is ready. Where should Mwaba send it?</h2>
     <form id="f-send" novalidate>
@@ -578,22 +579,39 @@
         <div class="field"><label for="b">Business name</label><input class="input" id="b" autocomplete="organization"></div>
         <div class="field"><label for="ry">How long in business?</label><select class="input" id="ry"><option value="">Choose…</option><option>Under 1 year</option><option>1–3 years</option><option>3–5 years</option><option>5–10 years</option><option>Over 10 years</option></select></div>
       </div>
-      <div class="q st"><div class="field"><label for="em">Email (optional)</label><input class="input" id="em" type="email" inputmode="email" autocomplete="email"></div></div>
+      <div class="q st"><div class="field"><label for="em">Email</label><input class="input" id="em" type="email" inputmode="email" autocomplete="email"></div></div>
       <div class="err" id="e8" role="alert"></div>
       <div class="go2 st"><button class="btn btn-primary" type="submit">Get my plan</button></div>
     </form>
   </section>
 
-  <!-- 9 commit -->
-  <section class="scr" data-s="commit" data-p="100">
+  <!-- 9 ready to commit -->
+  <section class="scr" data-s="commit" data-p="88">
     <div class="say st"><span class="av"><img src="/assets/img/cyber-city-mark.svg" alt=""></span><div class="bub" id="sayCommit"></div></div>
+    <h2 class="st">Are you ready to commit to making this a reality?</h2>
+    <div class="st" id="vsBox"></div>
+    <div class="go2 st"><button class="btn btn-green pulse" type="button" data-next="offers">Yes — I'm ready to commit</button></div>
     <div class="done st"><b>Your plan is saved.</b> Keep this link — it's yours.
       <div class="linkbox"><input class="input" id="planLink" readonly><a class="btn btn-ghost" id="openPlan" href="#" target="_blank" rel="noopener">Open</a></div>
+      <a class="skip" id="selfWa" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:8px">Send my plan to my WhatsApp</a>
     </div>
-    <div class="go2 st">
-      <a class="btn btn-green" id="selfWa" href="#" target="_blank" rel="noopener">Send it to my WhatsApp</a>
-      <a class="btn btn-primary" href="#start-now" id="toPricing">Choose how to start →</a>
+  </section>
+
+  <!-- 10 offers -->
+  <section class="scr" data-s="offers" data-p="94">
+    <div class="say st"><span class="av"><img src="/assets/img/cyber-city-mark.svg" alt=""></span><div class="bub" id="sayOffers"></div></div>
+    <h2 class="st">Which way suits you best?</h2>
+    <div class="st" id="offersBox"></div>
+  </section>
+
+  <!-- 11 done -->
+  <section class="scr" data-s="done" data-p="100">
+    <div class="cheer st">
+      <div class="medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h2 id="doneTitle">You're all set.</h2>
+      <p id="doneText"></p>
     </div>
+    <div class="go2 st" id="doneActs"></div>
   </section>
 </main>
 
@@ -618,31 +636,46 @@
       <div class="pk hot">
         <h3>Done for you</h3>
         <p style="margin-top:6px;font-size:15px">We install CCS POS, load your stock and train your team.</p>
-        <span class="spots"><i></i> <span id="spotsTxt">5 spots a month</span></span>
-        <div class="price" id="pPrice" hidden></div>
-        <div class="plans" id="pPlans"></div>
+        <span class="spots"><i></i> <span class="js-spots">5 spots a month</span></span>
+        <div class="price js-price" hidden></div>
+        <div class="plans js-plans"></div>
         <div class="guar"><b>Live in 7 days, guaranteed</b> — or your first 2 months are free.</div>
-        <div class="go2"><a class="btn btn-green" id="payBtn" href="#" target="_blank" rel="noopener">Reserve my spot on WhatsApp</a></div>
+        <div class="go2"><a class="btn btn-green js-pay" href="#" target="_blank" rel="noopener">Reserve my spot — pay on WhatsApp</a></div>
         <p style="font-size:13px;color:#9fb0cf;margin-top:8px;text-align:center">Opens WhatsApp with your message ready to send.</p>
       </div>
       <div class="pk">
         <h3>Try it yourself, free</h3>
         <div class="price"><span class="tdays">21</span> days free <small>then <span class="kmo">K500</span>/month</small></div>
         <ul><li>Install it yourself in a few minutes</li><li>Cancel any time — your data stays yours</li></ul>
-        <label class="mig" id="migBox"><input type="checkbox" id="migChk"><span><b>Add stock migration — <span class="kmig">K500</span> once</b><p>Send us your stock list and we load it for you, online. We never need to visit.</p></span></label>
+        <label class="mig"><input type="checkbox" class="js-mig"><span><b>Add stock migration — <span class="kmig">K500</span> once</b><p>Send us your stock list and we load it for you, online. We never need to visit.</p></span></label>
         <div class="os">
           <a class="btn btn-primary" data-asset="win" href="#">Windows <small>10 or 11</small></a>
           <a class="btn btn-ghost" data-asset="x64" href="#">Mac · Intel <small>before 2021</small></a>
           <a class="btn btn-ghost" data-asset="arm64" href="#">Mac · Apple chip <small>M1 and newer</small></a>
         </div>
-        <a class="btn btn-green" id="migBtn" href="#" target="_blank" rel="noopener" hidden style="width:100%;margin-top:10px">Book my K500 migration on WhatsApp</a>
-        <p class="fine" id="dlMissing" hidden>The newest installer is being published — the button sends you to WhatsApp and we'll send it straight to you.</p>
+        <a class="btn btn-green js-migbtn" href="#" target="_blank" rel="noopener" hidden style="width:100%;margin-top:10px">Book my K500 migration on WhatsApp</a>
+        <p class="fine js-dlmiss" hidden>The newest installer is being published — the button sends you to WhatsApp and we'll send it straight to you.</p>
         <p style="font-family:var(--display);font-weight:600;color:var(--green-d);margin-top:12px">This is how confident we are.</p>
       </div>
     </div>
   </div>
 </section>
 
+<div class="drawer" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gateT">
+  <div class="pane">
+    <div class="dr-h"><h3 id="gateT">Quick details first</h3><button class="dr-x" type="button" aria-label="Close">✕</button></div>
+    <form class="dr-b" id="gateForm" novalidate>
+      <p class="muted" style="font-size:15px">So we can set you up and reach you if you get stuck. 30 seconds.</p>
+      <div class="q two"><div class="field"><label for="gn">Your name</label><input class="input" id="gn" autocomplete="name"></div><div class="field"><label for="gb">Business name</label><input class="input" id="gb" autocomplete="organization"></div></div>
+      <div class="q two"><div class="field"><label for="gt">Type of business</label><select class="input" id="gt"><option value="pharmacy">Pharmacy</option><option value="agro">Agro-dealer</option><option value="shop">Shop / supermarket</option><option value="bakery">Bakery</option><option value="hardware">Hardware</option><option value="clinic">Clinic / lab</option><option value="other">Other</option></select></div>
+        <div class="field"><label for="gy">How long in business?</label><select class="input" id="gy"><option>Under 1 year</option><option>1–3 years</option><option>3–5 years</option><option>5–10 years</option><option>Over 10 years</option></select></div></div>
+      <div class="q two"><div class="field"><label for="gw">WhatsApp number</label><input class="input" id="gw" type="tel" inputmode="tel" placeholder="097…"></div><div class="field"><label for="ge">Email</label><input class="input" id="ge" type="email" inputmode="email" autocomplete="email"></div></div>
+      <div class="q"><div class="field"><label for="gs">Roughly how much you sell a month (K)</label><input class="input" id="gs" inputmode="numeric" placeholder="e.g. 100,000"></div></div>
+      <div class="err" id="gErr" role="alert" style="margin-top:8px"></div>
+      <div class="go2"><button class="btn btn-green" type="submit" id="gGo">Continue</button></div>
+    </form>
+  </div>
+</div>
 <button class="help-pill" id="helpPill" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 .5c0 1.7-2.5 2-2.5 3.5M12 17h.01"/></svg><span>Need help?<span class="long"> 2-min setup &amp; training</span></span></button>
 <div class="drawer" id="helpDrawer" hidden role="dialog" aria-modal="true" aria-labelledby="drTitle">
   <div class="pane">
@@ -696,12 +729,12 @@
   // ---- screens
   const order = [...document.querySelectorAll('.scr')].map((s) => s.dataset.s);
   const hist = [];
-  const msgs = { sales: 'Free leak check', result: 'Your leak report', who: 'Getting to know you', pains: 'Finding your biggest leak', cheer: "You're over halfway", dream: 'Almost there', plan: 'Your 30-day plan', send: 'One last step', commit: 'Done!' };
+  const msgs = { sales: 'Free leak check', result: 'Your leak report', who: 'Getting to know you', pains: 'Finding your biggest leak', cheer: "You're over halfway", dream: 'Almost there', plan: 'Your 30-day plan', send: 'Saving your plan', commit: 'Your plan is ready', offers: 'Choose how to start', done: 'Complete!' };
   function setBar(name) {
     const s = document.querySelector(`.scr[data-s="${name}"]`); const pct = Number(s.dataset.p);
     $('barFill').style.width = pct + '%'; $('barText').textContent = msgs[name];
     const from = num($('barPct').textContent); countUp($('barPct'), from, pct, 800, (v) => Math.round(v) + '%');
-    $('backBtn').classList.toggle('on', hist.length > 0 && name !== 'commit');
+    $('backBtn').classList.toggle('on', hist.length > 0 && !['commit', 'done'].includes(name));
   }
   function go(name, back) {
     const cur = document.querySelector('.scr.on'); if (cur) { cur.classList.remove('on', 'back'); if (!back) hist.push(cur.dataset.s); }
@@ -838,46 +871,99 @@
     } catch (ex) { err.textContent = ex.message || 'Could not save. Check your internet and try again.'; btn.disabled = false; btn.textContent = 'Get my plan'; }
   });
 
-  // ---- 9 commit
-  const planUrl = () => { const k = CCS.knownLead(); return k && k.id ? `${location.origin}/plan?l=${k.id}&t=${k.token}` : ''; };
+  // ---- 9 ready to commit
+  const planUrl = () => { const k = CCS.knownLead(); return k && k.id && S.pains.length ? `${location.origin}/plan?l=${k.id}&t=${k.token}` : ''; };
   const intl = (w) => { let d = String(w || '').replace(/\D/g, ''); if (d.startsWith('0')) d = '260' + d.slice(1); else if (d.length === 9) d = '260' + d; return d; };
   enter.commit = () => {
     const url = planUrl(); $('planLink').value = url; $('openPlan').href = url || '#';
-    say($('sayCommit'), `Your plan is ready, <b>${esc(first())}</b>. The only thing left is to start.`, 800);
+    say($('sayCommit'), `Your plan is ready, <b>${esc(first())}</b>.`, 700);
+    const keep = CCS.keepFor(S.sales, S.branches);
+    $('vsBox').innerHTML = S.loss ? `<div class="planx" style="padding:18px"><div class="planx-vs" style="margin-top:0"><div><span>Losing now</span><b class="bad">${K(S.loss)}<small>/month</small></b></div><i>→</i><div><span>With CCS POS, we estimate you keep</span><b class="good">${K(keep)}<small>/month</small></b></div></div><p style="color:#c4cee2;font-size:14.5px;margin-top:12px">That's about <b style="color:#fff">${K(keep * 12)} a year</b> staying in your business. The only thing left is to start.</p></div>` : '';
     const k = CCS.knownLead();
     $('selfWa').href = `https://wa.me/${intl(k && k.whatsapp)}?text=${encodeURIComponent(`My CCS POS 30-day profit-protection plan: ${url}`)}`;
+  };
+
+  // ---- offers (same cards as the page section, cloned into the flow)
+  const cardsSrc = document.querySelector('#start-now .cards2');
+  $('offersBox').appendChild(cardsSrc.cloneNode(true));
+  enter.offers = () => say($('sayOffers'), `Good decision, <b>${esc(first())}</b>. Pick the start that suits you.`, 700);
+
+  // ---- 11 done (only reached by committing)
+  const done = (mode) => {
+    const n = first();
+    $('doneTitle').textContent = n ? `You're in, ${n}!` : "You're in!";
+    if (mode === 'pay') { $('doneText').innerHTML = 'WhatsApp is open with your message. <b>Press send</b> — Mwaba will reply with how to pay and book your setup day. Live in 7 days, guaranteed.';
+      $('doneActs').innerHTML = `<a class="btn btn-green" href="${CCS.wa(payMsg())}" target="_blank" rel="noopener">WhatsApp didn't open? Tap here</a>`; }
+    else if (mode === 'mig') { $('doneText').innerHTML = 'WhatsApp is open with your message. <b>Press send</b> and we\'ll send you the stock template and how to pay the migration.';
+      $('doneActs').innerHTML = `<a class="btn btn-green" href="${CCS.wa(migMsg())}" target="_blank" rel="noopener">WhatsApp didn't open? Tap here</a>`; }
+    else { const code = (CCS.knownLead() || {}).code; $('doneText').innerHTML = `Your download is on its way. Your <b>${document.querySelector('.tdays').textContent} free days</b> start when you open CCS POS. We'll check in on WhatsApp to make sure it's running.${code ? `<span style="display:block;margin-top:14px;background:var(--bg-2);border:1.5px dashed var(--green);border-radius:14px;padding:12px;color:var(--navy)">Your setup code<b style="display:block;font:700 26px var(--display);letter-spacing:.08em">${esc(code)}</b><small style="color:var(--ink-2)">Keep it — you'll type it when you set up CCS POS, so we can link your account.</small></span>` : ''}`;
+      $('doneActs').innerHTML = '<button class="btn btn-primary" type="button" id="doneHelp">Show me how to install</button>';
+      $('doneHelp').addEventListener('click', () => $('helpPill').click()); }
+    if (document.querySelector('.scr.on')?.dataset.s !== 'done') go('done');
     setTimeout(confetti, reduce ? 0 : 300);
   };
-  $('toPricing').addEventListener('click', (e) => { e.preventDefault(); $('start-now').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
 
-  // ---- pricing (works with or without the quiz)
+  // ---- pricing: works in the page section and in the flow
   let promo = null;
   const who = () => { const k = CCS.knownLead() || {}; const n = (S.name || k.name || '').split(/\s+/)[0]; const b = S.business || k.business; return n ? `I'm ${n}${b ? ' from ' + b : ''}. ` : ''; };
+  const all = (sel) => document.querySelectorAll(sel);
   CCS.offers().then((d) => {
     const f = CCS.freeOffer(d);
-    if (f) { document.querySelectorAll('.tdays').forEach((x) => (x.textContent = f.trialDays || d.trialDays || 21)); document.querySelectorAll('.kmo').forEach((x) => (x.textContent = K(f.monthly))); if (f.migration != null) document.querySelectorAll('.kmig').forEach((x) => (x.textContent = K(f.migration))); }
+    if (f) { all('.tdays').forEach((x) => (x.textContent = f.trialDays || d.trialDays || 21)); all('.kmo').forEach((x) => (x.textContent = K(f.monthly))); if (f.migration != null) all('.kmig').forEach((x) => (x.textContent = K(f.migration))); }
     promo = CCS.currentPromo(d); if (!promo) return;
-    $('pPrice').innerHTML = `${K(promo.setup)} <small>per shop, once</small>`; $('pPrice').hidden = false;
-    $('pPlans').innerHTML = [promo.firstMonthFree ? '<span>Month 1 free</span>' : '', `<span>then ${K(promo.monthly)}/month</span>`, promo.m3 != null ? `<span>${K(promo.m3)} for 3 months</span>` : '', promo.m6 != null ? `<span>${K(promo.m6)} for 6 months</span>` : ''].join('');
-    $('spotsTxt').textContent = `${promo.name} · 5 spots a month`;
+    all('.js-price').forEach((x) => { x.innerHTML = `${K(promo.setup)} <small>per shop, once</small>`; x.hidden = false; });
+    all('.js-plans').forEach((x) => { x.innerHTML = [promo.firstMonthFree ? '<span>Month 1 free</span>' : '', `<span>then ${K(promo.monthly)}/month</span>`, promo.m3 != null ? `<span>${K(promo.m3)} for 3 months</span>` : '', promo.m6 != null ? `<span>${K(promo.m6)} for 6 months</span>` : ''].join(''); });
+    all('.js-spots').forEach((x) => (x.textContent = `${promo.name} · 5 spots a month`));
   });
   const payMsg = () => { const url = planUrl(); const pk = promo ? `the ${promo.name} package (${K(promo.setup)} setup${promo.firstMonthFree ? ', first month free' : ''}, then ${K(promo.monthly)}/month)` : "this month's done-for-you package";
-    return `Hi Mwaba, ${who()}${url ? `I've seen my 30-day plan: ${url}\n\n` : ''}I'm ready to start with ${pk}. Where do I send the money?`; };
-  const migMsg = () => `Hi Mwaba, ${who()}I'm installing CCS POS myself and I'd like you to move my stock in (${document.querySelector('.kmig').textContent}). Where do I send the money?`;
-  $('payBtn').addEventListener('pointerdown', () => { $('payBtn').href = CCS.wa(payMsg()); });
-  $('payBtn').addEventListener('click', () => { $('payBtn').href = CCS.wa(payMsg()); track({ stage: 'ready_to_pay', answers: { 'Ready to pay': promo ? promo.name : 'Done-for-you' } }, true); });
-  $('migChk').addEventListener('change', () => { const on = $('migChk').checked; $('migBox').classList.toggle('on', on); $('migBtn').hidden = !on; });
-  $('migBtn').addEventListener('pointerdown', () => { $('migBtn').href = CCS.wa(migMsg()); });
-  $('migBtn').addEventListener('click', () => { $('migBtn').href = CCS.wa(migMsg()); track({ stage: 'wants_migration', answers: { 'Data migration': 'Wants K500 migration' } }, true); });
+    return `Hi Mwaba, ${who()}${url ? `I've seen my 30-day plan: ${url}\n\n` : ''}I'm ready to commit and start with ${pk}. Where do I send the money?${codeLine()}`; };
+  const migMsg = () => `Hi Mwaba, ${who()}I'm installing CCS POS myself and I'd like you to move my stock in (${document.querySelector('.kmig').textContent}). Where do I send the money?${codeLine()}`;
+  const codeLine = () => { const c = (CCS.knownLead() || {}).code; return c ? `\n\nMy setup code: ${c}` : ''; };
+  const hasLead = () => { const k = CCS.knownLead(); return !!(k && k.id && (k.whatsapp || k.email)); };
+
+  // details gate for visitors who skipped the Leak Check
+  let pending = null;
+  const gate = $('gate');
+  const openGate = (fn) => { pending = fn; gate.hidden = false; requestAnimationFrame(() => gate.classList.add('open')); setTimeout(() => $('gn').focus(), 350); };
+  const closeGate = () => { gate.classList.remove('open'); setTimeout(() => (gate.hidden = true), 350); };
+  gate.addEventListener('click', (e) => { if (e.target === gate || e.target.closest('.dr-x')) closeGate(); });
+  $('gs').addEventListener('input', (e) => { const n = num(e.target.value); e.target.value = n ? n.toLocaleString('en-US') : ''; });
+  $('gateForm').addEventListener('submit', async (e) => {
+    e.preventDefault(); const v = (id) => $(id).value.trim(); const err = $('gErr');
+    if (!v('gn')) { err.textContent = 'Please type your name.'; $('gn').focus(); return; }
+    if (String(num(v('gw'))).length < 9) { err.textContent = 'Please check your WhatsApp number.'; $('gw').focus(); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('ge'))) { err.textContent = 'Please type a valid email.'; $('ge').focus(); return; }
+    $('gGo').disabled = true; $('gGo').textContent = 'One moment…'; err.textContent = '';
+    try {
+      await CCS.saveLead({ source: 'pricing', stage: 'details', name: v('gn'), business: v('gb'), businessType: $('gt').value, years: $('gy').value, whatsapp: v('gw'), email: v('ge'),
+        answers: { 'Monthly sales (all shops)': v('gs') ? 'K' + v('gs') : '' }, report: { monthlySalesAllShops: num(v('gs')) } });
+      closeGate(); const fn = pending; pending = null; fn && fn();
+    } catch (ex) { err.textContent = ex.message || 'Could not continue. Check your internet and try again.'; }
+    $('gGo').disabled = false; $('gGo').textContent = 'Continue';
+  });
+
+  const inFlow = (el) => !!el.closest('#flow');
+  document.addEventListener('click', (e) => {
+    const pay = e.target.closest('.js-pay'), mig = e.target.closest('.js-migbtn'), dl = e.target.closest('[data-asset]');
+    const a = pay || mig || dl; if (!a) return;
+    const act = () => {
+      if (pay) { track({ stage: 'ready_to_pay', answers: { 'Ready to pay': promo ? promo.name : 'Done-for-you' } }, true); return { url: CCS.wa(payMsg()), mode: 'pay' }; }
+      if (mig) { track({ stage: 'wants_migration', answers: { 'Data migration': 'Wants K500 migration' } }, true); return { url: CCS.wa(migMsg()), mode: 'mig' }; }
+      track({ stage: 'self_install', answers: { Wants: 'Free self-install (' + dl.dataset.asset + ')' } }, true); return { url: dl.href, mode: 'dl' };
+    };
+    if (!hasLead()) { e.preventDefault(); openGate(() => { const r = act(); location.href = r.url; if (inFlow(a)) done(r.mode); }); return; }
+    const r = act(); a.href = r.url;
+    if (inFlow(a)) setTimeout(() => done(r.mode), 400);
+  });
+  document.addEventListener('change', (e) => { const c = e.target.closest('.js-mig'); if (!c) return; const card = c.closest('.pk'); c.closest('.mig').classList.toggle('on', c.checked); card.querySelector('.js-migbtn').hidden = !c.checked; });
   (async () => {
     let assets = [];
     try { const r = await fetch('https://api.github.com/repos/paulmwababuleti-ux/ccs-pos-releases/releases/latest'); if (r.ok) assets = (await r.json()).assets || []; } catch { /* ignore */ }
-    const find = (re) => assets.find((a) => re.test(a.name));
+    const find = (re) => assets.find((x) => re.test(x.name));
     const map = { win: find(/\.exe$/i), x64: find(/x64\.dmg$/i) || find(/\.dmg$/i), arm64: find(/arm64\.dmg$/i) };
     let missing = false;
-    for (const [key, a] of Object.entries(map)) { const btn = document.querySelector(`[data-asset="${key}"]`); if (a) btn.href = a.browser_download_url; else { missing = true; btn.target = '_blank'; btn.href = CCS.wa(`Hi Mwaba, please send me the CCS POS installer for ${btn.firstChild.textContent.trim()}.`); }
-      btn.addEventListener('click', () => track({ stage: 'self_install', answers: { Wants: 'Free self-install (' + key + ')' } }, true)); }
-    $('dlMissing').hidden = !missing;
+    for (const [key, x] of Object.entries(map)) all(`[data-asset="${key}"]`).forEach((btn) => { if (x) btn.href = x.browser_download_url; else { missing = true; btn.target = '_blank'; btn.href = CCS.wa(`Hi Mwaba, please send me the CCS POS installer for ${btn.firstChild.textContent.trim()}.`); } });
+    all('.js-dlmiss').forEach((p) => (p.hidden = !missing));
   })();
 
   // ---- proof stories, timeline, help drawer, hero live preview

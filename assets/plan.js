@@ -9,6 +9,9 @@
     ['Empty shelves — customers walk out', 0.04],
     ["Sales your staff didn't make", 0.02],
   ];
+  // How much of each leak CCS POS can realistically win back (conservative estimates).
+  CCS.RECOVER = [0.8, 0.7, 0.5, 0.5];
+  CCS.keepFor = (sales, branches) => Math.round((Number(sales) || 0) * (Number(branches) || 1) * CCS.RATES.reduce((a, r, i) => a + r[1] * CCS.RECOVER[i], 0));
   CCS.lossFor = (sales, branches) => Math.round((Number(sales) || 0) * (Number(branches) || 1) * CCS.RATES.reduce((a, r) => a + r[1], 0));
 
   // Every problem we solve: what it is, the real screen, the fix, and when it shows up in the 30 days.
@@ -38,10 +41,10 @@
   // d = { name, business, sales, branches, pains:[keys], dream }
   CCS.planItems = (d) => {
     const pains = (d.pains || []).filter((k) => CCS.PAINS[k]);
-    const half = Math.round(CCS.lossFor(d.sales, d.branches) / 2);
+    const keep = CCS.keepFor(d.sales, d.branches);
     const items = [{ at: 'Day 1–7', t: 'CCS POS is running in your shop', x: 'Installed, your stock loaded and your team shown how to use it. Live in 7 days — or your first 2 months are free.' }];
     pains.map((k) => CCS.PAINS[k]).sort((a, b) => a.when - b.when).forEach((p) => items.push({ at: p.at, t: p.mt, x: p.mx }));
-    items.push({ at: 'Day 30', t: 'Your first month in numbers', x: half ? `If we stop just half of these leaks, that's about ${K(half)} back in your business this month — ${K(half * 12)} a year.` : 'You see exactly where your money goes, every day.' });
+    items.push({ at: 'Day 30', t: 'Your first month in numbers', x: keep ? `Instead of leaking out, we estimate about ${K(keep)} a month stays in your business — ${K(keep * 12)} a year.` : 'You see exactly where your money goes, every day.' });
     return items;
   };
 
@@ -54,7 +57,7 @@
       <div class="planx-head"><img src="/assets/img/cyber-city-logo-white.svg" alt="Cyber City Suppliers" width="120" height="32">
         <span>30-day plan${d.business ? ' · ' + esc(d.business) : ''}</span></div>
       <h2>${first ? esc(first) + ', here' : 'Here'}'s your road to a calmer business.</h2>
-      ${loss ? `<div class="planx-loss"><span>Right now you could be losing about</span><b>${K(loss)} a month</b></div>` : ''}
+      ${loss ? `<div class="planx-vs"><div><span>Losing now</span><b class="bad">${K(loss)}<small>/month</small></b></div><i>→</i><div><span>With CCS POS, we estimate you keep</span><b class="good">${K(CCS.keepFor(d.sales, d.branches))}<small>/month</small></b></div></div>` : ''}
       <ol class="planx-steps">${items.map((i) => `<li><em>${i.at}</em><b>${esc(i.t)}</b><p>${esc(i.x)}</p></li>`).join('')}</ol>
       ${d.dream ? `<div class="planx-dream">And you're closer to: <b>"${esc(d.dream)}"</b></div>` : ''}
     </div>`;

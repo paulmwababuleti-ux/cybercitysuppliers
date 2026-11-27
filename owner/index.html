@@ -67,7 +67,7 @@ const SB_URL = 'https://evpfuvkgekosimxlaxdj.supabase.co';
 const SB_KEY = 'sb_publishable_YELdNIDH-Reaisej3K42ng_qY2HvVyk';
 const sb = typeof supabase !== 'undefined' ? supabase.createClient(SB_URL, SB_KEY) : null;
 const $app = document.getElementById('app');
-let data = null, tab = 'companies', filter = 'all', msgs = { messages: [], counts: {}, topics: [] }, anns = [], mfilter = 'open', know = { list: [], suggestions: [], categories: [] }, kq = '', leads = [], lfilter = 'new';
+let data = null, tab = 'companies', filter = 'all', msgs = { messages: [], counts: {}, topics: [] }, anns = [], mfilter = 'open', know = { list: [], suggestions: [], categories: [] }, kq = '', leads = [], lfilter = 'new', clinks = {}, ofilter = 'all';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const K = (v) => 'K' + Number(v || 0).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const d = (s) => (s ? new Date(String(s).length === 10 ? s + 'T12:00:00' : s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
@@ -109,6 +109,7 @@ async function boot() {
     try { anns = (await rpc('ccs_owner_announcements')).filter((a) => !dead.has(a.companyId)); } catch (e) { console.warn(e); }
     try { know = await rpc('ccs_owner_knowledge'); } catch (e) { console.warn(e); }
     try { leads = await rpc('ccs_owner_leads', { p_days: 365 }) || []; } catch (e) { console.warn(e); }
+    try { clinks = await rpc('ccs_owner_company_leads') || {}; } catch (e) { console.warn(e); }
     render();
   }
   catch (e) { if (/owner only/.test(e.message)) await sb.auth.signOut(); renderLogin(/owner only/.test(e.message) ? `${esc(session.user.email)} is not the owner account.` : esc(e.message)); }
@@ -169,6 +170,10 @@ function renderLoginNoLib() {
 const EYE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
 const EYE_OFF = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M1 1l22 22"/></svg>';
 
+const offerName = (id) => (offerOf(id) || {}).name || id || 'standard';
+const leadLoss = (l) => Number(l?.report?.monthlyLoss ?? l?.report?.monthly ?? l?.monthlyLoss ?? 0);
+const leadBadge = (r) => !r.lead ? `<span class="pill warn" title="No website lead matched this install">No lead</span>`
+  : r.lead.confirmedAt ? `<span class="pill ok" title="Confirmed">✓ ${esc(r.lead.name || 'Lead')}</span>` : `<span class="pill blue" title="Matched by ${esc(r.lead.matchedBy || '')} — open to confirm">Matched · confirm</span>`;
 function companyRows() {
   return (data.companies || []).map((c) => {
     const L = c.licence || { state: 'trial' };
@@ -176,7 +181,7 @@ function companyRows() {
     const lastSeen = devs.reduce((a, x) => (x.lastSeen > a ? x.lastSeen : a), '');
     const sales30 = use.reduce((a, u) => a + (u.sales_30d || 0), 0);
     const versions = [...new Set(devs.map((x) => x.version).filter(Boolean))];
-    return { ...c, L, devs, lastSeen, sales30, versions, sub: c.sub || {} };
+    return { ...c, L, devs, lastSeen, sales30, versions, sub: c.sub || {}, lead: clinks[c.id] || null };
   });
 }
 
@@ -193,6 +198,8 @@ function render() {
   if (pct >= 70) alerts.push(['bad', `Database is ${pct}% full (${bytes(db.bytes)} of ${bytes(db.limit)}). Upgrade the Supabase plan or clean old sync history before it reaches 100%.`]);
   for (const p of claims) alerts.push(['warn', `${esc(p.company)} says they paid ${K(p.amount)} (${esc(p.method)} · ref ${esc(p.reference)}). Check your MoMo / bank and confirm in Payments.`]);
   for (const r of rows) {
+    if (r.lead && !r.lead.confirmedAt) alerts.push(['info', `New install <b>${esc(r.name)}</b> matched to website lead ${esc(r.lead.name || '')} (${esc(r.lead.business || '')}) by ${esc(r.lead.matchedBy)} — open it in Companies to confirm and set the offer.`]);
+    if (!r.lead && Date.now() - Date.parse(r.createdAt) < 14 * 864e5) alerts.push(['warn', `New install <b>${esc(r.name)}</b> has no website lead — call them, then link them in Companies.`]);
     if (r.L.state === 'trial' && r.L.daysLeft <= 3) alerts.push(['warn', `${esc(r.name)}: trial ends in ${r.L.daysLeft} day(s) — call them to pay.`]);
     if (r.L.state === 'grace') alerts.push(['bad', `${esc(r.name)}: payment overdue — locks in ${r.L.daysLeft} day(s).`]);
     if (r.L.state === 'active' && r.L.daysLeft <= 5) alerts.push(['warn', `${esc(r.name)}: renews in ${r.L.daysLeft} day(s).`]);
@@ -204,7 +211,7 @@ function render() {
   for (const m of urgent) alerts.unshift(['bad', `URGENT from ${esc(m.user)} (${esc(m.company)}${m.outlet ? ' · ' + esc(m.outlet) : ''}): ${esc(m.topic || m.message || '')} — ${m.phone ? `<a href="tel:+${intl(m.phone)}">call ${esc(m.phone)}</a>` : 'no phone'} · see Messages.`]);
   if (fresh.length) alerts.push(['warn', `${fresh.length} new message(s) from clients — open Messages.`]);
   if (!alerts.length) alerts.push(['ok', 'All good — nothing needs your attention.']);
-  const shown = filter === 'all' ? rows : rows.filter((r) => r.L.state === filter);
+  const shown = (filter === 'all' ? rows : rows.filter((r) => r.L.state === filter)).filter((r) => ofilter === 'all' || (r.sub.plan || 'standard') === ofilter || (ofilter === 'nolead' && !r.lead) || (ofilter === 'toconfirm' && r.lead && !r.lead.confirmedAt));
   $app.innerHTML = `
   <div class="top"><div class="logo">CC</div><div class="grow"><h1>CCS Owner Dashboard</h1><div class="sub">Cyber City Suppliers · ${rows.length} companies · updated ${new Date(data.serverTime).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</div></div>
     <button class="btn sm" id="refresh">Refresh</button><button class="btn sm" id="out">Sign out</button></div>
@@ -230,15 +237,20 @@ function render() {
   const T = document.getElementById('tab');
   if (tab === 'companies') {
     T.innerHTML = `<div class="card scroll"><div class="row" style="margin-bottom:8px"><h2 class="grow" style="margin:0">Companies</h2>
+      <button class="btn sm" id="matchall" title="Look for website leads for installs that have none">Find lead matches</button>
+      <select class="input" style="width:190px" id="oflt">${[['all', 'All offers'], ...((data.settings || {}).offers || []).map((o) => [o.id, o.name]), ['toconfirm', 'Leads to confirm'], ['nolead', 'No website lead']].map(([k, l]) => `<option value="${esc(k)}" ${ofilter === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
       <select class="input" style="width:170px" id="flt">${[['all', 'All'], ['trial', 'On trial'], ['active', 'Active'], ['grace', 'Overdue'], ['locked', 'Locked']].map(([k, l]) => `<option value="${k}" ${filter === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
-      <table><thead><tr><th>Company</th><th>Status</th><th class="r">Fee / month</th><th>Trial ends</th><th>Paid until</th><th class="r">Outlets</th><th>Last online</th><th class="r">Sales (30 d)</th><th class="r">Data</th><th></th></tr></thead><tbody>
+      <table><thead><tr><th>Company</th><th>Status</th><th>Offer</th><th>Website lead</th><th class="r">Fee / month</th><th>Trial ends</th><th>Paid until</th><th class="r">Outlets</th><th>Last online</th><th class="r">Sales (30 d)</th><th class="r">Data</th><th></th></tr></thead><tbody>
       ${shown.map((r) => `<tr class="click" data-id="${esc(r.id)}"><td><b>${esc(r.name)}</b><div class="faint">${esc(r.sub.contact_name || '')} ${esc(r.sub.contact_phone || '')}</div></td>
         <td><span class="pill ${STATE[r.L.state]?.[1] || ''}">${STATE[r.L.state]?.[0] || r.L.state}</span>${r.L.daysLeft != null ? `<div class="faint">${r.L.daysLeft} day(s) left</div>` : ''}${r.sub.manual_lock ? '<div class="faint">on hold</div>' : ''}</td>
+        <td>${esc(offerName(r.sub.plan))}</td><td>${leadBadge(r)}</td>
         <td class="r">${K(r.sub.monthly_fee)}</td><td>${d(r.sub.trial_ends)}</td><td>${d(r.sub.paid_until)}</td><td class="r">${r.devs.length}</td><td>${ago(r.lastSeen)}</td>
         <td class="r">${r.sales30.toLocaleString('en-GB')}</td><td class="r">${bytes(r.changesBytes)}</td>
-        <td class="r"><button class="btn sm primary" data-pay="${esc(r.id)}">Mark paid</button></td></tr>`).join('') || '<tr><td colspan="10" class="muted">No companies yet.</td></tr>'}
+        <td class="r"><button class="btn sm primary" data-pay="${esc(r.id)}">Mark paid</button></td></tr>`).join('') || '<tr><td colspan="12" class="muted">No companies here.</td></tr>'}
       </tbody></table></div>`;
     document.getElementById('flt').onchange = (e) => { filter = e.target.value; render(); };
+    document.getElementById('oflt').onchange = (e) => { ofilter = e.target.value; render(); };
+    document.getElementById('matchall').onclick = async (e) => { e.target.disabled = true; const n = await rpc('ccs_owner_match_all'); alert(n ? `${n} install(s) matched to website leads — confirm them in the list.` : 'No new matches found.'); boot(); };
     T.querySelectorAll('[data-pay]').forEach((b) => (b.onclick = (e) => { e.stopPropagation(); payModal(rows.find((r) => r.id === b.dataset.pay)); }));
     T.querySelectorAll('tr[data-id]').forEach((tr) => (tr.onclick = () => companyModal(rows.find((r) => r.id === tr.dataset.id))));
   }
@@ -388,12 +400,12 @@ function renderLeads(T) {
     <button class="btn" id="lcsv">Download Excel (CSV)</button></div></div>
     <table><thead><tr><th>When</th><th>Name</th><th>Business</th><th>Type</th><th class="r">Outlets</th><th>Town</th><th>From</th><th class="r">Leak / year</th><th>Status</th><th></th></tr></thead><tbody>
     ${list.map((l) => `<tr><td>${d(l.created_at)}</td><td><b>${esc(l.name || '—')}</b><div class="faint">${esc(l.whatsapp || '')} ${esc(l.email || '')}</div></td><td>${esc(l.business || '—')}</td><td>${esc(l.business_type || '—')}</td><td class="r">${esc(l.outlets || 1)}</td><td>${esc(l.town || '—')}</td><td>${esc(l.source)}</td>
-      <td class="r">${l.report && l.report.yearly ? K(l.report.yearly) : '—'}</td><td><span class="pill ${(LSTATUS[l.status] || ['', ''])[1]}">${(LSTATUS[l.status] || [l.status])[0]}</span></td>
+      <td class="r">${leadLoss(l) ? K(leadLoss(l) * 12) : '—'}</td><td><span class="pill ${(LSTATUS[l.status] || ['', ''])[1]}">${(LSTATUS[l.status] || [l.status])[0]}</span>${l.company_id ? `<div class="faint">✓ installed${l.confirmed_at ? '' : ' (to confirm)'}</div>` : l.stage ? `<div class="faint">${esc(l.stage.replace(/_/g, ' '))}</div>` : ''}</td>
       <td style="white-space:nowrap">${l.whatsapp ? `<a class="btn" target="_blank" href="https://wa.me/${intl(l.whatsapp)}?text=${encodeURIComponent('Hi ' + (l.name || '').split(' ')[0] + ', this is Mwaba from Cyber City Suppliers. Thank you for your interest in CCS POS.')}">WhatsApp</a>` : ''} <button class="btn" data-lead="${l.id}">Open</button></td></tr>`).join('') || '<tr><td colspan="10" class="faint">No leads here yet.</td></tr>'}
     </tbody></table></div>`;
   T.querySelector('#lf').onchange = (e) => { lfilter = e.target.value; render(); };
   T.querySelector('#lcsv').onclick = () => {
-    const rows = [['Date', 'Name', 'Business', 'Type', 'Outlets', 'Town', 'WhatsApp', 'Email', 'Source', 'Leak per year (K)', 'Status', 'Notes', 'Answers']].concat(leads.map((l) => [l.created_at, l.name, l.business, l.business_type, l.outlets, l.town, l.whatsapp, l.email, l.source, l.report?.yearly || '', l.status, l.notes || '', JSON.stringify(l.answers || {})]));
+    const rows = [['Date', 'Name', 'Business', 'Type', 'Outlets', 'Town', 'WhatsApp', 'Email', 'Source', 'Leak per year (K)', 'Status', 'Notes', 'Answers']].concat(leads.map((l) => [l.created_at, l.name, l.business, l.business_type, l.outlets, l.town, l.whatsapp, l.email, l.source, leadLoss(l) ? leadLoss(l) * 12 : '', l.status, l.notes || '', JSON.stringify(l.answers || {})]));
     const cell = (v) => { let x = String(v ?? ''); if (/^[=+\-@]/.test(x)) x = "'" + x; return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map((r) => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' })); a.download = `CCS website leads ${new Date().toISOString().slice(0, 10)}.csv`; a.click();
   };
@@ -402,7 +414,8 @@ function renderLeads(T) {
 function leadModal(l) {
   modal(`<h3>${esc(l.name || 'Lead')} · ${esc(l.business || '')}</h3><div class="faint">${d(l.created_at)} · from ${esc(l.source)} · ${esc(l.page || '')}</div>
     <div class="grid2" style="margin-top:10px"><div><b>WhatsApp</b><div>${esc(l.whatsapp || '—')}</div></div><div><b>Email</b><div>${esc(l.email || '—')}</div></div><div><b>Type</b><div>${esc(l.business_type || '—')} · ${esc(l.outlets || 1)} outlet(s)</div></div><div><b>Town</b><div>${esc(l.town || '—')}</div></div></div>
-    ${l.report && l.report.yearly ? `<div class="pill bad" style="margin-top:10px">Estimated leak ${K(l.report.monthly)}/month · ${K(l.report.yearly)}/year</div>` : ''}
+    ${leadLoss(l) ? `<div class="pill bad" style="margin-top:10px">Estimated leak ${K(leadLoss(l))}/month · ${K(leadLoss(l) * 12)}/year</div>` : ''}
+    <div class="faint" style="margin-top:6px">Setup code <b>${esc(l.setup_code || '—')}</b>${l.stage ? ` · stage: ${esc(l.stage.replace(/_/g, ' '))}` : ''}${l.years_in_business ? ` · in business ${esc(l.years_in_business)}` : ''}${l.company_id ? ` · installed (${esc(((data.companies || []).find((c) => c.id === l.company_id) || {}).name || l.company_id)})` : ''}</div>
     <div style="margin-top:10px">${Object.entries(l.answers || {}).map(([k, v]) => `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:5px 0"><span class="faint">${esc(k)}</span><span>${esc(typeof v === 'object' ? JSON.stringify(v) : v)}</span></div>`).join('')}</div>
     <div class="grid2" style="margin-top:12px"><label class="f">Status<select class="input" id="ls">${Object.entries(LSTATUS).map(([k, [lab]]) => `<option value="${k}" ${l.status === k ? 'selected' : ''}>${lab}</option>`).join('')}</select></label></div>
     <label class="f">Notes<textarea class="input" id="ln" rows="3">${esc(l.notes || '')}</textarea></label>
@@ -545,10 +558,24 @@ function companyModal(c) {
       <label class="f">Contact phone<input class="input" id="cp" value="${esc(s.contact_phone || '')}"></label>
     </div>
     <label class="f">Notes<textarea class="input" id="no" rows="2">${esc(s.notes || '')}</textarea></label>
+    <div style="border:1px solid var(--line);border-radius:12px;padding:12px"><b>Website lead</b>
+      ${c.lead ? `<div style="margin-top:6px"><b>${esc(c.lead.name || '')}</b> · ${esc(c.lead.business || '')} · ${esc(c.lead.type || '')} · ${esc(c.lead.whatsapp || '')} ${esc(c.lead.email || '')}</div>
+        <div class="faint">Code ${esc(c.lead.code || '—')} · matched by ${esc(c.lead.matchedBy || '—')} ${ago(c.lead.matchedAt)}${c.lead.confirmedAt ? ` · confirmed ${d(c.lead.confirmedAt)}` : ''}${c.lead.stage ? ` · stage: ${esc(String(c.lead.stage).replace(/_/g, ' '))}` : ''}${Number(c.lead.monthlyLoss) ? ` · leak ~${K(c.lead.monthlyLoss)}/month` : ''}</div>
+        ${c.lead.answers && c.lead.answers['Ready to pay'] ? `<div class="pill ok" style="margin-top:6px">Chose done-for-you: ${esc(c.lead.answers['Ready to pay'])}</div>` : ''}`
+      : `<div class="faint" style="margin:6px 0">No website lead matched yet. Pick the right one:</div>
+        <select class="input" id="lpick"><option value="">Choose a lead…</option>${leads.filter((l) => !l.company_id).map((l) => `<option value="${l.id}">${esc(l.name || '—')} · ${esc(l.business || '')} · ${esc(l.whatsapp || l.email || '')} · ${d(l.created_at)}</option>`).join('')}</select>`}
+      <div class="grid2" style="margin-top:8px"><label class="f">Put on offer<select class="input" id="loff">${((data.settings || {}).offers || []).map((o) => `<option value="${esc(o.id)}" ${o.id === (c.lead && !c.lead.confirmedAt ? c.lead.suggestedOffer : s.plan) ? 'selected' : ''}>${esc(o.name)} — K${o.monthly}/month</option>`).join('')}</select></label>
+        <div class="row" style="align-items:flex-end;gap:6px">${c.lead ? `<button class="btn primary" id="lconf">${c.lead.confirmedAt ? 'Update offer' : 'Confirm match'}</button><button class="btn danger" id="lun">Unlink</button>` : '<button class="btn primary" id="llink">Link lead</button>'}</div></div>
+      ${c.lead && !c.lead.confirmedAt ? `<div class="faint" style="margin-top:4px">Suggested from the website: ${esc(offerName(c.lead.suggestedOffer))}. Confirming also fills the contact name, phone and email.</div>` : ''}
+    </div>
     <div><b>Computers</b>${c.devs.map((x) => `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:5px 0"><span>${esc(x.outlet || 'Computer')}</span><span class="faint">v${esc(x.version || '?')} · first ${d(x.firstSeen)} · last online ${ago(x.lastSeen)}</span></div>`).join('') || '<div class="faint">None yet</div>'}</div>
     <div><b>Payments</b>${pays.map((p) => `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:5px 0"><span>${d(p.createdAt)} · ${K(p.amount)} · ${esc(p.method)} ${esc(p.reference || '')}</span><span class="pill ${p.status === 'confirmed' ? 'ok' : 'warn'}">${esc(p.status)}</span></div>`).join('') || '<div class="faint">None yet</div>'}</div>
     <div class="row"><span class="grow"></span><button class="btn" id="x">Close</button><button class="btn primary" id="sv">Save</button></div>`, (el, close) => {
     el.querySelector('#x').onclick = close;
+    const lc = el.querySelector('#lconf'), lu = el.querySelector('#lun'), ll = el.querySelector('#llink');
+    if (lc) lc.onclick = async () => { await rpc('ccs_owner_link_lead', { p_company: c.id, p_lead: c.lead.id, p_offer: el.querySelector('#loff').value }); close(); boot(); };
+    if (lu) lu.onclick = async () => { if (!confirm('Unlink this website lead from the company?')) return; await rpc('ccs_owner_unlink_lead', { p_company: c.id }); close(); boot(); };
+    if (ll) ll.onclick = async () => { const id = Number(el.querySelector('#lpick').value); if (!id) return alert('Choose a lead first.'); await rpc('ccs_owner_link_lead', { p_company: c.id, p_lead: id, p_offer: el.querySelector('#loff').value }); close(); boot(); };
     el.querySelector('#sv').onclick = async () => {
       const v = (id) => el.querySelector('#' + id).value;
       await rpc('ccs_owner_update', { p_company: c.id, p_fields: { trialEnds: v('te') || null, paidUntil: v('pu'), monthlyFee: Number(v('fee')), billingMonths: Number(v('bm')) || 1, plan: v('pl'), manualLock: v('ml') === 'true', contactName: v('cn'), contactPhone: v('cp'), notes: v('no') } });
