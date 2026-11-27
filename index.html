@@ -20,7 +20,7 @@
 .hero:before{content:"";position:absolute;right:-180px;top:-120px;width:480px;height:480px;border-radius:50%;border:64px solid rgba(91,185,18,.12);z-index:-1;animation:spin 60s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
-.hero h1{color:#fff;font-size:clamp(36px,5.6vw,60px)}
+.hero h1{color:#fff;font-size:clamp(30px,4.6vw,52px)}
 .hero h1 em{font-style:normal;color:var(--green)}
 .hero p.sub{color:#c4cee2;font-size:clamp(17px,2vw,20px);margin-top:16px;max-width:520px}
 .hero .go{margin-top:28px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
@@ -136,9 +136,7 @@
 .cards::-webkit-scrollbar{display:none}
 .fx{flex:0 0 min(86%,320px);scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow)}
 .fx .phone{width:88%;margin:4px auto 14px;border-width:6px;border-radius:24px;aspect-ratio:390/640;cursor:zoom-in}
-.zoom{position:fixed;inset:0;z-index:90;background:rgba(7,20,45,.86);display:grid;place-items:center;padding:20px;animation:fade .25s}
-.zoom img{max-height:92svh;max-width:100%;border-radius:20px;border:6px solid #0b1730;animation:popin .4s var(--ease)}
-@keyframes fade{from{opacity:0}}
+
 .fx .tag{font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--green-d)}
 .fx h3{font-size:18px;margin-top:4px}
 .fx p{color:var(--ink-2);font-size:14.5px;margin-top:6px}
@@ -167,7 +165,113 @@
 .done{background:var(--green-l);border-radius:18px;padding:18px;margin-top:16px;color:#24510a}
 .linkbox{display:flex;gap:8px;margin-top:12px}
 .linkbox input{flex:1;min-width:0;font-size:14px}
-@media (max-width:600px){body.in-flow .wa-float{opacity:0;pointer-events:none}}
+@media (max-width:600px){body.in-flow .wa-float,body.in-flow .help-pill{opacity:0;pointer-events:none}}
+/* live POS preview */
+.live{position:absolute;right:-2%;bottom:8%;z-index:3;width:min(300px,78%);background:rgba(255,255,255,.97);border-radius:18px;box-shadow:0 24px 50px -16px rgba(0,0,0,.5);padding:12px 14px 14px;color:var(--ink)}
+.live .lh{display:flex;align-items:center;gap:8px;font:600 11.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.live .lh i{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 rgba(22,163,74,.5);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+.live .ev{position:relative;height:58px;margin-top:8px;overflow:hidden}
+.live .e{position:absolute;inset:0;display:flex;gap:10px;align-items:center;opacity:0;transform:translateY(26px) scale(.96);transition:opacity .45s,transform .7s cubic-bezier(.34,1.56,.64,1)}
+.live .e.on{opacity:1;transform:none}
+.live .e.out{opacity:0;transform:translateY(-22px) scale(.97);transition:opacity .35s,transform .45s var(--ease)}
+.live .e span{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;flex:none}
+.live .e b{display:block;font:600 14.5px/1.25 var(--display);color:var(--navy)}
+.live .e small{font-size:12.5px;color:var(--ink-2)}
+.live .g span{background:#dcfce7}.live .a span{background:#fef3c7;animation:amber 1.2s ease-in-out infinite}.live .bl span{background:#dbeafe}
+@keyframes amber{50%{box-shadow:0 0 0 6px rgba(245,158,11,.25)}}
+@media (max-width:860px){.live{right:50%;transform:translateX(50%);bottom:-6px;width:min(320px,92%)}}
+/* odometer */
+.od{display:inline-flex;font:700 clamp(44px,11vw,60px)/1 var(--display);color:#dc2626;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.od-col{display:inline-block;height:1em;overflow:hidden;line-height:1em}
+.od-strip{display:flex;flex-direction:column;transition:transform 1.4s cubic-bezier(.12,.8,.2,1);will-change:transform}
+.od-strip span,.od-ch{display:block;height:1em;line-height:1em}
+/* Mwaba's slide-up card */
+.mw{margin-top:18px;background:var(--navy);color:#dfe6f3;border-radius:20px;padding:18px;display:grid;gap:12px;transform:translateY(40px);opacity:0;transition:transform .8s cubic-bezier(.34,1.4,.64,1),opacity .5s}
+.mw.up{transform:none;opacity:1}
+.mw .who{display:flex;gap:10px;align-items:center}
+.mw .who .av{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.mw .who .av img{width:26px}
+.mw p{font-size:15.5px}.mw p b{color:#fff}
+/* stories */
+.story{position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;padding:14px 14px 18px;box-shadow:var(--shadow);user-select:none;-webkit-user-select:none}
+.story .sb{display:flex;gap:4px;margin-bottom:12px}
+.story .sb span{flex:1;height:4px;border-radius:4px;background:#e6eaf1;overflow:hidden}
+.story .sb i{display:block;height:100%;width:0;background:var(--green-d)}
+.story .sv{position:relative;touch-action:pan-y;cursor:zoom-in}
+.story .sf{display:none;margin:0}
+.story .sf.on{display:grid;grid-template-columns:1fr;gap:14px;animation:sfin .5s var(--ease)}
+@keyframes sfin{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.story .phone{width:min(260px,78%);margin:0 auto;aspect-ratio:390/700;border-width:7px;border-radius:26px;transition:transform .3s var(--ease)}
+.story.held .phone{transform:scale(.97)}
+.story figcaption{padding:0 6px;text-align:center}
+.story .tag{font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--green-d)}
+.story h3{font-size:19px;margin-top:4px}
+.story p{color:var(--ink-2);font-size:15px;margin-top:6px}
+.story .sn{position:absolute;top:44%;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);font-size:24px;line-height:1;color:var(--navy);cursor:pointer;z-index:2}
+.story .sp{left:6px}.story .sx{right:6px}
+@media (min-width:760px){.story .sf.on{grid-template-columns:auto 1fr;align-items:center;text-align:left}.story figcaption{text-align:left;max-width:360px}.story .phone{width:240px}.story .sp{left:-20px}.story .sx{right:-20px}}
+.zoom{position:fixed;inset:0;z-index:95;background:rgba(7,20,45,.9);display:grid;place-items:center;padding:16px;animation:fade .25s;overflow:auto}
+.zoom-in{max-width:100%;touch-action:pinch-zoom}
+.zoom img{max-height:86svh;max-width:100%;border-radius:20px;border:6px solid #0b1730;animation:popin .4s var(--ease);touch-action:pinch-zoom}
+.zoom-x{position:fixed;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;font-size:20px;cursor:pointer}
+.zoom-tip{position:fixed;bottom:16px;left:0;right:0;text-align:center;color:#c4cee2;font-size:13px}
+@keyframes fade{from{opacity:0}}
+/* page sections */
+.sec{padding:clamp(56px,8vw,96px) 20px;border-top:1px solid var(--line)}
+.sec .in{max-width:880px;margin:0 auto}
+.sec h2{font-size:clamp(28px,4.6vw,42px);text-align:center}
+.sec .lead{text-align:center;margin:12px auto 0}
+.sec .story{max-width:700px;margin:34px auto 0}
+/* zero-risk timeline */
+.tl{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:40px 0 10px;text-align:center}
+.tl:before,.tl:after{content:"";position:absolute;left:16.6%;right:16.6%;top:21px;height:4px;border-radius:4px;background:#e6eaf1}
+.tl:after{background:linear-gradient(90deg,var(--green-d),var(--green));transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease) .2s}
+.tl.seen:after{transform:scaleX(1)}
+.tl div{position:relative;z-index:1;display:grid;justify-items:center;gap:6px;opacity:.35;transition:opacity .5s}
+.tl.seen div{opacity:1}.tl.seen div:nth-child(1){transition-delay:.2s}.tl.seen div:nth-child(2){transition-delay:.9s}.tl.seen div:nth-child(3){transition-delay:1.6s}
+.tl>div>span{width:46px;height:46px;border-radius:50%;background:#fff;border:3px solid #e6eaf1;display:grid;place-items:center;font:700 13px var(--display);color:var(--ink-3);transition:border-color .4s,background .4s,color .4s}
+.tl.seen>div>span{border-color:var(--green);background:var(--green);color:#fff}
+.tl.seen>div:nth-child(2)>span{transition-delay:.9s}.tl.seen>div:nth-child(3)>span{transition-delay:1.6s}
+.tl b{display:block;font:600 15px/1.3 var(--display);color:var(--navy)}.tl b i{font:inherit}
+.tl small{font-size:13.5px;color:var(--ink-2);max-width:170px}
+/* pricing */
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px;align-items:start}
+@media (max-width:760px){.cards2{grid-template-columns:1fr}}
+.pk{margin-top:0}
+.pk.hot{position:relative}
+.pk.hot{box-shadow:0 0 0 2px var(--green),0 24px 60px -20px rgba(63,133,12,.55);animation:glowb 3s ease-in-out infinite}
+@keyframes glowb{50%{box-shadow:0 0 0 2px var(--green),0 0 0 8px rgba(91,185,18,.18),0 24px 60px -20px rgba(63,133,12,.7)}}
+.spots{display:inline-flex;align-items:center;gap:8px;font:600 13.5px var(--body);color:#bff08f;background:rgba(91,185,18,.16);border-radius:99px;padding:6px 12px;margin-top:12px}
+.spots i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:ping 1.6s infinite}
+.mig{margin-top:14px;border:2px dashed #b7dd95;border-radius:16px;padding:14px;background:var(--green-l);cursor:pointer;display:flex;gap:12px;align-items:flex-start;transition:border-color .2s,background .2s,transform .2s}
+.mig:hover{transform:translateY(-1px)}
+.mig input{width:22px;height:22px;accent-color:var(--green-d);flex:none;margin-top:2px}
+.mig.on{border-style:solid;border-color:var(--green-d);background:#e3f3d3}
+.mig b{color:#24510a}.mig p{font-size:14px;color:#2c5f08;margin-top:2px}
+/* help pill + drawer */
+.help-pill{position:fixed;left:16px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--navy);font:600 14px var(--body);box-shadow:0 12px 30px -10px rgba(7,34,74,.35);cursor:pointer;transition:opacity .3s,transform .2s var(--ease)}
+.help-pill:hover{transform:translateY(-2px)}
+.help-pill svg{width:18px;height:18px;color:var(--green-d)}
+@media (max-width:520px){.help-pill .long{display:none}}
+.drawer{position:fixed;inset:0;z-index:100;background:rgba(7,20,45,0);transition:background .35s}
+.drawer.open{background:rgba(7,20,45,.55)}
+.drawer .pane{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .4s var(--ease);box-shadow:-20px 0 60px -20px rgba(0,0,0,.4)}
+.drawer.open .pane{transform:none}
+@media (max-width:600px){.drawer .pane{top:auto;left:0;width:100%;max-height:88svh;border-radius:24px 24px 0 0;transform:translateY(100%)}}
+.dr-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 20px 12px;border-bottom:1px solid var(--line)}
+.dr-h h3{font-size:20px}
+.dr-x{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer;flex:none}
+.dr-b{overflow:auto;padding:12px 20px 20px;flex:1}
+.dr-b details{border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
+.dr-b summary{list-style:none;cursor:pointer;padding:14px 16px;font:600 15.5px var(--display);color:var(--navy);display:flex;justify-content:space-between;gap:10px}
+.dr-b summary::-webkit-details-marker{display:none}
+.dr-b summary:after{content:"+";font-size:20px;line-height:1;color:var(--green-d);transition:transform .25s}
+.dr-b details[open] summary:after{transform:rotate(45deg)}
+.dr-b ol{margin:0;padding:0 16px 14px 34px;display:grid;gap:6px;color:var(--ink-2);font-size:15px}
+.dr-b ol b{color:var(--navy)}
+.dr-f{padding:14px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:grid;gap:8px}
+.dr-f .btn{width:100%}
 .wa-float{transition:opacity .3s,transform .2s var(--ease)}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.st,.rw,.pain,.hero .in{opacity:1;transform:none}}
 </style>
@@ -178,16 +282,21 @@
 <header class="hero">
   <div class="wrap">
     <div>
-      <h1 class="in">Your shop is losing money <em>you can't see.</em></h1>
-      <p class="sub in d1">Expired stock. Cash that doesn't add up. Shelves that run empty. CCS POS catches it before it costs you.</p>
-      <div class="go in d2"><a class="btn btn-green pulse" href="#flow" id="start">See what you're losing — free</a><small>One minute. You get your own 30-day plan.</small></div>
+      <h1 class="in">Stop losing thousands in expired stock &amp; missing cash<em> — without watching your till all day.</em></h1>
+      <p class="sub in d1">Take our free 60-second Leak Check to see how much profit is slipping through your shop, and get a custom 30-day fix you can keep on your WhatsApp.</p>
+      <div class="go in d2"><a class="btn btn-green pulse" href="#flow" id="start">See what I'm losing — free (1 min)</a><small>No sign-up to see your number.</small></div>
     </div>
     <div class="stage in d3" aria-hidden="true">
       <div class="laptop"><video data-src="/assets/video/ccs-pos-flow.mp4" poster="/assets/video/ccs-pos-flow.jpg" muted loop playsinline preload="none"></video></div>
       <div class="phone"><video data-src="/assets/video/ccs-phone.mp4" poster="/assets/video/ccs-phone.jpg" muted loop playsinline preload="none"></video></div>
-      <div class="badge b1"><i style="background:#fff4ed">⏰</i><div><b>Expiring in 29 days</b><small>Paracetamol Syrup · push now</small></div></div>
-      <div class="badge b2"><i style="background:#EEF7E6">✓</i><div><b>Sale K20.00</b><small>Stock updated</small></div></div>
-      <div class="badge b3"><i style="background:#e8eef8">🤧</i><div><b>Flu: 9 in stock</b><small>Quick Prescribe</small></div></div>
+      <div class="live" id="live" aria-live="polite">
+        <div class="lh"><i></i> Live at your till</div>
+        <div class="ev">
+          <div class="e g on"><span>✓</span><div><b>Sale K20.00</b><small>Stock auto-updated</small></div></div>
+          <div class="e a"><span>⏰</span><div><b>Paracetamol Syrup expiring in 29 days</b><small>Alert · push it now</small></div></div>
+          <div class="e bl"><span>🤧</span><div><b>Flu: 9 in stock</b><small>Quick Prescribe ready</small></div></div>
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -197,7 +306,7 @@
 
   <!-- 1 sales -->
   <section class="scr on" data-s="sales" data-p="5">
-    <div class="say st"><span class="av"><img src="/assets/img/cyber-city-mark.svg" alt=""></span><div class="bub">Hi, I'm Mwaba. Let's see where your money goes.</div></div>
+    <div class="say st"><span class="av"><img src="/assets/img/cyber-city-mark.svg" alt=""></span><div class="bub">Hi, I'm Mwaba. Let's find your hidden profit leaks.</div></div>
     <h2 class="st">How much does one of your shops sell in an average month?</h2>
     <p class="hint st">A rough number is fine. Nobody sees this but you.</p>
     <div class="q st">
@@ -215,13 +324,17 @@
   <section class="scr" data-s="result" data-p="22">
     <div class="say st"><span class="av"><img src="/assets/img/cyber-city-mark.svg" alt=""></span><div class="bub" id="sayResult"></div></div>
     <div class="loss st">
-      <div class="big" id="lossMonth">K0</div>
+      <div class="od" id="lossMonth">K0</div>
       <div class="per">could be leaking out every month.</div>
       <div class="rows" id="rows"></div>
       <div class="year" id="lossYear"></div>
     </div>
     <p class="fine st">Based on common numbers for Zambian pharmacies and shops. Yours could be lower — or higher.</p>
-    <div class="go2 st"><button class="btn btn-primary" data-next="who">Find my biggest leak →</button></div>
+    <div class="mw" id="mwCard">
+      <div class="who"><span class="av"><img src="/assets/img/cyber-city-mark.svg" alt=""></span><b style="color:#fff">Mwaba · Cyber City</b></div>
+      <p>I can build you a <b>free 30-day plan</b> to plug these leaks — and you keep it on your WhatsApp. It takes 4 more taps.</p>
+      <button class="btn btn-green" data-next="who">Yes, build my free plan →</button>
+    </div>
   </section>
 
   <!-- 3 who -->
@@ -251,9 +364,9 @@
       <h2 id="cheerTitle">Well done.</h2>
       <p id="cheerText"></p>
     </div>
-    <h3 class="st" style="margin-top:26px">Here's how CCS POS fixes it</h3>
-    <div class="cards st" id="cards"></div>
-    <p class="swipe st"><span id="swipe">Swipe for more · </span>Tap a screen to see it bigger</p>
+    <h3 class="st" style="margin-top:26px;text-align:center">Here's how CCS POS fixes it</h3>
+    <p class="swipe st" style="margin-top:4px">Tap a screen to look closer · hold to pause</p>
+    <div class="st" style="margin-top:14px"><div id="cards"></div></div>
     <div class="go2 st"><button class="btn btn-primary" data-next="dream">Next</button></div>
   </section>
 
@@ -278,7 +391,7 @@
   <!-- 8 send -->
   <section class="scr" data-s="send" data-p="94">
     <div class="say st"><span class="av"><img src="/assets/img/cyber-city-mark.svg" alt=""></span><div class="bub" id="saySend"></div></div>
-    <h2 class="st">Where should I send your plan?</h2>
+    <h2 class="st">Your custom 30-day profit-protection plan is ready. Where should Mwaba send it?</h2>
     <form id="f-send" novalidate>
       <div class="q st"><div class="field"><label for="w">WhatsApp number</label><input class="input" id="w" type="tel" inputmode="tel" autocomplete="tel" placeholder="097…"></div></div>
       <div class="q two st">
@@ -297,39 +410,92 @@
     <div class="done st"><b>Your plan is saved.</b> Keep this link — it's yours.
       <div class="linkbox"><input class="input" id="planLink" readonly><a class="btn btn-ghost" id="openPlan" href="#" target="_blank" rel="noopener">Open</a></div>
     </div>
-    <h2 class="st" style="margin-top:26px">Ready to start?</h2>
-    <div class="pk hot st"><span class="flag" id="pkFlag">5 spots a month</span>
-      <h3>Done for you</h3>
-      <p style="margin-top:6px;font-size:15px">We install CCS POS, load your stock and train your team.</p>
-      <div class="price" id="pPrice" hidden></div>
-      <div class="plans" id="pPlans"></div>
-      <div class="guar"><b>Live in 7 days, guaranteed</b> — or your first 2 months are free.</div>
-      <div class="go2"><a class="btn btn-green" id="payBtn" href="#" target="_blank" rel="noopener">I'm ready — reserve my spot</a></div>
-      <p style="font-size:13.5px;color:#9fb0cf;margin-top:10px;text-align:center">Opens WhatsApp with your message ready to send.</p>
-    </div>
-    <div class="pk st">
-      <h3>Try it yourself, free</h3>
-      <div class="price"><span class="tdays">21</span> days free <small>then <span class="kmo">K500</span>/month</small></div>
-      <ul><li>Install it yourself in a few minutes</li><li>Cancel any time — your data stays yours</li><li><span>Want us to move your stock in? <b class="kmig">K500</b> once, done online — we never need to visit.</span></li></ul>
-      <p style="font-family:var(--display);font-weight:600;color:var(--green-d)">This is how confident we are.</p>
-      <div class="go2"><button class="btn btn-ghost" id="freeBtn">Download free</button></div>
-      <div id="dl" hidden>
-        <div class="os">
-          <a class="btn btn-primary" data-asset="win" href="#">Windows <small>10 or 11</small></a>
-          <a class="btn btn-ghost" data-asset="x64" href="#">Mac · Intel <small>most Macs before 2021</small></a>
-          <a class="btn btn-ghost" data-asset="arm64" href="#">Mac · Apple chip <small>M1 and newer</small></a>
-        </div>
-        <p class="fine" id="dlMissing" hidden>The newest installer is being published — <a id="dlWa" href="#">WhatsApp us</a> and we'll send it straight to you.</p>
-        <p class="fine"><a id="migBtn" href="#" target="_blank" rel="noopener">Yes, move my stock in for <span class="kmig">K500</span> →</a> · <a href="/tutorials">Install tutorial</a></p>
-      </div>
+    <div class="go2 st">
+      <a class="btn btn-green" id="selfWa" href="#" target="_blank" rel="noopener">Send it to my WhatsApp</a>
+      <a class="btn btn-primary" href="#start-now" id="toPricing">Choose how to start →</a>
     </div>
   </section>
 </main>
+
+<section class="sec" id="proof">
+  <div class="in">
+    <h2>Here's exactly how CCS POS stops the bleeding — starting day one.</h2>
+    <p class="lead">Built for Zambian pharmacies and shops. Tap any screen to look closer.</p>
+    <div id="proofStory"></div>
+  </div>
+</section>
+
+<section class="sec" id="start-now" style="background:var(--bg-2)">
+  <div class="in">
+    <h2>Go live in 7 days — or your first 2 months are free.</h2>
+    <p class="lead">Start free for <span class="tdays">21</span> days, or let our team install CCS POS, load your stock and train your staff for you.</p>
+    <div class="tl when-seen" id="timeline">
+      <div><span>1</span><b>Day 1</b><small>Free install, or our team starts your setup</small></div>
+      <div><span>7</span><b>Day 7</b><small>Shop live, stock loaded, staff trained</small></div>
+      <div><span>21</span><b>Day <i class="tdays" style="font-style:normal">21</i></b><small>Pay <span class="kmo">K500</span>/month only if you love it</small></div>
+    </div>
+    <div class="cards2">
+      <div class="pk hot">
+        <h3>Done for you</h3>
+        <p style="margin-top:6px;font-size:15px">We install CCS POS, load your stock and train your team.</p>
+        <span class="spots"><i></i> <span id="spotsTxt">5 spots a month</span></span>
+        <div class="price" id="pPrice" hidden></div>
+        <div class="plans" id="pPlans"></div>
+        <div class="guar"><b>Live in 7 days, guaranteed</b> — or your first 2 months are free.</div>
+        <div class="go2"><a class="btn btn-green" id="payBtn" href="#" target="_blank" rel="noopener">Reserve my spot on WhatsApp</a></div>
+        <p style="font-size:13px;color:#9fb0cf;margin-top:8px;text-align:center">Opens WhatsApp with your message ready to send.</p>
+      </div>
+      <div class="pk">
+        <h3>Try it yourself, free</h3>
+        <div class="price"><span class="tdays">21</span> days free <small>then <span class="kmo">K500</span>/month</small></div>
+        <ul><li>Install it yourself in a few minutes</li><li>Cancel any time — your data stays yours</li></ul>
+        <label class="mig" id="migBox"><input type="checkbox" id="migChk"><span><b>Add stock migration — <span class="kmig">K500</span> once</b><p>Send us your stock list and we load it for you, online. We never need to visit.</p></span></label>
+        <div class="os">
+          <a class="btn btn-primary" data-asset="win" href="#">Windows <small>10 or 11</small></a>
+          <a class="btn btn-ghost" data-asset="x64" href="#">Mac · Intel <small>before 2021</small></a>
+          <a class="btn btn-ghost" data-asset="arm64" href="#">Mac · Apple chip <small>M1 and newer</small></a>
+        </div>
+        <a class="btn btn-green" id="migBtn" href="#" target="_blank" rel="noopener" hidden style="width:100%;margin-top:10px">Book my K500 migration on WhatsApp</a>
+        <p class="fine" id="dlMissing" hidden>The newest installer is being published — the button sends you to WhatsApp and we'll send it straight to you.</p>
+        <p style="font-family:var(--display);font-weight:600;color:var(--green-d);margin-top:12px">This is how confident we are.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<button class="help-pill" id="helpPill" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 .5c0 1.7-2.5 2-2.5 3.5M12 17h.01"/></svg><span>Need help?<span class="long"> 2-min setup &amp; training</span></span></button>
+<div class="drawer" id="helpDrawer" hidden role="dialog" aria-modal="true" aria-labelledby="drTitle">
+  <div class="pane">
+    <div class="dr-h"><h3 id="drTitle">Get your shop running in minutes</h3><button class="dr-x" aria-label="Close">✕</button></div>
+    <div class="dr-b">
+      <details open><summary>1. Windows &amp; Mac install</summary><ol>
+        <li><b>Windows:</b> open the CCS-POS-Setup file. If you see "Windows protected your PC", tap <b>More info → Run anyway</b>.</li>
+        <li><b>Mac:</b> open the .dmg and drag CCS POS into Applications. The first time, <b>right-click → Open → Open</b>.</li>
+        <li>Choose your type of business, type your shop name and create your Admin PIN. Done.</li></ol></details>
+      <details><summary>2. Loading your stock</summary><ol>
+        <li>Export your stock list to Excel from your old system — or type it into Excel.</li>
+        <li>Open <b>Stock Levels → Import from Excel</b>. CCS POS reads the columns for you; check them and save.</li>
+        <li>Few products? Use <b>Multi stock entry</b> like a spreadsheet.</li>
+        <li>Rather not? We load it for you online for <b class="kmig">K500</b>.</li></ol></details>
+      <details><summary>3. Training your cashier in 10 minutes</summary><ol>
+        <li>Give each person their own login and PIN in <b>Settings → Users</b>. Cashiers never see cost prices.</li>
+        <li>Show them <b>Make a Sale</b>: search or scan, or tap a Quick Prescribe card like "Flu".</li>
+        <li>Press <b>Pay</b>, pick cash, mobile money or card, and print or WhatsApp the receipt.</li></ol></details>
+      <details><summary>4. Running daily cash checks</summary><ol>
+        <li>Each cashier <b>opens a shift</b> with the float, and <b>closes it</b> by counting the cash — without seeing what the system expects.</li>
+        <li>Enter the <b>bank deposit</b> slip number when cash is banked.</li>
+        <li>In <b>Admin → Banking &amp; cash</b> you see every short or over amount — and who was responsible.</li></ol></details>
+      <p style="margin-top:14px;font-size:14.5px"><a href="/tutorials">See all tutorials →</a></p>
+    </div>
+    <div class="dr-f"><a class="btn btn-green" id="supportWa" href="#" target="_blank" rel="noopener">Chat with support on WhatsApp</a></div>
+  </div>
+</div>
 <canvas id="confetti" hidden></canvas>
 
 <div data-footer></div>
 <script src="/assets/site.js"></script>
 <script src="/assets/plan.js"></script>
+<script src="/assets/fx.js"></script>
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -413,8 +579,9 @@
     const total = S.sales * S.branches; const max = Math.max(...CCS.RATES.map((r) => r[1]));
     say($('sayResult'), 'Most owners never put a number on this. <b>You just did.</b>', 1100);
     $('rows').innerHTML = CCS.RATES.map(([l, r]) => `<div class="rw"><div class="l"><span>${l}</span><b>${K(total * r)}</b></div><div class="t"><i data-w="${Math.round((r / max) * 100)}"></i></div></div>`).join('');
-    $('lossMonth').textContent = 'K0'; $('lossYear').textContent = '';
-    setTimeout(() => countUp($('lossMonth'), 0, S.loss, 1400, K), reduce ? 0 : 500);
+    $('lossMonth').textContent = 'K0'; $('lossYear').textContent = ''; $('mwCard').classList.remove('up');
+    setTimeout(() => CCS.odometer($('lossMonth'), S.loss), reduce ? 0 : 400);
+    setTimeout(() => $('mwCard').classList.add('up'), reduce ? 0 : 2900);
     [...$('rows').children].forEach((r, i) => setTimeout(() => { r.classList.add('show'); const b = r.querySelector('i'); b.style.width = b.dataset.w + '%'; }, reduce ? 0 : 900 + i * 260));
     setTimeout(() => { $('lossYear').textContent = `That's about ${K(S.loss * 12)} a year${S.branches > 1 ? ` across ${S.branches === 6 ? '5+' : S.branches} shops` : ''}.`; }, reduce ? 0 : 2100);
   };
@@ -449,12 +616,9 @@
     $('cheerTitle').textContent = `Well done, ${first()}.`;
     const names = S.pains.map((k) => `<b>${CCS.PAINS[k].short}</b>`);
     $('cheerText').innerHTML = `You've named it: ${CCS.joinWords(names)}. Every owner feels these leaks, but very few stop to name them — and even fewer do something about it. You're doing both. That's exactly how a business turns around.`;
-    $('cards').innerHTML = S.pains.map((k) => { const f = CCS.PAINS[k]; return `<article class="fx"><div class="phone"><img src="/assets/img/p/${f.img}.webp" alt="${esc(f.tag)} in CCS POS" loading="lazy"></div><span class="tag">${f.tag}</span><h3>${f.h}</h3><p>${f.p}</p></article>`; }).join('');
-    $('swipe').hidden = S.pains.length < 2; $('cards').scrollLeft = 0;
+    CCS.stories($('cards'), S.pains.map((k) => CCS.PAINS[k]));
     setTimeout(confetti, reduce ? 0 : 250);
   };
-
-  $('cards').addEventListener('click', (e) => { const im = e.target.closest('.phone img'); if (!im) return; const z = document.createElement('div'); z.className = 'zoom'; z.innerHTML = `<img src="${im.src}" alt="">`; z.addEventListener('click', () => z.remove()); document.body.appendChild(z); });
 
   // ---- 6 dream
   const DREAMS = ["I'd sleep better knowing nothing is going missing", 'I could take a day off without worrying', "I'd have more cash to restock and grow", "I'd open another branch", "I'd stop throwing money in the bin"];
@@ -494,39 +658,56 @@
   });
 
   // ---- 9 commit
+  const planUrl = () => { const k = CCS.knownLead(); return k && k.id ? `${location.origin}/plan?l=${k.id}&t=${k.token}` : ''; };
+  const intl = (w) => { let d = String(w || '').replace(/\D/g, ''); if (d.startsWith('0')) d = '260' + d.slice(1); else if (d.length === 9) d = '260' + d; return d; };
+  enter.commit = () => {
+    const url = planUrl(); $('planLink').value = url; $('openPlan').href = url || '#';
+    say($('sayCommit'), `Your plan is ready, <b>${esc(first())}</b>. The only thing left is to start.`, 800);
+    const k = CCS.knownLead();
+    $('selfWa').href = `https://wa.me/${intl(k && k.whatsapp)}?text=${encodeURIComponent(`My CCS POS 30-day profit-protection plan: ${url}`)}`;
+    setTimeout(confetti, reduce ? 0 : 300);
+  };
+  $('toPricing').addEventListener('click', (e) => { e.preventDefault(); $('start-now').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
+
+  // ---- pricing (works with or without the quiz)
   let promo = null;
+  const who = () => { const k = CCS.knownLead() || {}; const n = (S.name || k.name || '').split(/\s+/)[0]; const b = S.business || k.business; return n ? `I'm ${n}${b ? ' from ' + b : ''}. ` : ''; };
   CCS.offers().then((d) => {
     const f = CCS.freeOffer(d);
     if (f) { document.querySelectorAll('.tdays').forEach((x) => (x.textContent = f.trialDays || d.trialDays || 21)); document.querySelectorAll('.kmo').forEach((x) => (x.textContent = K(f.monthly))); if (f.migration != null) document.querySelectorAll('.kmig').forEach((x) => (x.textContent = K(f.migration))); }
     promo = CCS.currentPromo(d); if (!promo) return;
     $('pPrice').innerHTML = `${K(promo.setup)} <small>per shop, once</small>`; $('pPrice').hidden = false;
     $('pPlans').innerHTML = [promo.firstMonthFree ? '<span>Month 1 free</span>' : '', `<span>then ${K(promo.monthly)}/month</span>`, promo.m3 != null ? `<span>${K(promo.m3)} for 3 months</span>` : '', promo.m6 != null ? `<span>${K(promo.m6)} for 6 months</span>` : ''].join('');
-    $('pkFlag').textContent = promo.name + ' · 5 spots';
+    $('spotsTxt').textContent = `${promo.name} · 5 spots a month`;
   });
-  const planUrl = () => { const k = CCS.knownLead(); return k && k.id ? `${location.origin}/plan?l=${k.id}&t=${k.token}` : ''; };
-  enter.commit = () => {
-    const url = planUrl(); $('planLink').value = url; $('openPlan').href = url || '#';
-    say($('sayCommit'), `Your plan is ready, <b>${esc(first())}</b>. The only thing left is to start.`, 800);
-    const who = `${first()}${S.business ? ' from ' + S.business : ''}`;
-    const pk = promo ? `the ${promo.name} package (${K(promo.setup)} setup${promo.firstMonthFree ? ', first month free' : ''}, then ${K(promo.monthly)}/month)` : "this month's done-for-you package";
-    $('payBtn').href = CCS.wa(`Hi Mwaba, I'm ${who}. I've seen my 30-day plan${url ? ': ' + url : ''}\n\nI'm ready to start with ${pk}. Where do I send the money?`);
-    $('migBtn').href = CCS.wa(`Hi Mwaba, I'm ${who}. I'm installing CCS POS myself and I'd like you to move my stock in (K500). Where do I send the money?`);
-    $('dlWa').href = CCS.wa(`Hi Mwaba, I'm ${who}. Please send me the CCS POS installer.`);
-    setTimeout(confetti, reduce ? 0 : 300);
-  };
-  $('payBtn').addEventListener('click', () => track({ stage: 'ready_to_pay', answers: { 'Ready to pay': promo ? promo.name : 'Done-for-you' } }, true));
-  $('migBtn').addEventListener('click', () => track({ stage: 'wants_migration', answers: { 'Data migration': 'Wants K500 migration' } }, true));
-  $('freeBtn').addEventListener('click', async () => {
-    $('freeBtn').hidden = true; $('dl').hidden = false;
-    track({ stage: 'self_install', answers: { Wants: 'Free self-install' } }, true);
+  const payMsg = () => { const url = planUrl(); const pk = promo ? `the ${promo.name} package (${K(promo.setup)} setup${promo.firstMonthFree ? ', first month free' : ''}, then ${K(promo.monthly)}/month)` : "this month's done-for-you package";
+    return `Hi Mwaba, ${who()}${url ? `I've seen my 30-day plan: ${url}\n\n` : ''}I'm ready to start with ${pk}. Where do I send the money?`; };
+  const migMsg = () => `Hi Mwaba, ${who()}I'm installing CCS POS myself and I'd like you to move my stock in (${document.querySelector('.kmig').textContent}). Where do I send the money?`;
+  $('payBtn').addEventListener('pointerdown', () => { $('payBtn').href = CCS.wa(payMsg()); });
+  $('payBtn').addEventListener('click', () => { $('payBtn').href = CCS.wa(payMsg()); track({ stage: 'ready_to_pay', answers: { 'Ready to pay': promo ? promo.name : 'Done-for-you' } }, true); });
+  $('migChk').addEventListener('change', () => { const on = $('migChk').checked; $('migBox').classList.toggle('on', on); $('migBtn').hidden = !on; });
+  $('migBtn').addEventListener('pointerdown', () => { $('migBtn').href = CCS.wa(migMsg()); });
+  $('migBtn').addEventListener('click', () => { $('migBtn').href = CCS.wa(migMsg()); track({ stage: 'wants_migration', answers: { 'Data migration': 'Wants K500 migration' } }, true); });
+  (async () => {
     let assets = [];
     try { const r = await fetch('https://api.github.com/repos/paulmwababuleti-ux/ccs-pos-releases/releases/latest'); if (r.ok) assets = (await r.json()).assets || []; } catch { /* ignore */ }
     const find = (re) => assets.find((a) => re.test(a.name));
     const map = { win: find(/\.exe$/i), x64: find(/x64\.dmg$/i) || find(/\.dmg$/i), arm64: find(/arm64\.dmg$/i) };
     let missing = false;
-    for (const [key, a] of Object.entries(map)) { const btn = document.querySelector(`[data-asset="${key}"]`); if (a) btn.href = a.browser_download_url; else { missing = true; btn.href = CCS.wa(`Hi Mwaba, please send me the CCS POS installer for ${btn.firstChild.textContent.trim()}.`); } }
+    for (const [key, a] of Object.entries(map)) { const btn = document.querySelector(`[data-asset="${key}"]`); if (a) btn.href = a.browser_download_url; else { missing = true; btn.target = '_blank'; btn.href = CCS.wa(`Hi Mwaba, please send me the CCS POS installer for ${btn.firstChild.textContent.trim()}.`); }
+      btn.addEventListener('click', () => track({ stage: 'self_install', answers: { Wants: 'Free self-install (' + key + ')' } }, true)); }
     $('dlMissing').hidden = !missing;
-  });
+  })();
+
+  // ---- proof stories, timeline, help drawer, hero live preview
+  CCS.stories($('proofStory'), ['expiry', 'cash', 'staff', 'order'].map((k) => CCS.PAINS[k]));
+  CCS.whenSeen(); CCS.helpDrawer();
+  $('supportWa').href = CCS.wa('Hi Mwaba, I need help setting up CCS POS:');
+  (function live() {
+    const evs = [...document.querySelectorAll('#live .e')]; let i = 0;
+    if (reduce || evs.length < 2) return;
+    setInterval(() => { const cur = evs[i]; cur.classList.remove('on'); cur.classList.add('out'); setTimeout(() => cur.classList.remove('out'), 500); i = (i + 1) % evs.length; evs[i].classList.add('on'); }, 2500);
+  })();
 
   setBar('sales'); stagger(document.querySelector('.scr.on'));
 })();
