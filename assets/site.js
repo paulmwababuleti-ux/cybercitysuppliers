@@ -27,7 +27,20 @@
   CCS.saveLead = async (lead) => {
     const res = await rpc('ccs_lead_submit', { p: { page: location.pathname, ...lead } });
     try { fetch(`${CCS.cloud.url}/functions/v1/ccs-lead-notify`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); } catch { /* ignore */ }
-    try { localStorage.setItem('ccs-lead', JSON.stringify({ name: lead.name, business: lead.business, whatsapp: lead.whatsapp, email: lead.email, businessType: lead.businessType, outlets: lead.outlets, town: lead.town, at: Date.now() })); } catch { /* ignore */ }
+    try { localStorage.setItem('ccs-lead', JSON.stringify({ name: lead.name, business: lead.business, whatsapp: lead.whatsapp, phone: lead.phone, email: lead.email, businessType: lead.businessType, outlets: lead.outlets, town: lead.town, years: lead.years, id: res?.id, token: res?.token, at: Date.now() })); } catch { /* ignore */ }
+    return res;
+  };
+  // Add more answers to a lead saved earlier (same visitor). Falls back to a new lead if the link is lost.
+  CCS.updateLead = async (patch, notify) => {
+    const k = CCS.knownLead();
+    let res;
+    if (k && k.id && k.token) {
+      try { res = await rpc('ccs_lead_update', { p_id: k.id, p_token: k.token, p: patch }); }
+      catch (e) { res = null; }
+    }
+    if (!res) return CCS.saveLead({ name: k?.name, business: k?.business, whatsapp: k?.whatsapp, ...patch });
+    try { localStorage.setItem('ccs-lead', JSON.stringify({ ...k, ...['name','business','whatsapp','phone','email','businessType','outlets','town','years'].reduce((o, f) => (patch[f] ? { ...o, [f]: patch[f] } : o), {}) })); } catch { /* ignore */ }
+    if (notify) { try { fetch(`${CCS.cloud.url}/functions/v1/ccs-lead-notify`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); } catch { /* ignore */ } }
     return res;
   };
   CCS.knownLead = () => { try { return JSON.parse(localStorage.getItem('ccs-lead') || 'null'); } catch { return null; } };
@@ -53,8 +66,8 @@
     header.outerHTML = `<header class="nav" id="nav"><div class="wrap">
       <a class="logo" href="/" aria-label="Cyber City Suppliers home"><img src="/assets/img/cyber-city-logo.svg" alt="Cyber City Suppliers" width="130" height="35"></a>
       <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
-      <nav class="links" id="navlinks">${link('/', 'Home')}${link('/ccs-pos', 'CCS POS')}${link('/leak-calculator', 'Leak calculator')}${link('/downloads', 'Download')}${link('/tutorials', 'Tutorials')}
-        <a class="btn btn-primary" href="/start">Free business check</a></nav></div></header>`;
+      <nav class="links" id="navlinks">${link('/ccs-pos', 'CCS POS')}${link('/downloads', 'Download')}${link('/tutorials', 'Tutorials')}
+        <a class="btn btn-primary" href="/#check">Free check</a></nav></div></header>`;
     const nav = document.getElementById('nav'); const btn = nav.querySelector('.menu-btn');
     btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o)); });
     nav.querySelectorAll('.links a').forEach((a) => a.addEventListener('click', () => nav.classList.remove('open')));
@@ -66,7 +79,7 @@
       <div><img src="/assets/img/cyber-city-logo-white.svg" alt="Cyber City Suppliers" style="height:40px;width:auto;margin-bottom:14px">
         <p style="max-width:300px;font-size:15px">Software, systems and supplies for Zambian businesses. Lusaka, Zambia.</p></div>
       <div><h4>CCS POS</h4><a href="/ccs-pos">Overview</a><a href="/offer">This month's offer</a><a href="/downloads">Download</a><a href="/tutorials">Tutorials</a></div>
-      <div><h4>Free tools</h4><a href="/start">Free business check</a><a href="/leak-calculator">Pharmacy leak calculator</a><a href="/ccs-pos#demo">Live demo</a></div>
+      <div><h4>Free tools</h4><a href="/#check">Free leak check</a><a href="/start">Chat with Max</a><a href="/leak-calculator">Pharmacy leak calculator</a><a href="/ccs-pos#demo">Live demo</a><a href="/about">About us</a></div>
       <div><h4>Talk to us</h4><a href="${CCS.wa('Hi Cyber City, I would like a CCS POS demo')}">WhatsApp ${CCS.phone}</a><a href="tel:+260975673717">Call ${CCS.phone}</a><a href="mailto:${CCS.email}">${CCS.email}</a><a href="${CCS.tiktok}">TikTok @mwabapaulbuleti</a></div>
       </div><div class="small"><span>© ${new Date().getFullYear()} Cyber City Suppliers and General Dealers</span><span>Built in Zambia</span></div></div></footer>
       <a class="wa-float" href="${CCS.wa('Hi Cyber City, DEMO')}" aria-label="WhatsApp us">${WA_ICON}</a>`;
