@@ -66,7 +66,7 @@
     header.outerHTML = `<header class="nav" id="nav"><div class="wrap">
       <a class="logo" href="/" aria-label="Cyber City Suppliers home"><img src="/assets/img/cyber-city-logo.svg" alt="Cyber City Suppliers" width="130" height="35"></a>
       <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
-      <nav class="links" id="navlinks">${link('/ccs-pos', 'CCS POS')}${link('/downloads', 'Download')}${link('/tutorials', 'Tutorials')}
+      <nav class="links" id="navlinks">${link('/ccs-pos', 'CCS POS')}${link('/downloads', 'Download')}${link('/tutorials', 'Tutorials')}${link('/about', 'About')}
         <a class="btn btn-primary" href="/#check">Free check</a></nav></div></header>`;
     const nav = document.getElementById('nav'); const btn = nav.querySelector('.menu-btn');
     btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o)); });
