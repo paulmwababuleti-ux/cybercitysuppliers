@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your 30-day plan — CCS POS</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07224A">
+<link rel="icon" href="/assets/img/cyber-city-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/plan.css">
+<style>
+.pw{max-width:620px;margin:0 auto;padding:clamp(24px,5vw,56px) 20px 40px}
+.acts{display:grid;gap:10px;margin-top:20px}
+.acts .btn{width:100%}
+.note{color:var(--ink-2);font-size:15px;margin-top:14px;text-align:center}
+@media print{.nav,footer,.wa-float,.acts,.note{display:none!important}.pw{padding:0}}
+</style>
+</head>
+<body>
+<div data-header></div>
+<main class="pw">
+  <div id="box"><p class="muted">Loading your plan…</p></div>
+  <div class="acts" id="acts" hidden>
+    <a class="btn btn-green" id="ready" href="#">I'm ready to start — WhatsApp Mwaba</a>
+    <button class="btn btn-ghost" onclick="print()">Save as PDF</button>
+    <a class="btn btn-ghost" id="share" href="#">Share this plan on WhatsApp</a>
+  </div>
+  <p class="note" id="note" hidden>Not sure yet? <a href="/#flow">Run the free check again</a>.</p>
+</main>
+<div data-footer></div>
+<script src="/assets/site.js"></script>
+<script src="/assets/plan.js"></script>
+<script>
+(async function () {
+  const q = new URLSearchParams(location.search); const id = Number(q.get('l')); const t = q.get('t');
+  const box = document.getElementById('box');
+  const fail = () => { box.innerHTML = '<h1 style="font-size:30px">We couldn\'t find this plan.</h1><p class="muted" style="margin-top:10px">The link may be incomplete or older than 4 months. <a href="/#flow">Make a new one in a minute</a>.</p>'; };
+  if (!id || !/^[0-9a-f-]{36}$/i.test(t || '')) return fail();
+  try {
+    const d = await CCS.rpc('ccs_lead_plan', { p_id: id, p_token: t });
+    if (!d) return fail();
+    const p = (d.report && d.report.plan) || {};
+    const data = { name: p.name || d.name, business: p.business || d.business, sales: p.sales, branches: p.branches, pains: p.pains || [], dream: p.dream };
+    box.innerHTML = CCS.planHTML(data);
+    const first = String(data.name || '').split(/\s+/)[0];
+    document.getElementById('ready').href = CCS.wa(`Hi Mwaba, I'm ${first}${data.business ? ' from ' + data.business : ''}. I've read my 30-day plan: ${location.href}\n\nI'm ready to start. Where do I send the money?`);
+    document.getElementById('share').href = 'https://wa.me/?text=' + encodeURIComponent('My 30-day CCS POS plan: ' + location.href);
+    document.getElementById('acts').hidden = false; document.getElementById('note').hidden = false;
+  } catch { fail(); }
+})();
+</script>
+</body>
+</html>

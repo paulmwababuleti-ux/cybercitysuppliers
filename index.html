@@ -4,438 +4,531 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CCS POS — see the money your shop is losing</title>
-<meta name="description" content="Find out in one minute how much your pharmacy or shop loses every month to expiry, missing cash and empty shelves. Then fix it with CCS POS. Free for 21 days.">
+<meta name="description" content="Find out in one minute how much your pharmacy or shop loses every month to expiry, missing cash and empty shelves — and get your free 30-day plan to fix it.">
 <meta name="theme-color" content="#07224A">
 <meta property="og:title" content="How much is your shop losing every month?">
-<meta property="og:description" content="Free one-minute check for Zambian pharmacies and shops.">
+<meta property="og:description" content="Free one-minute check for Zambian pharmacies and shops, with your own 30-day plan.">
 <meta property="og:image" content="https://cybercitysuppliers.vercel.app/assets/video/ccs-pos-flow.jpg">
 <link rel="icon" href="/assets/img/cyber-city-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/plan.css">
 <style>
-/* ---------- funnel page ---------- */
-.hero{background:var(--navy);color:#dfe6f3;padding:clamp(28px,6vw,72px) 0 clamp(48px,8vw,96px);position:relative;overflow:hidden;isolation:isolate}
-.hero:before{content:"";position:absolute;right:-180px;top:-120px;width:480px;height:480px;border-radius:50%;border:64px solid rgba(91,185,18,.12);z-index:-1}
-.hero .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
-.hero h1{color:#fff;font-size:clamp(34px,5.6vw,60px)}
+/* ---------- hero ---------- */
+.hero{background:var(--navy);color:#dfe6f3;padding:clamp(32px,6vw,80px) 0 clamp(56px,8vw,100px);position:relative;overflow:hidden;isolation:isolate}
+.hero:before{content:"";position:absolute;right:-180px;top:-120px;width:480px;height:480px;border-radius:50%;border:64px solid rgba(91,185,18,.12);z-index:-1;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+.hero h1{color:#fff;font-size:clamp(36px,5.6vw,60px)}
 .hero h1 em{font-style:normal;color:var(--green)}
 .hero p.sub{color:#c4cee2;font-size:clamp(17px,2vw,20px);margin-top:16px;max-width:520px}
 .hero .go{margin-top:28px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .hero .go small{color:#9fb0cf;font-size:14px}
-.vid{border-radius:20px;overflow:hidden;background:#0d3166;box-shadow:0 40px 90px -30px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.12);aspect-ratio:16/10}
-.vid video{width:100%;height:100%;object-fit:cover;display:block}
-@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:28px}.hero .vid{order:-1}.hero .go .btn{width:100%}}
+.hero .in{opacity:0;transform:translateY(18px);animation:rise .9s var(--ease) forwards}
+.hero .in.d1{animation-delay:.12s}.hero .in.d2{animation-delay:.24s}.hero .in.d3{animation-delay:.36s}
+@keyframes rise{to{opacity:1;transform:none}}
+.pulse{animation:glowp 2.4s ease-in-out infinite}
+@keyframes glowp{0%,100%{box-shadow:0 8px 24px -10px rgba(91,185,18,.7)}50%{box-shadow:0 8px 34px -4px rgba(91,185,18,.9),0 0 0 6px rgba(91,185,18,.15)}}
+.stage{position:relative;min-height:420px}
+.laptop{border-radius:16px;overflow:hidden;background:#0d3166;box-shadow:0 40px 90px -30px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.12);aspect-ratio:16/10;width:100%}
+.laptop video{width:100%;height:100%;object-fit:cover;display:block}
+.phone{position:relative;border-radius:34px;border:9px solid #0b1730;background:#0b1730;overflow:hidden;box-shadow:0 40px 80px -24px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12);aspect-ratio:390/844}
+.phone video,.phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;background:#fff}
+.stage{padding:0 0 40px 60px}
+.stage .phone{position:absolute;width:30%;max-width:175px;left:0;bottom:0;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.badge{position:absolute;background:#fff;color:var(--ink);border-radius:14px;padding:10px 12px;box-shadow:0 18px 40px -14px rgba(0,0,0,.45);font-size:13px;display:flex;gap:9px;align-items:center;opacity:0;animation:pop .7s var(--ease) forwards,bob 6s ease-in-out infinite;z-index:2}
+.badge b{display:block;font:600 14px var(--display);color:var(--navy);line-height:1.2}
+.badge small{color:var(--ink-3);font-size:11.5px}
+.badge i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-size:15px;flex:none}
+.b1{right:-2%;top:-18px;animation-delay:1s,1.7s}.b2{right:4%;bottom:12px;animation-delay:1.6s,2.3s}.b3{left:32%;bottom:-4px;animation-delay:2.2s,2.9s}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes bob{50%{translate:0 -7px}}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;gap:40px}.hero .go .btn{width:100%}
+  .stage{min-height:0;display:flex;justify-content:center;padding:10px 0 20px}
+  .b3{bottom:auto}
+  .stage .laptop{display:none}
+  .stage .phone{position:relative;left:auto;bottom:auto;width:62%;max-width:250px}
+  .b1{right:2%;top:8%}.b2{right:0;bottom:12%}.b3{left:0;top:46%}
+}
 
-.step{max-width:640px;margin:0 auto;padding:clamp(48px,8vw,88px) 20px}
-.step[hidden]{display:none}
-.step,#dl{scroll-margin-top:76px}
-.step + .step{border-top:1px solid var(--line)}
-.num{font:600 13px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--green-d)}
-.step h2{font-size:clamp(26px,4.4vw,38px);margin-top:10px}
-.step .hint{color:var(--ink-2);margin-top:10px;font-size:16.5px}
-.q{margin-top:26px;display:grid;gap:10px}
+/* ---------- flow ---------- */
+.flow{max-width:600px;margin:0 auto;padding:0 20px clamp(56px,8vw,96px);scroll-margin-top:68px;min-height:calc(100svh - 68px)}
+.bar{position:sticky;top:68px;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:14px 0 10px;margin:0 -20px;padding-left:20px;padding-right:20px}
+.bar .row{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--ink-2);margin-bottom:8px;gap:12px}
+.bar .row b{color:var(--green-d);font-variant-numeric:tabular-nums}
+.bar .row button{background:none;border:0;color:var(--ink-2);font:500 14px var(--body);cursor:pointer;padding:4px 0;visibility:hidden}
+.bar .row button.on{visibility:visible}
+.track{height:8px;border-radius:99px;background:#edf1f6;overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--green-d),var(--green));transition:width .9s var(--ease);position:relative;overflow:hidden}
+.track i:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:shine 2.2s ease-in-out infinite}
+@keyframes shine{to{transform:translateX(100%)}}
+.scr{display:none;padding-top:26px}
+.scr.on{display:block;animation:enter .6s var(--ease)}
+.scr.back{animation:enterb .5s var(--ease)}
+@keyframes enter{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes enterb{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.st{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .7s var(--ease)}
+.scr.on .st.show{opacity:1;transform:none}
+
+.say{display:flex;gap:10px;align-items:flex-end;margin-bottom:18px;min-height:46px}
+.say .av{width:38px;height:38px;border-radius:50%;background:var(--navy);display:grid;place-items:center;flex:none}
+.say .av img{width:24px;filter:brightness(0) invert(1)}
+.say .bub{background:var(--bg-2);border:1px solid var(--line);border-radius:18px 18px 18px 6px;padding:11px 15px;font-size:15.5px;color:var(--ink);max-width:100%}
+.dots{display:inline-flex;gap:4px;padding:4px 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:#9aa6bb;animation:dot 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+
+.scr h2{font-size:clamp(26px,5vw,36px)}
+.scr .hint{color:var(--ink-2);margin-top:8px;font-size:16px}
+.q{margin-top:22px;display:grid;gap:10px}
 .q > label{font-weight:600;color:var(--navy)}
-.money{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding-left:16px;transition:border-color .2s,box-shadow .2s}
+.money{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:16px;background:#fff;padding-left:18px;transition:border-color .2s,box-shadow .2s}
 .money:focus-within{border-color:var(--green);box-shadow:0 0 0 4px rgba(91,185,18,.15)}
-.money b{font:700 22px var(--display);color:var(--navy)}
-.money input{border:0;outline:0;font:700 24px var(--display);color:var(--navy);padding:14px 12px;width:100%;min-width:0;background:transparent}
+.money b{font:700 24px var(--display);color:var(--navy)}
+.money input{border:0;outline:0;font:700 26px var(--display);color:var(--navy);padding:16px 12px;width:100%;min-width:0;background:transparent}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font:600 15px var(--body);color:var(--ink-2);cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s,color .15s}
-.chip[aria-pressed="true"]{border-color:var(--green);background:var(--green-l);color:#24510a}
-.actions{margin-top:28px;display:grid;gap:12px}
-.actions .btn{width:100%}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font:600 15px var(--body);color:var(--ink-2);cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s,color .15s,transform .15s}
+.chip:active{transform:scale(.95)}
+.chip[aria-pressed="true"]{border-color:var(--green);background:var(--green-l);color:#24510a;animation:tap .35s var(--ease)}
+@keyframes tap{50%{transform:scale(1.07)}}
+.go2{margin-top:26px;display:grid;gap:10px}
+.go2 .btn{width:100%}
 .skip{background:none;border:0;color:var(--ink-2);font:500 15px var(--body);text-decoration:underline;cursor:pointer;padding:8px;justify-self:center}
 .err{color:var(--loss);font-size:14.5px;min-height:1em}
 
-.loss{margin-top:26px;background:var(--loss-l);border:1px solid #fed7aa;border-radius:20px;padding:24px}
-.loss .big{font:700 clamp(40px,9vw,56px)/1 var(--display);color:var(--loss);letter-spacing:-.03em}
+.loss{background:var(--loss-l);border:1px solid #fed7aa;border-radius:22px;padding:24px}
+.loss .big{font:700 clamp(44px,11vw,60px)/1 var(--display);color:var(--loss);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .loss .per{color:#9a3412;margin-top:6px}
-.rows{margin-top:18px;display:grid;gap:2px}
-.rows div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px dashed #fdba74;font-size:15.5px}
-.rows div b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-.year{margin-top:14px;font-weight:600;color:#7c2d12}
-.fine{font-size:13.5px;color:var(--ink-3);margin-top:12px}
+.rows{margin-top:18px;display:grid;gap:12px}
+.rw{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .6s var(--ease)}
+.rw.show{opacity:1;transform:none}
+.rw .l{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.rw .l b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.rw .t{height:7px;border-radius:9px;background:#fde3cf;margin-top:6px;overflow:hidden}
+.rw .t i{display:block;height:100%;width:0;background:#ea7b3b;border-radius:9px;transition:width 1.1s var(--ease)}
+.year{margin-top:16px;font-weight:600;color:#7c2d12}
+.fine{font-size:13.5px;color:var(--ink-3);margin-top:10px}
 
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:560px){.two{grid-template-columns:1fr}}
 
-.pains{display:grid;gap:10px;margin-top:24px}
-.pain{display:flex;gap:14px;align-items:center;text-align:left;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:14px 16px;font:500 16px var(--body);color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s}
+.pains{display:grid;gap:10px;margin-top:18px}
+.pain{display:flex;gap:14px;align-items:center;text-align:left;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:15px 16px;font:500 16px var(--body);color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s,transform .15s;opacity:0;transform:translateY(10px);animation:rise .5s var(--ease) forwards}
+.pain:active{transform:scale(.98)}
 .pain i{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid #cfd6e2;display:grid;place-items:center;font-style:normal;color:#fff;transition:background .15s,border-color .15s}
 .pain[aria-pressed="true"]{border-color:var(--green);background:var(--green-l)}
-.pain[aria-pressed="true"] i{background:var(--green);border-color:var(--green)}
+.pain[aria-pressed="true"] i{background:var(--green);border-color:var(--green);animation:tap .35s var(--ease)}
 .pain[aria-pressed="true"] i:after{content:"✓";font-size:15px;font-weight:700}
 
-.fix{margin-top:26px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
-.fix .shot{background:var(--bg-2);border-bottom:1px solid var(--line);max-height:300px;overflow:hidden;display:flex;justify-content:center}
-.fix .shot img{width:100%;object-fit:cover;object-position:top left}
-.fix .shot.wide img{width:max(100%,720px);max-width:none;object-fit:contain}
-.fix .shot.end{justify-content:flex-end}.fix .shot.start{justify-content:flex-start}
-.fix .shot.tall img{width:auto;max-height:300px;object-fit:contain;padding-top:14px}
-.fix .txt{padding:20px 22px 24px}
-.fix .tag{font:600 12.5px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
-.fix h3{font-size:21px;margin-top:6px}
-.fix p{color:var(--ink-2);margin-top:8px}
+.cheer{text-align:center;padding:22px 0 4px;position:relative}
+.cheer .medal{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;background:var(--green-l);display:grid;place-items:center;animation:popin .8s var(--ease)}
+.cheer .medal svg{width:44px;height:44px;color:var(--green-d)}
+@keyframes popin{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+.cheer p{color:var(--ink-2);margin-top:12px;font-size:16.5px}
+.cheer p b{color:var(--navy)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:80}
 
-.plan{margin-top:26px;display:grid;gap:0;position:relative}
-.plan div{display:grid;grid-template-columns:36px 1fr;gap:14px;padding-bottom:22px;position:relative}
-.plan div:before{content:"";position:absolute;left:17px;top:36px;bottom:0;width:2px;background:var(--line)}
-.plan div:last-child:before{display:none}
-.plan span{width:36px;height:36px;border-radius:50%;background:var(--green-l);color:var(--green-d);font:700 14px var(--display);display:grid;place-items:center}
-.plan b{display:block;color:var(--navy);font-family:var(--display)}
-.plan p{color:var(--ink-2);font-size:15.5px;margin-top:2px}
-.gain{margin-top:6px;background:var(--green-l);border-radius:20px;padding:22px;color:#24510a}
-.gain .big{font:700 clamp(34px,8vw,48px)/1.05 var(--display);color:var(--green-d);letter-spacing:-.02em}
+.cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:22px -20px 0;padding:4px 20px 16px;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.fx{flex:0 0 min(86%,320px);scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow)}
+.fx .phone{width:88%;margin:4px auto 14px;border-width:6px;border-radius:24px;aspect-ratio:390/640;cursor:zoom-in}
+.zoom{position:fixed;inset:0;z-index:90;background:rgba(7,20,45,.86);display:grid;place-items:center;padding:20px;animation:fade .25s}
+.zoom img{max-height:92svh;max-width:100%;border-radius:20px;border:6px solid #0b1730;animation:popin .4s var(--ease)}
+@keyframes fade{from{opacity:0}}
+.fx .tag{font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--green-d)}
+.fx h3{font-size:18px;margin-top:4px}
+.fx p{color:var(--ink-2);font-size:14.5px;margin-top:6px}
+.swipe{font-size:13px;color:var(--ink-3);text-align:center}
 
-.offer{background:var(--navy);color:#dfe6f3;border-radius:24px;padding:clamp(24px,5vw,36px);margin-top:26px;position:relative;overflow:hidden}
-.offer h3{color:#fff;font-size:24px}
-.offer ul{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
-.offer li{display:flex;gap:10px}
-.offer li:before{content:"✓";color:var(--green);font-weight:700}
-.offer .price b{font:700 40px/1 var(--display);color:#fff}
-.offer .plans{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.offer .plans span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:6px 10px;font-size:14px}
-.spots{display:flex;align-items:center;gap:10px;margin-top:16px;font-weight:600;color:#bff08f}
+.gain{margin-top:18px;background:var(--green-l);border-radius:20px;padding:20px;color:#24510a}
+.gain .big{font:700 clamp(32px,8vw,44px)/1.05 var(--display);color:var(--green-d);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 
-.free{border:2px solid var(--green);border-radius:24px;padding:clamp(22px,5vw,32px);margin-top:26px}
-.free .k{font:700 36px/1 var(--display);color:var(--navy)}
-.conf{margin-top:14px;font-family:var(--display);font-weight:600;color:var(--green-d)}
-
-.os{display:grid;gap:12px;margin-top:18px}
+.pk{border:1.5px solid var(--line);border-radius:22px;padding:22px;margin-top:16px;background:#fff;position:relative}
+.pk.hot{border:0;background:var(--navy);color:#dfe6f3;box-shadow:var(--shadow-lg)}
+.pk.hot h3{color:#fff}
+.pk h3{font-size:21px}
+.pk .price{font:700 34px/1 var(--display);color:var(--navy);margin-top:12px}
+.pk.hot .price{color:#fff}
+.pk .price small{font:500 15px var(--body);opacity:.75}
+.pk ul{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px;font-size:15px}
+.pk li{display:flex;gap:9px}.pk li:before{content:"✓";color:var(--green);font-weight:700}
+.pk .plans{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pk .plans span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:5px 9px;font-size:13.5px}
+.pk .guar{background:rgba(91,185,18,.14);border-radius:12px;padding:10px 12px;color:#dff5c8;font-size:14.5px;margin-top:12px}
+.pk .guar b{color:#fff}
+.pk .flag{position:absolute;top:-12px;right:18px;background:var(--green);color:#06210a;font:700 12.5px var(--body);border-radius:99px;padding:5px 11px}
+.os{display:grid;gap:10px;margin-top:14px}
 .os a{justify-content:space-between}
 .os small{font-weight:500;opacity:.75}
-.done{background:var(--green-l);border-radius:20px;padding:22px;margin-top:22px}
-@media (prefers-reduced-motion:reduce){.vid video{display:none}.vid{background:url(/assets/video/ccs-pos-flow.jpg) center/cover}}
+.done{background:var(--green-l);border-radius:18px;padding:18px;margin-top:16px;color:#24510a}
+.linkbox{display:flex;gap:8px;margin-top:12px}
+.linkbox input{flex:1;min-width:0;font-size:14px}
+@media (max-width:600px){body.in-flow .wa-float{opacity:0;pointer-events:none}}
+.wa-float{transition:opacity .3s,transform .2s var(--ease)}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.st,.rw,.pain,.hero .in{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <div data-header></div>
 
-<!-- 1. Hook -->
 <header class="hero">
   <div class="wrap">
     <div>
-      <h1>Your shop is losing money <em>you can't see.</em></h1>
-      <p class="sub">Expired stock. Cash that doesn't add up. Shelves that run empty. CCS POS catches it before it costs you.</p>
-      <div class="go"><a class="btn btn-green" href="#check">See what you're losing — free</a><small>One minute. No sign-up.</small></div>
+      <h1 class="in">Your shop is losing money <em>you can't see.</em></h1>
+      <p class="sub in d1">Expired stock. Cash that doesn't add up. Shelves that run empty. CCS POS catches it before it costs you.</p>
+      <div class="go in d2"><a class="btn btn-green pulse" href="#flow" id="start">See what you're losing — free</a><small>One minute. You get your own 30-day plan.</small></div>
     </div>
-    <div class="vid"><video src="/assets/video/ccs-pos-flow.mp4" poster="/assets/video/ccs-pos-flow.jpg" autoplay muted loop playsinline preload="metadata" aria-label="CCS POS: making a sale, expiry alerts and stock list"></video></div>
+    <div class="stage in d3" aria-hidden="true">
+      <div class="laptop"><video data-src="/assets/video/ccs-pos-flow.mp4" poster="/assets/video/ccs-pos-flow.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="phone"><video data-src="/assets/video/ccs-phone.mp4" poster="/assets/video/ccs-phone.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="badge b1"><i style="background:#fff4ed">⏰</i><div><b>Expiring in 29 days</b><small>Paracetamol Syrup · push now</small></div></div>
+      <div class="badge b2"><i style="background:#EEF7E6">✓</i><div><b>Sale K20.00</b><small>Stock updated</small></div></div>
+      <div class="badge b3"><i style="background:#e8eef8">🤧</i><div><b>Flu: 9 in stock</b><small>Quick Prescribe</small></div></div>
+    </div>
   </div>
 </header>
 
-<main>
-<!-- 2. Calculator -->
-<section class="step" id="check" style="padding-top:clamp(48px,8vw,88px)">
-  <span class="num">Free leak check</span>
-  <h2>How much does one of your shops sell in an average month?</h2>
-  <p class="hint">A rough number is fine. Nobody sees this but you.</p>
-  <div class="q">
-    <div class="money"><b>K</b><input id="sales" inputmode="numeric" autocomplete="off" placeholder="100,000" aria-label="Average monthly sales in kwacha"></div>
-    <div class="chips" data-for="sales"><button class="chip" data-v="30000">30k</button><button class="chip" data-v="60000">60k</button><button class="chip" data-v="100000">100k</button><button class="chip" data-v="200000">200k</button><button class="chip" data-v="500000">500k</button></div>
-  </div>
-  <div class="q"><label>How many shops or branches?</label>
-    <div class="chips" id="branches"><button class="chip" data-v="1" aria-pressed="true">1</button><button class="chip" data-v="2">2</button><button class="chip" data-v="3">3</button><button class="chip" data-v="4">4</button><button class="chip" data-v="6">5 or more</button></div>
-  </div>
-  <div class="err" id="e1" role="alert"></div>
-  <div class="actions"><button class="btn btn-primary" id="calc">Show me</button></div>
+<main class="flow" id="flow">
+  <div class="bar"><div class="row"><button id="backBtn" type="button">← Back</button><span id="barText">Free leak check</span><b id="barPct">0%</b></div><div class="track"><i id="barFill"></i></div></div>
 
-  <div id="result" hidden>
-    <div class="loss">
+  <!-- 1 sales -->
+  <section class="scr on" data-s="sales" data-p="5">
+    <div class="say st"><span class="av"><img src="/assets/img/cyber-city-mark.svg" alt=""></span><div class="bub">Hi, I'm Mwaba. Let's see where your money goes.</div></div>
+    <h2 class="st">How much does one of your shops sell in an average month?</h2>
+    <p class="hint st">A rough number is fine. Nobody sees this but you.</p>
+    <div class="q st">
+      <div class="money"><b>K</b><input id="sales" inputmode="numeric" autocomplete="off" placeholder="100,000" aria-label="Average monthly sales in kwacha"></div>
+      <div class="chips" id="salesChips"><button class="chip" data-v="30000">30k</button><button class="chip" data-v="60000">60k</button><button class="chip" data-v="100000">100k</button><button class="chip" data-v="200000">200k</button><button class="chip" data-v="500000">500k</button></div>
+    </div>
+    <div class="q st"><label>How many shops or branches?</label>
+      <div class="chips" id="branches"><button class="chip" data-v="1" aria-pressed="true">1</button><button class="chip" data-v="2">2</button><button class="chip" data-v="3">3</button><button class="chip" data-v="4">4</button><button class="chip" data-v="6">5 or more</button></div>
+    </div>
+    <div class="err" id="e1" role="alert"></div>
+    <div class="go2 st"><button class="btn btn-primary" id="calc">Work it out</button></div>
+  </section>
+
+  <!-- 2 result -->
+  <section class="scr" data-s="result" data-p="22">
+    <div class="say st"><span class="av"><img src="/assets/img/cyber-city-mark.svg" alt=""></span><div class="bub" id="sayResult"></div></div>
+    <div class="loss st">
       <div class="big" id="lossMonth">K0</div>
-      <div class="per">lost every month, quietly.</div>
+      <div class="per">could be leaking out every month.</div>
       <div class="rows" id="rows"></div>
       <div class="year" id="lossYear"></div>
     </div>
-    <p class="fine">Based on common numbers for Zambian pharmacies and shops. Yours could be lower — or higher.</p>
-  </div>
-</section>
+    <p class="fine st">Based on common numbers for Zambian pharmacies and shops. Yours could be lower — or higher.</p>
+    <div class="go2 st"><button class="btn btn-primary" data-next="who">Find my biggest leak →</button></div>
+  </section>
 
-<!-- 3. Capture -->
-<section class="step" id="s-send" hidden>
-  <span class="num">Step 2</span>
-  <h2>Want me to send you this breakdown?</h2>
-  <p class="hint">I'll send it on WhatsApp, with a few tips you can use this week. — Mwaba, Cyber City</p>
-  <form id="f-send" novalidate>
-    <div class="q two">
-      <div class="field"><label for="n">Your name</label><input class="input" id="n" autocomplete="given-name"></div>
-      <div class="field"><label for="b">Business name</label><input class="input" id="b" autocomplete="organization"></div>
+  <!-- 3 who -->
+  <section class="scr" data-s="who" data-p="35">
+    <div class="say st"><span class="av"><img src="/assets/img/cyber-city-mark.svg" alt=""></span><div class="bub">Before I show you how to stop it — who am I talking to?</div></div>
+    <div class="q st"><div class="field"><label for="n">Your first name</label><input class="input" id="n" autocomplete="given-name" placeholder="e.g. Ketty"></div></div>
+    <div class="q st"><label>What kind of business?</label>
+      <div class="chips" id="type"><button class="chip" data-v="pharmacy">Pharmacy</button><button class="chip" data-v="agro">Agro-dealer</button><button class="chip" data-v="shop">Shop / supermarket</button><button class="chip" data-v="bakery">Bakery</button><button class="chip" data-v="hardware">Hardware</button><button class="chip" data-v="clinic">Clinic / lab</button><button class="chip" data-v="other">Other</button></div></div>
+    <div class="err" id="e3" role="alert"></div>
+    <div class="go2 st"><button class="btn btn-primary" id="whoGo">Next</button></div>
+  </section>
+
+  <!-- 4 pains -->
+  <section class="scr" data-s="pains" data-p="48">
+    <div class="say st"><span class="av"><img src="/assets/img/cyber-city-mark.svg" alt=""></span><div class="bub" id="sayPains"></div></div>
+    <h2 class="st">What gives you the most headaches?</h2>
+    <p class="hint st">Pick up to 3.</p>
+    <div class="pains" id="pains"></div>
+    <div class="err" id="e4" role="alert"></div>
+    <div class="go2 st"><button class="btn btn-primary" id="painGo">That's it</button></div>
+  </section>
+
+  <!-- 5 cheer + fixes -->
+  <section class="scr" data-s="cheer" data-p="62">
+    <div class="cheer st">
+      <div class="medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0z"/><path d="M17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg></div>
+      <h2 id="cheerTitle">Well done.</h2>
+      <p id="cheerText"></p>
     </div>
-    <div class="q"><div class="field"><label for="w">WhatsApp number</label><input class="input" id="w" type="tel" inputmode="tel" autocomplete="tel" placeholder="097…"></div></div>
-    <div class="q"><label>What kind of business?</label>
-      <div class="chips" id="type"><button type="button" class="chip" data-v="pharmacy">Pharmacy</button><button type="button" class="chip" data-v="agro">Agro-dealer</button><button type="button" class="chip" data-v="shop">Shop / supermarket</button><button type="button" class="chip" data-v="bakery">Bakery</button><button type="button" class="chip" data-v="hardware">Hardware</button><button type="button" class="chip" data-v="clinic">Clinic / lab</button><button type="button" class="chip" data-v="other">Other</button></div></div>
-    <div class="q"><label>How long have you been running it?</label>
-      <div class="chips" id="years"><button type="button" class="chip" data-v="Under 1 year">Under 1 year</button><button type="button" class="chip" data-v="1–3 years">1–3 years</button><button type="button" class="chip" data-v="3–5 years">3–5 years</button><button type="button" class="chip" data-v="5–10 years">5–10 years</button><button type="button" class="chip" data-v="Over 10 years">10+ years</button></div></div>
-    <div class="err" id="e2" role="alert"></div>
-    <div class="actions"><button class="btn btn-primary" type="submit">Send it to me</button><button class="skip" type="button" id="skip2">Not now, keep going</button></div>
-  </form>
-</section>
+    <h3 class="st" style="margin-top:26px">Here's how CCS POS fixes it</h3>
+    <div class="cards st" id="cards"></div>
+    <p class="swipe st"><span id="swipe">Swipe for more · </span>Tap a screen to see it bigger</p>
+    <div class="go2 st"><button class="btn btn-primary" data-next="dream">Next</button></div>
+  </section>
 
-<!-- 4. Problems -->
-<section class="step" id="s-pain" hidden>
-  <span class="num">Step 3</span>
-  <h2>What gives you the most headaches?</h2>
-  <p class="hint">Pick up to 3.</p>
-  <div class="pains" id="pains">
-    <button class="pain" data-v="expiry"><i></i>Stock expiring before it sells</button>
-    <button class="pain" data-v="cash"><i></i>Cash or stock going missing</button>
-    <button class="pain" data-v="slow"><i></i>Slow products sitting on the shelf unnoticed</button>
-    <button class="pain" data-v="staff"><i></i>Staff who can't sell, upsell or recommend</button>
-    <button class="pain" data-v="branches"><i></i>Not knowing what's happening at my other branches</button>
-    <button class="pain" data-v="order"><i></i>Making order lists by hand</button>
-  </div>
-  <div class="err" id="e3" role="alert"></div>
-  <div class="actions"><button class="btn btn-primary" id="painGo">Show me how CCS fixes it</button></div>
-</section>
+  <!-- 6 dream -->
+  <section class="scr" data-s="dream" data-p="74">
+    <div class="say st"><span class="av"><img src="/assets/img/cyber-city-mark.svg" alt=""></span><div class="bub">Now picture all of that sorted…</div></div>
+    <h2 class="st">How would your life be different?</h2>
+    <p class="hint st">Pick the one that matters most.</p>
+    <div class="pains" id="dreams"></div>
+    <div class="q st"><label for="dreamOwn">Or say it in your own words</label><input class="input" id="dreamOwn" placeholder="e.g. spend more time with my family"></div>
+    <div class="err" id="e6" role="alert"></div>
+    <div class="go2 st"><button class="btn btn-primary" id="dreamGo">Show me my plan</button></div>
+  </section>
 
-<!-- 5. Fixes -->
-<section class="step" id="s-fix" hidden>
-  <span class="num">Step 4</span>
-  <h2>Here's how CCS POS handles it.</h2>
-  <p class="hint">Real screens from the app — nothing mocked up.</p>
-  <div id="fixes"></div>
-  <div class="actions"><button class="btn btn-primary" id="fixGo">Next</button></div>
-</section>
+  <!-- 7 plan -->
+  <section class="scr" data-s="plan" data-p="86">
+    <div class="say st"><span class="av"><img src="/assets/img/cyber-city-mark.svg" alt=""></span><div class="bub" id="sayPlan"></div></div>
+    <div class="st" id="planBox"></div>
+    <div class="go2 st"><button class="btn btn-green" data-next="send">Send me this plan</button></div>
+  </section>
 
-<!-- 6. Dream -->
-<section class="step" id="s-dream" hidden>
-  <span class="num">Step 5</span>
-  <h2>If all of that was sorted, how would your life be different?</h2>
-  <p class="hint">Pick the one that matters most.</p>
-  <div class="pains" id="dreams">
-    <button class="pain" data-v="I'd sleep better knowing nothing is going missing"><i></i>I'd sleep better knowing nothing is going missing</button>
-    <button class="pain" data-v="I could take a day off without worrying"><i></i>I could take a day off without worrying</button>
-    <button class="pain" data-v="I'd have more cash to restock and grow"><i></i>I'd have more cash to restock and grow</button>
-    <button class="pain" data-v="I'd open another branch"><i></i>I'd open another branch</button>
-    <button class="pain" data-v="I'd stop throwing money in the bin"><i></i>I'd stop throwing money in the bin</button>
-  </div>
-  <div class="q"><label for="dreamOwn">Or say it in your own words</label><input class="input" id="dreamOwn" placeholder="e.g. spend more time with my family"></div>
-  <div class="err" id="e5" role="alert"></div>
-  <div class="actions"><button class="btn btn-primary" id="dreamGo">Show me what's possible</button></div>
-</section>
+  <!-- 8 send -->
+  <section class="scr" data-s="send" data-p="94">
+    <div class="say st"><span class="av"><img src="/assets/img/cyber-city-mark.svg" alt=""></span><div class="bub" id="saySend"></div></div>
+    <h2 class="st">Where should I send your plan?</h2>
+    <form id="f-send" novalidate>
+      <div class="q st"><div class="field"><label for="w">WhatsApp number</label><input class="input" id="w" type="tel" inputmode="tel" autocomplete="tel" placeholder="097…"></div></div>
+      <div class="q two st">
+        <div class="field"><label for="b">Business name</label><input class="input" id="b" autocomplete="organization"></div>
+        <div class="field"><label for="ry">How long in business?</label><select class="input" id="ry"><option value="">Choose…</option><option>Under 1 year</option><option>1–3 years</option><option>3–5 years</option><option>5–10 years</option><option>Over 10 years</option></select></div>
+      </div>
+      <div class="q st"><div class="field"><label for="em">Email (optional)</label><input class="input" id="em" type="email" inputmode="email" autocomplete="email"></div></div>
+      <div class="err" id="e8" role="alert"></div>
+      <div class="go2 st"><button class="btn btn-primary" type="submit">Get my plan</button></div>
+    </form>
+  </section>
 
-<!-- 7. Forecast + offer -->
-<section class="step" id="s-plan" hidden>
-  <span class="num">Your next 90 days</span>
-  <h2 id="planTitle">Here's what the next 3 months could look like.</h2>
-  <div class="plan">
-    <div><span>1</span><p><b>Within 7 days</b>CCS POS is running in your shop, with your stock loaded and your team shown how to use it.</p></div>
-    <div><span>2</span><p><b>Month 1</b>You see every expiry date, every cash-up and every shortage — from your phone.</p></div>
-    <div><span>3</span><p><b>Month 3</b>Expiries get sold or moved in time. Shortages get noticed the same day. Orders are ready when you need them.</p></div>
-  </div>
-  <div class="gain"><p>If we stop just <b>half</b> of these leaks, that's about</p><div class="big" id="gainMonth">K0 a month</div><p id="gainYear" style="margin-top:6px"></p><p id="gainDream" style="margin-top:10px;font-weight:600"></p></div>
-
-  <div class="offer">
-    <h3>Let us set it up for you</h3>
-    <ul><li>We install CCS POS and load your stock</li><li>We train your staff</li><li>Support on WhatsApp whenever you need it</li></ul>
-    <p style="background:rgba(91,185,18,.14);border-radius:14px;padding:12px 14px;color:#dff5c8;font-size:15px;margin-bottom:18px"><b style="color:#fff">Live in 7 days, guaranteed.</b> Your shop running with your stock loaded within 7 days — or your first 2 months are free.</p>
-    <div id="promo" hidden><div class="price"><b id="pSetup"></b> <span>per shop, once</span></div><div class="plans" id="pPlans"></div></div>
-    <p class="spots"><span class="pill" style="background:rgba(91,185,18,.18);color:#bff08f"><span class="dot"></span> 5 spots a month</span></p>
-    <p style="font-size:15px;margin-top:8px;color:#c4cee2">We only take 5 new businesses a month, so each one gets proper attention.</p>
-    <div class="actions"><button class="btn btn-green" id="wantSetup">I want one of this month's spots</button></div>
-  </div>
-  <div class="done" id="setupDone" hidden><b>Great — your request is in.</b><p style="margin-top:6px">Tap below to say hi on WhatsApp and we'll book your setup.</p><a class="btn btn-green" id="setupWa" href="#" style="margin-top:14px;width:100%">Open WhatsApp</a></div>
-  <div class="actions"><button class="skip" id="noSetup">Not now — I'd rather try it myself</button></div>
-</section>
-
-<!-- 8. Free self-install -->
-<section class="step" id="s-free" hidden>
-  <span class="num">Try it yourself</span>
-  <h2>Use CCS POS free for <span class="tdays">21</span> days.</h2>
-  <div class="free">
-    <p>Install it yourself in a few minutes. After <span class="tdays">21</span> days it's</p>
-    <div class="k" style="margin-top:6px"><span class="kmo">K500</span> <span style="font-size:18px;color:var(--ink-2);font-weight:500">a month</span></div>
-    <p class="muted" style="margin-top:10px">Cancel any time. Your data stays yours.</p>
-    <p class="muted" style="margin-top:10px">Want us to move your stock in for you? <b><span class="kmig">K500</span></b>, once — done online, so we never need to visit.</p>
-    <p class="conf">This is how confident we are.</p>
-  </div>
-  <form id="f-reg" novalidate style="margin-top:28px">
-    <h3>Set up your account</h3>
-    <div class="q two">
-      <div class="field"><label for="rc">Company name</label><input class="input" id="rc" autocomplete="organization"></div>
-      <div class="field"><label for="rn">Your name</label><input class="input" id="rn" autocomplete="name"></div>
+  <!-- 9 commit -->
+  <section class="scr" data-s="commit" data-p="100">
+    <div class="say st"><span class="av"><img src="/assets/img/cyber-city-mark.svg" alt=""></span><div class="bub" id="sayCommit"></div></div>
+    <div class="done st"><b>Your plan is saved.</b> Keep this link — it's yours.
+      <div class="linkbox"><input class="input" id="planLink" readonly><a class="btn btn-ghost" id="openPlan" href="#" target="_blank" rel="noopener">Open</a></div>
     </div>
-    <div class="q"><div class="field"><label for="re">Email</label><input class="input" id="re" type="email" autocomplete="email" inputmode="email"></div></div>
-    <div class="q two">
-      <div class="field"><label for="rw">WhatsApp</label><input class="input" id="rw" type="tel" inputmode="tel" placeholder="097…"></div>
-      <div class="field"><label for="rp">Phone (if different)</label><input class="input" id="rp" type="tel" inputmode="tel"></div>
+    <h2 class="st" style="margin-top:26px">Ready to start?</h2>
+    <div class="pk hot st"><span class="flag" id="pkFlag">5 spots a month</span>
+      <h3>Done for you</h3>
+      <p style="margin-top:6px;font-size:15px">We install CCS POS, load your stock and train your team.</p>
+      <div class="price" id="pPrice" hidden></div>
+      <div class="plans" id="pPlans"></div>
+      <div class="guar"><b>Live in 7 days, guaranteed</b> — or your first 2 months are free.</div>
+      <div class="go2"><a class="btn btn-green" id="payBtn" href="#" target="_blank" rel="noopener">I'm ready — reserve my spot</a></div>
+      <p style="font-size:13.5px;color:#9fb0cf;margin-top:10px;text-align:center">Opens WhatsApp with your message ready to send.</p>
     </div>
-    <div class="q two">
-      <div class="field"><label for="rt">Type of business</label><select class="input" id="rt"><option value="pharmacy">Pharmacy</option><option value="agro">Agro-dealer</option><option value="shop">Shop / supermarket</option><option value="bakery">Bakery</option><option value="hardware">Hardware</option><option value="clinic">Clinic / lab</option><option value="other">Other</option></select></div>
-      <div class="field"><label for="ry">How long in business</label><select class="input" id="ry"><option>Under 1 year</option><option>1–3 years</option><option>3–5 years</option><option>5–10 years</option><option>Over 10 years</option></select></div>
+    <div class="pk st">
+      <h3>Try it yourself, free</h3>
+      <div class="price"><span class="tdays">21</span> days free <small>then <span class="kmo">K500</span>/month</small></div>
+      <ul><li>Install it yourself in a few minutes</li><li>Cancel any time — your data stays yours</li><li><span>Want us to move your stock in? <b class="kmig">K500</b> once, done online — we never need to visit.</span></li></ul>
+      <p style="font-family:var(--display);font-weight:600;color:var(--green-d)">This is how confident we are.</p>
+      <div class="go2"><button class="btn btn-ghost" id="freeBtn">Download free</button></div>
+      <div id="dl" hidden>
+        <div class="os">
+          <a class="btn btn-primary" data-asset="win" href="#">Windows <small>10 or 11</small></a>
+          <a class="btn btn-ghost" data-asset="x64" href="#">Mac · Intel <small>most Macs before 2021</small></a>
+          <a class="btn btn-ghost" data-asset="arm64" href="#">Mac · Apple chip <small>M1 and newer</small></a>
+        </div>
+        <p class="fine" id="dlMissing" hidden>The newest installer is being published — <a id="dlWa" href="#">WhatsApp us</a> and we'll send it straight to you.</p>
+        <p class="fine"><a id="migBtn" href="#" target="_blank" rel="noopener">Yes, move my stock in for <span class="kmig">K500</span> →</a> · <a href="/tutorials">Install tutorial</a></p>
+      </div>
     </div>
-    <div class="q"><div class="field"><label for="rs">Roughly how much you sell a month (all shops)</label><input class="input" id="rs" inputmode="numeric" placeholder="K"></div></div>
-    <div class="q"><div class="field"><label for="rh">How do you hope CCS POS will help you?</label><textarea class="input" id="rh" rows="3" style="padding:12px 16px;min-height:96px"></textarea></div></div>
-    <div class="err" id="e8" role="alert"></div>
-    <div class="actions"><button class="btn btn-primary" type="submit">Get my free download</button></div>
-  </form>
-  <div id="dl" hidden>
-    <div class="done"><b>You're in.</b> Download CCS POS below. We'll check in on WhatsApp to make sure it's running.</div>
-    <div class="os">
-      <a class="btn btn-primary" data-asset="win" href="#">Windows <small>10 or 11</small></a>
-      <a class="btn btn-ghost" data-asset="x64" href="#">Mac · Intel <small>most Macs before 2021</small></a>
-      <a class="btn btn-ghost" data-asset="arm64" href="#">Mac · Apple chip <small>M1 and newer</small></a>
-    </div>
-    <p class="fine" id="dlMissing" hidden>The newest installer is being published — <a id="dlWa" href="#">WhatsApp us</a> and we'll send it straight to you.</p>
-    <p class="fine">Need help installing? <a href="/tutorials">Watch the short tutorial</a>.</p>
-  </div>
-</section>
+  </section>
 </main>
+<canvas id="confetti" hidden></canvas>
 
 <div data-footer></div>
 <script src="/assets/site.js"></script>
+<script src="/assets/plan.js"></script>
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
-  const K = CCS.K;
-  const RATES = [['Expired stock thrown away', 0.01], ['Cash and stock going missing', 0.014], ['Empty shelves — customers walk out', 0.04], ['Sales your staff didn\'t make', 0.02]];
-  const S = { sales: 0, branches: 1, monthLoss: 0, pains: [], dream: '' };
+  const K = CCS.K, esc = CCS.esc;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const S = { sales: 0, branches: 1, loss: 0, name: '', type: '', pains: [], dream: '', business: '' };
   const num = (v) => Number(String(v).replace(/[^\d.]/g, '')) || 0;
-
-  // Quietly add answers to the lead (only if we have one).
+  const first = () => (S.name || '').split(/\s+/)[0];
   const track = (patch, notify) => { const k = CCS.knownLead(); if (k && k.id) CCS.updateLead(patch, notify).catch(() => {}); };
-  const show = (id) => { const el = $(id); el.hidden = false; requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' })); };
 
-  // chips: single-select groups
-  function single(groupEl, onPick) {
-    groupEl.addEventListener('click', (e) => {
-      const c = e.target.closest('.chip'); if (!c) return; e.preventDefault();
-      groupEl.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
-      onPick && onPick(c.dataset.v);
-    });
+  // ---- hero videos: load only the one this screen shows
+  const wide = matchMedia('(min-width: 861px)').matches;
+  document.querySelectorAll('.stage video').forEach((v) => { if (wide || v.closest('.phone')) { v.src = v.dataset.src; if (!reduce) v.play().catch(() => {}); } });
+  $('start').addEventListener('click', (e) => { e.preventDefault(); $('flow').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => $('sales').focus({ preventScroll: true }), 700); });
+  new IntersectionObserver((es) => es.forEach((x) => document.body.classList.toggle('in-flow', x.isIntersecting)), { threshold: 0.25 }).observe($('flow'));
+
+  // ---- screens
+  const order = [...document.querySelectorAll('.scr')].map((s) => s.dataset.s);
+  const hist = [];
+  const msgs = { sales: 'Free leak check', result: 'Your leak report', who: 'Getting to know you', pains: 'Finding your biggest leak', cheer: "You're over halfway", dream: 'Almost there', plan: 'Your 30-day plan', send: 'One last step', commit: 'Done!' };
+  function setBar(name) {
+    const s = document.querySelector(`.scr[data-s="${name}"]`); const pct = Number(s.dataset.p);
+    $('barFill').style.width = pct + '%'; $('barText').textContent = msgs[name];
+    const from = num($('barPct').textContent); countUp($('barPct'), from, pct, 800, (v) => Math.round(v) + '%');
+    $('backBtn').classList.toggle('on', hist.length > 0 && name !== 'commit');
   }
-  const picked = (el) => el.querySelector('[aria-pressed="true"]')?.dataset.v || '';
-  const fmt = (el) => { const n = num(el.value); el.value = n ? n.toLocaleString('en-US') : ''; };
+  function go(name, back) {
+    const cur = document.querySelector('.scr.on'); if (cur) { cur.classList.remove('on', 'back'); if (!back) hist.push(cur.dataset.s); }
+    const s = document.querySelector(`.scr[data-s="${name}"]`);
+    s.classList.add('on'); if (back) s.classList.add('back');
+    setBar(name);
+    const top = $('flow').getBoundingClientRect().top; if (top < 0 || top > 120) window.scrollTo({ top: scrollY + top - 68, behavior: reduce ? 'auto' : 'smooth' });
+    stagger(s);
+    if (enter[name]) enter[name]();
+  }
+  function stagger(s) {
+    const items = [...s.querySelectorAll('.st')]; items.forEach((e) => e.classList.remove('show'));
+    items.forEach((e, i) => setTimeout(() => e.classList.add('show'), reduce ? 0 : 90 + i * 90));
+  }
+  $('backBtn').addEventListener('click', () => { const prev = hist.pop(); if (prev) go(prev, true); });
+  document.querySelectorAll('[data-next]').forEach((b) => b.addEventListener('click', () => go(b.dataset.next)));
 
-  // ---- Step 1: calculator
+  // typing bubble: dots, then the message
+  function say(el, html, wait = 900) {
+    el.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
+    setTimeout(() => { el.innerHTML = html; }, reduce ? 0 : wait);
+  }
+  function countUp(el, from, to, ms, fmt) {
+    if (reduce) { el.textContent = fmt(to); return; }
+    const t0 = performance.now();
+    const tick = (t) => { const k = Math.min(1, (t - t0) / ms); const e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+  function single(el, onPick) {
+    el.addEventListener('click', (e) => { const c = e.target.closest('.chip'); if (!c) return; e.preventDefault();
+      el.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === c))); onPick && onPick(c.dataset.v); });
+  }
+  function confetti() {
+    if (reduce) return;
+    const c = $('confetti'); c.hidden = false; const x = c.getContext('2d');
+    const W = (c.width = innerWidth), H = (c.height = innerHeight);
+    const cols = ['#5BB912', '#07224A', '#f59e0b', '#3F850C', '#60a5fa', '#ffffff'];
+    const ps = Array.from({ length: 120 }, () => ({ x: W / 2 + (Math.random() - 0.5) * 80, y: H * 0.35, vx: (Math.random() - 0.5) * 12, vy: -Math.random() * 12 - 4, r: Math.random() * 6 + 4, c: cols[(Math.random() * cols.length) | 0], a: Math.random() * 6, va: (Math.random() - 0.5) * 0.3 }));
+    let t = 0; (function f() { x.clearRect(0, 0, W, H); ps.forEach((p) => { p.vy += 0.32; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.a += p.va; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); x.restore(); });
+      if (++t < 150) requestAnimationFrame(f); else { x.clearRect(0, 0, W, H); c.hidden = true; } })();
+  }
+
+  // ---- 1 sales
   const sales = $('sales');
-  sales.addEventListener('input', () => { fmt(sales); document.querySelectorAll('[data-for="sales"] .chip').forEach((x) => x.setAttribute('aria-pressed', 'false')); });
-  single(document.querySelector('[data-for="sales"]'), (v) => { sales.value = Number(v).toLocaleString('en-US'); });
+  sales.addEventListener('input', () => { const n = num(sales.value); sales.value = n ? n.toLocaleString('en-US') : ''; $('salesChips').querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', 'false')); });
+  sales.addEventListener('keydown', (e) => { if (e.key === 'Enter') $('calc').click(); });
+  single($('salesChips'), (v) => { sales.value = Number(v).toLocaleString('en-US'); });
   single($('branches'), (v) => { S.branches = Number(v); });
-
   $('calc').addEventListener('click', () => {
     S.sales = num(sales.value);
     if (S.sales < 1000) { $('e1').textContent = 'Type roughly how much one shop sells in a month.'; sales.focus(); return; }
-    $('e1').textContent = '';
-    const total = S.sales * S.branches;
-    S.monthLoss = Math.round(total * RATES.reduce((a, r) => a + r[1], 0));
-    $('rows').innerHTML = RATES.map(([l, r]) => `<div><span>${l}</span><b>${K(total * r)}</b></div>`).join('');
-    $('lossMonth').textContent = K(S.monthLoss);
-    $('lossYear').textContent = `That's about ${K(S.monthLoss * 12)} a year${S.branches > 1 ? ` across ${S.branches === 6 ? '5+' : S.branches} shops` : ''}.`;
-    $('result').hidden = false;
-    $('rs').value = total.toLocaleString('en-US');
-    track({ report: { avgMonthlySalesPerShop: S.sales, monthlyLoss: S.monthLoss }, outlets: String(S.branches) });
-    setTimeout(() => show('s-send'), 900);
+    $('e1').textContent = ''; S.loss = CCS.lossFor(S.sales, S.branches); go('result');
+  });
+  const enter = {};
+  enter.result = () => {
+    const total = S.sales * S.branches; const max = Math.max(...CCS.RATES.map((r) => r[1]));
+    say($('sayResult'), 'Most owners never put a number on this. <b>You just did.</b>', 1100);
+    $('rows').innerHTML = CCS.RATES.map(([l, r]) => `<div class="rw"><div class="l"><span>${l}</span><b>${K(total * r)}</b></div><div class="t"><i data-w="${Math.round((r / max) * 100)}"></i></div></div>`).join('');
+    $('lossMonth').textContent = 'K0'; $('lossYear').textContent = '';
+    setTimeout(() => countUp($('lossMonth'), 0, S.loss, 1400, K), reduce ? 0 : 500);
+    [...$('rows').children].forEach((r, i) => setTimeout(() => { r.classList.add('show'); const b = r.querySelector('i'); b.style.width = b.dataset.w + '%'; }, reduce ? 0 : 900 + i * 260));
+    setTimeout(() => { $('lossYear').textContent = `That's about ${K(S.loss * 12)} a year${S.branches > 1 ? ` across ${S.branches === 6 ? '5+' : S.branches} shops` : ''}.`; }, reduce ? 0 : 2100);
+  };
+
+  // ---- 3 who
+  const k0 = CCS.knownLead(); if (k0) { $('n').value = (k0.name || '').split(/\s+/)[0]; $('w').value = k0.whatsapp || ''; $('b').value = k0.business || ''; $('em').value = k0.email || ''; }
+  single($('type'), (v) => { S.type = v; });
+  $('n').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('whoGo').click(); });
+  $('whoGo').addEventListener('click', () => {
+    S.name = $('n').value.trim();
+    if (!S.name) { $('e3').textContent = 'What should I call you?'; $('n').focus(); return; }
+    $('e3').textContent = ''; go('pains');
   });
 
-  // ---- Step 2: send breakdown (lead)
-  let type = '', years = '';
-  single($('type'), (v) => { type = v; });
-  single($('years'), (v) => { years = v; });
-  const k0 = CCS.knownLead();
-  if (k0) { $('n').value = k0.name || ''; $('b').value = k0.business || ''; $('w').value = k0.whatsapp || ''; }
-  $('f-send').addEventListener('submit', async (e) => {
-    e.preventDefault(); const err = $('e2'); const v = (id) => $(id).value.trim();
-    if (!v('n')) { err.textContent = 'What should I call you?'; $('n').focus(); return; }
-    if (num(v('w')).toString().length < 9) { err.textContent = 'Please check your WhatsApp number.'; $('w').focus(); return; }
-    const btn = e.submitter || e.target.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…'; err.textContent = '';
-    try {
-      await CCS.saveLead({ source: 'home-funnel', stage: 'breakdown', name: v('n'), business: v('b'), whatsapp: v('w'), businessType: type, years, outlets: String(S.branches),
-        report: { avgMonthlySalesPerShop: S.sales, branches: S.branches, monthlyLoss: S.monthLoss, yearlyLoss: S.monthLoss * 12 },
-        answers: { 'Wants breakdown': 'Yes, on WhatsApp' } });
-      if (type) $('rt').value = type; if (years) $('ry').value = years;
-      $('rn').value = v('n'); $('rc').value = v('b'); $('rw').value = v('w');
-      btn.textContent = 'Sent ✓'; show('s-pain');
-    } catch (ex) { err.textContent = ex.message || 'Could not send. Check your internet and try again.'; btn.disabled = false; btn.textContent = 'Send it to me'; }
-  });
-  $('skip2').addEventListener('click', () => show('s-pain'));
-
-  // ---- Step 3: pains (max 3)
+  // ---- 4 pains
+  $('pains').innerHTML = Object.entries(CCS.PAINS).map(([k, p], i) => `<button class="pain" data-v="${k}" style="animation-delay:${0.15 + i * 0.07}s"><i></i>${p.label}</button>`).join('');
+  enter.pains = () => say($('sayPains'), `Nice to meet you, <b>${esc(first())}</b>. Now the honest question:`, 800);
   $('pains').addEventListener('click', (e) => {
     const b = e.target.closest('.pain'); if (!b) return;
     const on = b.getAttribute('aria-pressed') === 'true';
-    if (!on && $('pains').querySelectorAll('[aria-pressed="true"]').length >= 3) { $('e3').textContent = 'Pick your top 3 — untick one first.'; return; }
-    $('e3').textContent = ''; b.setAttribute('aria-pressed', String(!on));
+    if (!on && $('pains').querySelectorAll('[aria-pressed="true"]').length >= 3) { $('e4').textContent = 'Pick your top 3 — untick one first.'; return; }
+    $('e4').textContent = ''; b.setAttribute('aria-pressed', String(!on));
   });
-  const FIX = {
-    expiry: { img: 'expiry', cls: 'wide start', tag: 'Expiry alerts', h: 'Never throw away expired stock again.', p: 'CCS warns you 90, 60 and 30 days before anything expires. One tap to discount it, or send it to a branch where it sells.' },
-    cash: { img: 'cash', cls: 'wide end', tag: 'Cash-up check', h: 'Know the same day when money is short — and who was on shift.', p: 'Every cash-up is checked against sales and the bank deposit. Shortages are flagged with the cashier\'s name.' },
-    slow: { img: 'slow', cls: 'wide start', tag: 'Slow & short-dated stock', h: 'Spot slow stock before it dies on the shelf.', p: 'See what isn\'t moving while there\'s still time to discount it or push it to another branch.' },
-    staff: { img: 'quick', cls: 'tall', tag: 'Quick Prescribe', h: 'Imagine your newest cashier selling like your best one.', p: 'Imagine teaching every staff member the best way to sell — using only what you have in stock. They tap "Flu" and see what to offer, what to ask first, when to send someone to the clinic, and what goes well with it.' },
-    branches: { img: 'branches', cls: 'wide start', tag: 'All branches, one screen', h: 'See every branch from your phone.', p: 'Sales, profit, stock value and expiring stock for all your shops — wherever you are.' },
-    order: { img: 'order', cls: 'wide start', tag: 'Smart order list', h: 'Your order list writes itself.', p: 'CCS knows what\'s running low, how fast it sells and how much to order. No more counting shelves with a notebook.' },
-  };
   $('painGo').addEventListener('click', () => {
     S.pains = [...$('pains').querySelectorAll('[aria-pressed="true"]')].map((b) => b.dataset.v);
-    if (!S.pains.length) { $('e3').textContent = 'Pick at least one.'; return; }
-    $('fixes').innerHTML = S.pains.map((k) => { const f = FIX[k]; return `<article class="fix"><div class="shot ${f.cls}"><img src="/assets/img/f/${f.img}.webp" alt="${CCS.esc(f.tag)} in CCS POS" loading="lazy"></div><div class="txt"><span class="tag">${f.tag}</span><h3>${f.h}</h3><p>${f.p}</p></div></article>`; }).join('');
-    track({ stage: 'problems', answers: { 'Biggest problems': S.pains.map((k) => FIX[k].tag).join(', ') } });
-    show('s-fix');
+    if (!S.pains.length) { $('e4').textContent = 'Pick at least one.'; return; }
+    go('cheer');
   });
-  $('fixGo').addEventListener('click', () => show('s-dream'));
 
-  // ---- Step 5: dream
-  $('dreams').addEventListener('click', (e) => {
-    const b = e.target.closest('.pain'); if (!b) return;
-    $('dreams').querySelectorAll('.pain').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-  });
+  // ---- 5 cheer + fixes
+  enter.cheer = () => {
+    $('cheerTitle').textContent = `Well done, ${first()}.`;
+    const names = S.pains.map((k) => `<b>${CCS.PAINS[k].short}</b>`);
+    $('cheerText').innerHTML = `You've named it: ${CCS.joinWords(names)}. Every owner feels these leaks, but very few stop to name them — and even fewer do something about it. You're doing both. That's exactly how a business turns around.`;
+    $('cards').innerHTML = S.pains.map((k) => { const f = CCS.PAINS[k]; return `<article class="fx"><div class="phone"><img src="/assets/img/p/${f.img}.webp" alt="${esc(f.tag)} in CCS POS" loading="lazy"></div><span class="tag">${f.tag}</span><h3>${f.h}</h3><p>${f.p}</p></article>`; }).join('');
+    $('swipe').hidden = S.pains.length < 2; $('cards').scrollLeft = 0;
+    setTimeout(confetti, reduce ? 0 : 250);
+  };
+
+  $('cards').addEventListener('click', (e) => { const im = e.target.closest('.phone img'); if (!im) return; const z = document.createElement('div'); z.className = 'zoom'; z.innerHTML = `<img src="${im.src}" alt="">`; z.addEventListener('click', () => z.remove()); document.body.appendChild(z); });
+
+  // ---- 6 dream
+  const DREAMS = ["I'd sleep better knowing nothing is going missing", 'I could take a day off without worrying', "I'd have more cash to restock and grow", "I'd open another branch", "I'd stop throwing money in the bin"];
+  $('dreams').innerHTML = DREAMS.map((d, i) => `<button class="pain" data-v="${esc(d)}" style="animation-delay:${0.15 + i * 0.07}s"><i></i>${esc(d)}</button>`).join('');
+  $('dreams').addEventListener('click', (e) => { const b = e.target.closest('.pain'); if (!b) return; $('dreams').querySelectorAll('.pain').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); $('dreamOwn').value = ''; });
   $('dreamGo').addEventListener('click', () => {
     S.dream = $('dreamOwn').value.trim() || $('dreams').querySelector('[aria-pressed="true"]')?.dataset.v || '';
-    if (!S.dream) { $('e5').textContent = 'Pick one, or type your own.'; return; }
-    $('e5').textContent = '';
-    const half = Math.round(S.monthLoss / 2);
-    $('gainMonth').textContent = half ? `${K(half)} a month` : 'more money in your pocket';
-    $('gainYear').textContent = half ? `That's ${K(half * 12)} a year back in your business.` : '';
-    $('gainDream').textContent = `And you're closer to: "${S.dream}"`;
-    const n = (CCS.knownLead() || {}).name; if (n) $('planTitle').textContent = `${n.split(' ')[0]}, here's what the next 3 months could look like.`;
-    track({ stage: 'dream', answers: { 'Dream outcome': S.dream } });
-    show('s-plan');
+    if (!S.dream) { $('e6').textContent = 'Pick one, or type your own.'; return; }
+    $('e6').textContent = ''; go('plan');
   });
 
-  // ---- Step 6: done-for-you offer
+  // ---- 7 plan
+  enter.plan = () => {
+    say($('sayPlan'), `${esc(first())}, this is what the next 30 days could look like.`, 900);
+    $('planBox').innerHTML = CCS.planHTML(S);
+    const li = [...$('planBox').querySelectorAll('.planx-steps li')];
+    li.forEach((l, i) => { l.style.opacity = 0; l.style.transform = 'translateY(10px)'; setTimeout(() => { l.style.transition = 'opacity .6s, transform .7s cubic-bezier(.22,1,.36,1)'; l.style.opacity = 1; l.style.transform = 'none'; }, reduce ? 0 : 700 + i * 380); });
+  };
+
+  // ---- 8 send (save the lead)
+  enter.send = () => say($('saySend'), "I'll send it to you on WhatsApp so it's always on your phone.", 700);
+  const answers = () => ({
+    'Average monthly sales per shop': K(S.sales), Branches: S.branches === 6 ? '5 or more' : String(S.branches), 'Monthly leak (estimate)': K(S.loss),
+    'Biggest problems': S.pains.map((k) => CCS.PAINS[k].label).join('; '), 'Dream outcome': S.dream,
+  });
+  const planData = () => ({ name: S.name, business: S.business, sales: S.sales, branches: S.branches, pains: S.pains, dream: S.dream });
+  $('f-send').addEventListener('submit', async (e) => {
+    e.preventDefault(); const err = $('e8'); const v = (id) => $(id).value.trim();
+    if (String(num(v('w'))).length < 9) { err.textContent = 'Please check your WhatsApp number.'; $('w').focus(); return; }
+    const btn = e.target.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Saving your plan…'; err.textContent = '';
+    S.business = v('b');
+    try {
+      await CCS.saveLead({ source: 'home-funnel', stage: 'plan', name: S.name, business: S.business, whatsapp: v('w'), email: v('em'), businessType: S.type, years: v('ry'), outlets: String(S.branches),
+        answers: answers(), report: { plan: planData(), monthlyLoss: S.loss, yearlyLoss: S.loss * 12 } });
+      btn.textContent = 'Saved ✓'; go('commit');
+    } catch (ex) { err.textContent = ex.message || 'Could not save. Check your internet and try again.'; btn.disabled = false; btn.textContent = 'Get my plan'; }
+  });
+
+  // ---- 9 commit
   let promo = null;
   CCS.offers().then((d) => {
     const f = CCS.freeOffer(d);
     if (f) { document.querySelectorAll('.tdays').forEach((x) => (x.textContent = f.trialDays || d.trialDays || 21)); document.querySelectorAll('.kmo').forEach((x) => (x.textContent = K(f.monthly))); if (f.migration != null) document.querySelectorAll('.kmig').forEach((x) => (x.textContent = K(f.migration))); }
     promo = CCS.currentPromo(d); if (!promo) return;
-    $('pSetup').textContent = K(promo.setup);
+    $('pPrice').innerHTML = `${K(promo.setup)} <small>per shop, once</small>`; $('pPrice').hidden = false;
     $('pPlans').innerHTML = [promo.firstMonthFree ? '<span>Month 1 free</span>' : '', `<span>then ${K(promo.monthly)}/month</span>`, promo.m3 != null ? `<span>${K(promo.m3)} for 3 months</span>` : '', promo.m6 != null ? `<span>${K(promo.m6)} for 6 months</span>` : ''].join('');
-    $('promo').hidden = false;
+    $('pkFlag').textContent = promo.name + ' · 5 spots';
   });
-  $('wantSetup').addEventListener('click', async () => {
-    const k = CCS.knownLead(); const msg = `Hi Cyber City, I'm ${k?.name || ''}${k?.business ? ' from ' + k.business : ''}. I'd like one of this month's setup spots for CCS POS${promo ? ' (' + promo.name + ')' : ''}.`;
-    $('setupWa').href = CCS.wa(msg);
-    track({ stage: 'wants_setup', answers: { 'Wants done-for-you setup': promo ? promo.name : 'Yes' } }, true);
-    $('wantSetup').closest('.actions').hidden = true; $('setupDone').hidden = false;
-    if (!k?.id) window.open(CCS.wa(msg), '_blank');
-  });
-  $('noSetup').addEventListener('click', () => { track({ stage: 'declined_setup' }); show('s-free'); });
-
-  // ---- Step 7: free self-install registration
-  async function links() {
+  const planUrl = () => { const k = CCS.knownLead(); return k && k.id ? `${location.origin}/plan?l=${k.id}&t=${k.token}` : ''; };
+  enter.commit = () => {
+    const url = planUrl(); $('planLink').value = url; $('openPlan').href = url || '#';
+    say($('sayCommit'), `Your plan is ready, <b>${esc(first())}</b>. The only thing left is to start.`, 800);
+    const who = `${first()}${S.business ? ' from ' + S.business : ''}`;
+    const pk = promo ? `the ${promo.name} package (${K(promo.setup)} setup${promo.firstMonthFree ? ', first month free' : ''}, then ${K(promo.monthly)}/month)` : "this month's done-for-you package";
+    $('payBtn').href = CCS.wa(`Hi Mwaba, I'm ${who}. I've seen my 30-day plan${url ? ': ' + url : ''}\n\nI'm ready to start with ${pk}. Where do I send the money?`);
+    $('migBtn').href = CCS.wa(`Hi Mwaba, I'm ${who}. I'm installing CCS POS myself and I'd like you to move my stock in (K500). Where do I send the money?`);
+    $('dlWa').href = CCS.wa(`Hi Mwaba, I'm ${who}. Please send me the CCS POS installer.`);
+    setTimeout(confetti, reduce ? 0 : 300);
+  };
+  $('payBtn').addEventListener('click', () => track({ stage: 'ready_to_pay', answers: { 'Ready to pay': promo ? promo.name : 'Done-for-you' } }, true));
+  $('migBtn').addEventListener('click', () => track({ stage: 'wants_migration', answers: { 'Data migration': 'Wants K500 migration' } }, true));
+  $('freeBtn').addEventListener('click', async () => {
+    $('freeBtn').hidden = true; $('dl').hidden = false;
+    track({ stage: 'self_install', answers: { Wants: 'Free self-install' } }, true);
     let assets = [];
     try { const r = await fetch('https://api.github.com/repos/paulmwababuleti-ux/ccs-pos-releases/releases/latest'); if (r.ok) assets = (await r.json()).assets || []; } catch { /* ignore */ }
     const find = (re) => assets.find((a) => re.test(a.name));
     const map = { win: find(/\.exe$/i), x64: find(/x64\.dmg$/i) || find(/\.dmg$/i), arm64: find(/arm64\.dmg$/i) };
     let missing = false;
-    for (const [key, a] of Object.entries(map)) { const btn = document.querySelector(`[data-asset="${key}"]`); if (a) btn.href = a.browser_download_url; else { missing = true; btn.href = CCS.wa('Hi Cyber City, please send me the CCS POS installer for ' + btn.firstChild.textContent.trim()); } }
+    for (const [key, a] of Object.entries(map)) { const btn = document.querySelector(`[data-asset="${key}"]`); if (a) btn.href = a.browser_download_url; else { missing = true; btn.href = CCS.wa(`Hi Mwaba, please send me the CCS POS installer for ${btn.firstChild.textContent.trim()}.`); } }
     $('dlMissing').hidden = !missing;
-  }
-  $('dlWa').href = CCS.wa('Hi Cyber City, please send me the CCS POS installer.');
-  $('f-reg').addEventListener('submit', async (e) => {
-    e.preventDefault(); const err = $('e8'); const v = (id) => $(id).value.trim();
-    if (!v('rc')) { err.textContent = 'Please type your company name.'; $('rc').focus(); return; }
-    if (!v('rn')) { err.textContent = 'Please type your name.'; $('rn').focus(); return; }
-    if (!v('rw') && !v('re')) { err.textContent = 'Please give a WhatsApp number or an email.'; $('rw').focus(); return; }
-    const btn = e.target.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'One moment…'; err.textContent = '';
-    const data = { stage: 'self_install', name: v('rn'), business: v('rc'), email: v('re'), whatsapp: v('rw'), phone: v('rp'), businessType: $('rt').value, years: $('ry').value, outlets: String(S.branches),
-      answers: { 'Wants': 'Free self-install', 'Monthly sales (all shops)': v('rs') ? 'K' + v('rs') : '', 'How CCS would help': v('rh') }, report: { monthlySalesAllShops: num(v('rs')) } };
-    try {
-      const k = CCS.knownLead();
-      if (k && k.id) await CCS.updateLead(data, true); else await CCS.saveLead({ source: 'home-funnel', ...data });
-      $('f-reg').hidden = true; show('dl'); links();
-    } catch (ex) { err.textContent = ex.message || 'Could not continue. Check your internet and try again.'; btn.disabled = false; btn.textContent = 'Get my free download'; }
   });
+
+  setBar('sales'); stagger(document.querySelector('.scr.on'));
 })();
 </script>
 </body>
