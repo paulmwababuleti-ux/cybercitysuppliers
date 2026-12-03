@@ -181,14 +181,16 @@ function companyRows() {
     const lastSeen = devs.reduce((a, x) => (x.lastSeen > a ? x.lastSeen : a), '');
     const sales30 = use.reduce((a, u) => a + (u.sales_30d || 0), 0);
     const versions = [...new Set(devs.map((x) => x.version).filter(Boolean))];
-    return { ...c, L, devs, lastSeen, sales30, versions, sub: c.sub || {}, lead: clinks[c.id] || null };
+    const bill = L.bill || { perOutlet: Number((c.sub || {}).monthly_fee || 0), billable: Math.max(1, devs.length ? new Set(devs.map((x) => x.outlet)).size : 1), free: 0, due: 0, outlets: [], options: [] };
+    if (bill.monthlyTotal == null) bill.monthlyTotal = Number(bill.perOutlet || 0) * bill.billable;
+    return { ...c, L, devs, lastSeen, sales30, versions, sub: c.sub || {}, lead: clinks[c.id] || null, bill };
   });
 }
 
 function render() {
   const rows = companyRows();
   const by = (s) => rows.filter((r) => r.L.state === s);
-  const mrr = rows.filter((r) => r.L.state === 'active' || r.L.state === 'grace').reduce((a, r) => a + Number(r.sub.monthly_fee || 0), 0);
+  const mrr = rows.filter((r) => r.L.state === 'active' || r.L.state === 'grace').reduce((a, r) => a + Number(r.bill.monthlyTotal || 0), 0);
   const month = new Date().toISOString().slice(0, 7);
   const paidMonth = (data.payments || []).filter((p) => p.status === 'confirmed' && String(p.confirmedAt || p.createdAt).slice(0, 7) === month).reduce((a, p) => a + Number(p.amount), 0);
   const claims = (data.payments || []).filter((p) => p.status === 'claimed');
@@ -240,13 +242,14 @@ function render() {
       <button class="btn sm" id="matchall" title="Look for website leads for installs that have none">Find lead matches</button>
       <select class="input" style="width:190px" id="oflt">${[['all', 'All offers'], ...((data.settings || {}).offers || []).map((o) => [o.id, o.name]), ['toconfirm', 'Leads to confirm'], ['nolead', 'No website lead']].map(([k, l]) => `<option value="${esc(k)}" ${ofilter === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
       <select class="input" style="width:170px" id="flt">${[['all', 'All'], ['trial', 'On trial'], ['active', 'Active'], ['grace', 'Overdue'], ['locked', 'Locked']].map(([k, l]) => `<option value="${k}" ${filter === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
-      <table><thead><tr><th>Company</th><th>Status</th><th>Offer</th><th>Website lead</th><th class="r">Fee / month</th><th>Trial ends</th><th>Paid until</th><th class="r">Outlets</th><th>Last online</th><th class="r">Sales (30 d)</th><th class="r">Data</th><th></th></tr></thead><tbody>
+      <table><thead><tr><th>Company</th><th>Status</th><th>Offer</th><th>Website lead</th><th class="r">Per outlet</th><th class="r">Outlets</th><th class="r">Total / month</th><th>Trial ends</th><th>Next renewal</th><th>Last online</th><th class="r">Sales (30 d)</th><th class="r">Data</th><th></th></tr></thead><tbody>
       ${shown.map((r) => `<tr class="click" data-id="${esc(r.id)}"><td><b>${esc(r.name)}</b><div class="faint">${esc(r.sub.contact_name || '')} ${esc(r.sub.contact_phone || '')}</div></td>
         <td><span class="pill ${STATE[r.L.state]?.[1] || ''}">${STATE[r.L.state]?.[0] || r.L.state}</span>${r.L.daysLeft != null ? `<div class="faint">${r.L.daysLeft} day(s) left</div>` : ''}${r.sub.manual_lock ? '<div class="faint">on hold</div>' : ''}</td>
         <td>${esc(offerName(r.sub.plan))}</td><td>${leadBadge(r)}</td>
-        <td class="r">${K(r.sub.monthly_fee)}</td><td>${d(r.sub.trial_ends)}</td><td>${d(r.sub.paid_until)}</td><td class="r">${r.devs.length}</td><td>${ago(r.lastSeen)}</td>
+        <td class="r">${K(r.bill.perOutlet)}</td><td class="r">${r.bill.billable}${r.bill.free ? `<div class="faint">+${r.bill.free} free</div>` : ''}${r.bill.due ? `<div class="faint" style="color:var(--bad,#b42318)">${r.bill.due} due</div>` : ''}</td>
+        <td class="r"><b>${K(r.bill.monthlyTotal)}</b>${r.bill.billable > 1 ? `<div class="faint">${r.bill.billable} × ${K(r.bill.perOutlet)}</div>` : ''}</td><td>${d(r.sub.trial_ends)}</td><td>${d(r.sub.paid_until)}</td><td>${ago(r.lastSeen)}</td>
         <td class="r">${r.sales30.toLocaleString('en-GB')}</td><td class="r">${bytes(r.changesBytes)}</td>
-        <td class="r"><button class="btn sm primary" data-pay="${esc(r.id)}">Mark paid</button></td></tr>`).join('') || '<tr><td colspan="12" class="muted">No companies here.</td></tr>'}
+        <td class="r"><button class="btn sm primary" data-pay="${esc(r.id)}">Mark paid</button></td></tr>`).join('') || '<tr><td colspan="13" class="muted">No companies here.</td></tr>'}
       </tbody></table></div>`;
     document.getElementById('flt').onchange = (e) => { filter = e.target.value; render(); };
     document.getElementById('oflt').onchange = (e) => { ofilter = e.target.value; render(); };
@@ -288,8 +291,8 @@ function render() {
       <h2 style="margin-top:8px">New sign-ups &amp; offers</h2>
       <div class="grid2"><label class="f">Free trial for new sign-ups (days)<select class="input" id="tdays">${[7, 14, 21, 30, 45, 60].map((n) => `<option ${Number(s.trial_days ?? 14) === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       <label class="f">Offer given to new sign-ups<select class="input" id="doffer">${(s.offers || []).map((o) => `<option value="${esc(o.id)}" ${s.default_offer === o.id ? 'selected' : ''}>${esc(o.name)} — K${o.monthly}/month</option>`).join('')}</select></label></div>
-      <div class="faint">Each company keeps the offer and trial it signed up with. Change one company in Companies → open it.</div>
-      <div class="scroll"><table><thead><tr><th>Offer</th><th class="r">Setup (K)</th><th class="r">Monthly</th><th class="r">3 months</th><th class="r">6 months</th><th class="r">Trial days</th><th>1st month free</th><th>From</th><th>Until</th><th></th></tr></thead>
+      <div class="faint">All prices are <b>per outlet</b>: a company pays price × its active outlets. Each company keeps the offer and trial it signed up with. Change one company in Companies → open it.</div>
+      <div class="scroll"><table><thead><tr><th>Offer</th><th class="r">Setup (K) / outlet</th><th class="r">Monthly / outlet</th><th class="r">3 months / outlet</th><th class="r">6 months / outlet</th><th class="r">Trial days</th><th class="r">Spots / month</th><th>1st month free</th><th>From</th><th>Until</th><th></th></tr></thead>
       <tbody id="offers">${(s.offers || []).map((o, i) => offerRow(o, i)).join('')}</tbody></table></div>
       <div><button class="btn" id="addoffer">+ New offer (e.g. next month's promotion)</button></div>
       <h2 style="margin-top:8px">Rules</h2>
@@ -313,7 +316,7 @@ function render() {
       const num = (x) => (x === '' || x == null ? null : Number(x));
       const offers = [...document.querySelectorAll('#offers tr')].map((tr) => { const g = (k) => tr.querySelector(`[data-k="${k}"]`); const old = (s.offers || []).find((o) => o.id === tr.dataset.id) || {};
         return { ...old, id: tr.dataset.id, name: g('name').value.trim() || 'Offer', setup: num(g('setup').value) ?? 0, monthly: num(g('monthly').value) ?? 0, m3: num(g('m3').value), m6: num(g('m6').value),
-          trialDays: num(g('trialDays').value) ?? 30, firstMonthFree: g('firstMonthFree').checked, from: g('from').value || null, until: g('until').value || null }; });
+          trialDays: num(g('trialDays').value) ?? 30, spots: num(g('spots').value), firstMonthFree: g('firstMonthFree').checked, from: g('from').value || null, until: g('until').value || null }; });
       await rpc('ccs_owner_setting', { p_key: 'offers', p_value: offers });
       await rpc('ccs_owner_setting', { p_key: 'trial_days', p_value: Number(v('tdays')) || 21 });
       if (v('doffer')) await rpc('ccs_owner_setting', { p_key: 'default_offer', p_value: v('doffer') });
@@ -517,28 +520,40 @@ function modal(html, wire) {
 
 function offerRow(o, i) {
   const n = (k, w = 90) => `<input class="input" style="width:${w}px" type="number" data-k="${k}" value="${o[k] ?? ''}">`;
-  return `<tr data-id="${esc(o.id)}"><td><input class="input" style="width:170px" data-k="name" value="${esc(o.name || '')}"></td><td class="r">${n('setup')}</td><td class="r">${n('monthly', 80)}</td><td class="r">${n('m3', 80)}</td><td class="r">${n('m6', 80)}</td><td class="r">${n('trialDays', 70)}</td>
+  return `<tr data-id="${esc(o.id)}"><td><input class="input" style="width:170px" data-k="name" value="${esc(o.name || '')}"></td><td class="r">${n('setup')}</td><td class="r">${n('monthly', 80)}</td><td class="r">${n('m3', 80)}</td><td class="r">${n('m6', 80)}</td><td class="r">${n('trialDays', 70)}</td><td class="r">${n('spots', 60)}</td>
     <td><input type="checkbox" data-k="firstMonthFree" ${o.firstMonthFree ? 'checked' : ''}></td><td><input class="input" type="date" data-k="from" value="${esc(o.from || '')}"></td><td><input class="input" type="date" data-k="until" value="${esc(o.until || '')}"></td><td><button class="btn" data-delo="${i}" title="Remove">✕</button></td></tr>`;
 }
 const offerOf = (id) => ((data.settings || {}).offers || []).find((o) => o.id === id);
 const priceFor = (c, months) => { const o = offerOf(c.sub.plan); const fee = Number(c.sub.monthly_fee || 0);
-  if (o && months === 3 && o.m3 != null) return Number(o.m3); if (o && months === 6 && o.m6 != null) return Number(o.m6); return fee * months; };
+  const std = o && Number(o.monthly) === fee; if (std && months === 3 && o.m3 != null) return Number(o.m3); if (std && months === 6 && o.m6 != null) return Number(o.m6); return fee * months; };
 
 function payModal(c, claim) {
-  const fee = Number(c.sub.monthly_fee || 0); const months = claim?.months || c.sub.billing_months || 1;
+  const bill = c.bill || {}; const outs = (bill.outlets || []).filter((o) => !o.free);
+  const months0 = claim?.months || c.sub.billing_months || 1;
+  const pre = new Set(claim?.outlets?.length ? claim.outlets : (outs.some((o) => o.due) ? outs.filter((o) => o.due) : outs).map((o) => o.id));
+  const per = (m) => priceFor(c, m);   // per outlet
   modal(`<h3>${claim ? 'Confirm payment' : 'Mark paid'} · ${esc(c.name)}</h3>
-    <div class="muted">Paid until now: <b>${d(c.sub.paid_until)}</b>. The new date is counted from that date (or from today if it has passed).</div>
-    <div class="grid2"><label class="f">Months paid<input class="input" id="m" type="number" min="1" value="${months}"></label>
-    <label class="f">Amount (K)<input class="input" id="a" type="number" step="0.01" value="${claim ? claim.amount : priceFor(c, months).toFixed(2)}"></label>
+    <div class="muted">Billing is <b>per outlet</b>. Each outlet ticked gets the months added to its own paid-until date (or from today if it has passed).</div>
+    ${outs.length ? `<div style="border:1px solid var(--line);border-radius:12px;padding:10px">${outs.map((o) => `<label class="row" style="gap:8px;padding:3px 0"><input type="checkbox" data-out="${esc(o.id)}" ${pre.has(o.id) ? 'checked' : ''}><b>${esc(o.name || 'Outlet')}</b><span class="faint">${o.paidUntil ? 'paid until ' + d(o.paidUntil) : (o.ownTrial ? 'pay by ' : 'trial until ') + d(o.trialEnds)}</span>${o.due ? '<span class="pill bad">due</span>' : ''}</label>`).join('')}</div>` : '<div class="faint">No outlets known yet — the payment counts as 1 outlet.</div>'}
+    <div class="grid2"><label class="f">Months paid<input class="input" id="m" type="number" min="1" value="${months0}"></label>
+    <label class="f">Amount (K)<input class="input" id="a" type="number" step="0.01" value=""></label>
     <label class="f">Method<select class="input" id="me">${['momo', 'bank', 'cash', 'card'].map((x) => `<option ${claim?.method === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
     <label class="f">Reference<input class="input" id="rf" value="${esc(claim?.reference || '')}"></label></div>
+    <div class="faint" id="sum"></div>
     <label class="f">Note<input class="input" id="n" placeholder="optional"></label>
     <div class="row"><span class="grow"></span><button class="btn" id="x">Cancel</button><button class="btn primary" id="ok">${claim ? 'Confirm & unlock' : 'Save payment'}</button></div>`, (el, close) => {
-    el.querySelector('#m').oninput = (e) => { if (!claim) el.querySelector('#a').value = priceFor(c, Number(e.target.value) || 1).toFixed(2); };
+    const ticked = () => [...el.querySelectorAll('[data-out]')].filter((x) => x.checked).map((x) => x.dataset.out);
+    const calc = (setAmount) => { const m = Number(el.querySelector('#m').value) || 1; const n = outs.length ? ticked().length : 1; const total = per(m) * n;
+      el.querySelector('#sum').innerHTML = `${n} outlet${n === 1 ? '' : 's'} × ${K(per(m))} = <b>${K(total)}</b> ${m === 1 ? 'a month' : 'for ' + m + ' months'}${claim ? ` · they sent ${K(claim.amount)}` : ''}`;
+      if (setAmount) el.querySelector('#a').value = total.toFixed(2); };
+    el.querySelector('#a').value = claim ? claim.amount : ''; calc(!claim);
+    el.querySelector('#m').oninput = () => calc(!claim);
+    el.querySelectorAll('[data-out]').forEach((x) => (x.onchange = () => calc(!claim)));
     el.querySelector('#x').onclick = close;
     el.querySelector('#ok').onclick = async () => {
-      const r = await rpc('ccs_owner_mark_paid', { p_company: c.id, p_amount: Number(el.querySelector('#a').value), p_method: el.querySelector('#me').value, p_reference: el.querySelector('#rf').value, p_months: Number(el.querySelector('#m').value) || 1, p_note: el.querySelector('#n').value || null, p_claim_id: claim ? claim.id : null });
-      close(); alert(`Paid until ${d(r.paidUntil)}. Their computers unlock within a few minutes.`); boot();
+      const ids = ticked(); if (outs.length && !ids.length) return alert('Tick at least one outlet.');
+      const r = await rpc('ccs_owner_mark_paid', { p_company: c.id, p_amount: Number(el.querySelector('#a').value), p_method: el.querySelector('#me').value, p_reference: el.querySelector('#rf').value, p_months: Number(el.querySelector('#m').value) || 1, p_note: el.querySelector('#n').value || null, p_claim_id: claim ? claim.id : null, p_outlets: outs.length ? ids : null });
+      close(); alert(`Paid until ${d(r.paidUntil)}${r.outlets && r.outlets.length ? ' — ' + r.outlets.join(', ') : ''}. Their computers unlock within a few minutes.`); boot();
     };
   });
 }
@@ -548,8 +563,8 @@ function companyModal(c) {
   modal(`<h3>${esc(c.name)}</h3><div class="faint">ID ${esc(c.id)} · in the cloud since ${d(c.createdAt)} · go-live ${d(s.go_live)}</div>
     <div class="grid2">
       <label class="f">Trial ends<input class="input" id="te" type="date" value="${esc(s.trial_ends || '')}"></label>
-      <label class="f">Paid until<input class="input" id="pu" type="date" value="${esc(s.paid_until || '')}"></label>
-      <label class="f">Monthly fee (K, whole company)<input class="input" id="fee" type="number" step="0.01" value="${esc(s.monthly_fee ?? '')}"></label>
+      <label class="f">Paid until (sets ALL outlets)<input class="input" id="pu" type="date" value="${esc(s.paid_until || '')}"></label>
+      <label class="f">Monthly fee (K, per outlet)<input class="input" id="fee" type="number" step="0.01" value="${esc(s.monthly_fee ?? '')}"></label>
       <label class="f">Bill every (months)<input class="input" id="bm" type="number" min="1" value="${esc(s.billing_months ?? 1)}"></label>
       <label class="f">Offer / plan<select class="input" id="pl">${[...((data.settings || {}).offers || []), ...(offerOf(s.plan) ? [] : [{ id: s.plan || 'standard', name: s.plan || 'standard' }])].map((o) => `<option value="${esc(o.id)}" ${o.id === (s.plan || 'standard') ? 'selected' : ''}>${esc(o.name)}${o.monthly != null ? ` — K${o.monthly}/month` : ''}</option>`).join('')}</select></label>
       <label class="f">Trial length (from ${d(s.trial_started)})<span class="row">${[7, 14, 21, 30].map((n) => `<button type="button" class="btn" data-td="${n}">${n} days</button>`).join(' ')}</span></label>
@@ -568,17 +583,33 @@ function companyModal(c) {
         <div class="row" style="align-items:flex-end;gap:6px">${c.lead ? `<button class="btn primary" id="lconf">${c.lead.confirmedAt ? 'Update offer' : 'Confirm match'}</button><button class="btn danger" id="lun">Unlink</button>` : '<button class="btn primary" id="llink">Link lead</button>'}</div></div>
       ${c.lead && !c.lead.confirmedAt ? `<div class="faint" style="margin-top:4px">Suggested from the website: ${esc(offerName(c.lead.suggestedOffer))}. Confirming also fills the contact name, phone and email.</div>` : ''}
     </div>
+    <div style="border:1px solid var(--line);border-radius:12px;padding:12px"><b>Outlets &amp; billing</b>
+      <div class="faint" style="margin:4px 0 8px">${c.bill.billable} paying outlet${c.bill.billable === 1 ? '' : 's'} × ${K(c.bill.perOutlet)} = <b>${K(c.bill.monthlyTotal)}</b> a month${c.bill.setupPerOutlet ? ` · setup ${c.bill.billable} × ${K(c.bill.setupPerOutlet)} = ${K(c.bill.setupTotal)}` : ''}${c.bill.free ? ` · ${c.bill.free} free` : ''}. Tick <b>Free</b> to stop charging an outlet (write why in the note).</div>
+      ${(c.bill.outlets || []).map((o) => `<div data-orow="${esc(o.id)}" style="border-top:1px solid var(--line);padding:6px 0">
+        <div class="row" style="gap:8px;flex-wrap:wrap"><b class="grow">${esc(o.name || 'Outlet')}${o.isHq ? ' · HQ' : ''}</b><span class="pill ${o.free ? '' : STATE[o.state]?.[1] || ''}">${o.free ? 'Free' : STATE[o.state]?.[0] || o.state}</span><span class="faint">since ${d(o.firstSeen)}</span></div>
+        <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:4px"><label class="row" style="gap:4px"><input type="checkbox" data-k="free" ${o.free ? 'checked' : ''}> Free</label>
+          <input class="input" style="flex:1;min-width:140px" data-k="note" placeholder="Note (e.g. free extra outlet until March)" value="${esc(o.note || '')}">
+          <label class="faint">Paid until <input class="input" type="date" data-k="paidUntil" value="${esc(o.paidUntil || '')}"></label>
+          <label class="faint">${o.ownTrial ? 'Pay by' : 'Trial until'} <input class="input" type="date" data-k="trialEnds" value="${esc(o.ownTrial ? o.trialEnds || '' : '')}" placeholder="company trial"></label>
+          <button class="btn sm" data-osave="${esc(o.id)}">Save outlet</button><button class="btn sm danger" data-oret="${esc(o.id)}" title="Closed for good — stop billing it">Retire</button></div></div>`).join('') || '<div class="faint">No outlets reported yet (they appear after the first sync or licence check).</div>'}
+    </div>
     <div><b>Computers</b>${c.devs.map((x) => `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:5px 0"><span>${esc(x.outlet || 'Computer')}</span><span class="faint">v${esc(x.version || '?')} · first ${d(x.firstSeen)} · last online ${ago(x.lastSeen)}</span></div>`).join('') || '<div class="faint">None yet</div>'}</div>
     <div><b>Payments</b>${pays.map((p) => `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:5px 0"><span>${d(p.createdAt)} · ${K(p.amount)} · ${esc(p.method)} ${esc(p.reference || '')}</span><span class="pill ${p.status === 'confirmed' ? 'ok' : 'warn'}">${esc(p.status)}</span></div>`).join('') || '<div class="faint">None yet</div>'}</div>
     <div class="row"><span class="grow"></span><button class="btn" id="x">Close</button><button class="btn primary" id="sv">Save</button></div>`, (el, close) => {
     el.querySelector('#x').onclick = close;
+    el.querySelectorAll('[data-osave]').forEach((b) => (b.onclick = async () => { const row = el.querySelector(`[data-orow="${CSS.escape(b.dataset.osave)}"]`); const g = (k) => row.querySelector(`[data-k="${k}"]`);
+      await rpc('ccs_owner_outlet_update', { p_company: c.id, p_outlet: b.dataset.osave, p_fields: { free: g('free').checked, note: g('note').value, paidUntil: g('paidUntil').value, trialEnds: g('trialEnds').value } }); close(); boot(); }));
+    el.querySelectorAll('[data-oret]').forEach((b) => (b.onclick = async () => { if (!confirm('Retire this outlet? It stops being billed and its computers lock. Use this only if the outlet has closed.')) return;
+      await rpc('ccs_owner_outlet_update', { p_company: c.id, p_outlet: b.dataset.oret, p_fields: { retired: true } }); close(); boot(); }));
     const lc = el.querySelector('#lconf'), lu = el.querySelector('#lun'), ll = el.querySelector('#llink');
     if (lc) lc.onclick = async () => { await rpc('ccs_owner_link_lead', { p_company: c.id, p_lead: c.lead.id, p_offer: el.querySelector('#loff').value }); close(); boot(); };
     if (lu) lu.onclick = async () => { if (!confirm('Unlink this website lead from the company?')) return; await rpc('ccs_owner_unlink_lead', { p_company: c.id }); close(); boot(); };
     if (ll) ll.onclick = async () => { const id = Number(el.querySelector('#lpick').value); if (!id) return alert('Choose a lead first.'); await rpc('ccs_owner_link_lead', { p_company: c.id, p_lead: id, p_offer: el.querySelector('#loff').value }); close(); boot(); };
     el.querySelector('#sv').onclick = async () => {
       const v = (id) => el.querySelector('#' + id).value;
-      await rpc('ccs_owner_update', { p_company: c.id, p_fields: { trialEnds: v('te') || null, paidUntil: v('pu'), monthlyFee: Number(v('fee')), billingMonths: Number(v('bm')) || 1, plan: v('pl'), manualLock: v('ml') === 'true', contactName: v('cn'), contactPhone: v('cp'), notes: v('no') } });
+      const f = { trialEnds: v('te') || null, monthlyFee: Number(v('fee')), billingMonths: Number(v('bm')) || 1, plan: v('pl'), manualLock: v('ml') === 'true', contactName: v('cn'), contactPhone: v('cp'), notes: v('no') };
+      if (v('pu') !== (s.paid_until || '')) { if (!confirm('Set the paid-until date of ALL outlets to ' + (v('pu') || 'empty') + '?')) return; f.paidUntil = v('pu'); }
+      await rpc('ccs_owner_update', { p_company: c.id, p_fields: f });
       close(); boot();
     };
   });

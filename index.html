@@ -630,7 +630,7 @@
     <div class="tl when-seen" id="timeline">
       <div><span>1</span><b>Day 1</b><small>Free install, or our team starts your setup</small></div>
       <div><span>7</span><b>Day 7</b><small>Shop live, stock loaded, staff trained</small></div>
-      <div><span>21</span><b>Day <i class="tdays" style="font-style:normal">21</i></b><small>Pay <span class="kmo">K500</span>/month only if you love it</small></div>
+      <div><span>21</span><b>Day <i class="tdays" style="font-style:normal">21</i></b><small>Pay <span class="kmo">K500</span>/month per outlet only if you love it</small></div>
     </div>
     <div class="cards2">
       <div class="pk hot">
@@ -645,7 +645,7 @@
       </div>
       <div class="pk">
         <h3>Try it yourself, free</h3>
-        <div class="price"><span class="tdays">21</span> days free <small>then <span class="kmo">K500</span>/month</small></div>
+        <div class="price"><span class="tdays">21</span> days free <small>then <span class="kmo">K500</span>/month per outlet</small></div>
         <ul><li>Install it yourself in a few minutes</li><li>Cancel any time — your data stays yours</li></ul>
         <label class="mig"><input type="checkbox" class="js-mig"><span><b>Add stock migration — <span class="kmig">K500</span> once</b><p>Send us your stock list and we load it for you, online. We never need to visit.</p></span></label>
         <div class="os">
@@ -911,11 +911,11 @@
     const f = CCS.freeOffer(d);
     if (f) { all('.tdays').forEach((x) => (x.textContent = f.trialDays || d.trialDays || 21)); all('.kmo').forEach((x) => (x.textContent = K(f.monthly))); if (f.migration != null) all('.kmig').forEach((x) => (x.textContent = K(f.migration))); }
     promo = CCS.currentPromo(d); if (!promo) return;
-    all('.js-price').forEach((x) => { x.innerHTML = `${K(promo.setup)} <small>per shop, once</small>`; x.hidden = false; });
-    all('.js-plans').forEach((x) => { x.innerHTML = [promo.firstMonthFree ? '<span>Month 1 free</span>' : '', `<span>then ${K(promo.monthly)}/month</span>`, promo.m3 != null ? `<span>${K(promo.m3)} for 3 months</span>` : '', promo.m6 != null ? `<span>${K(promo.m6)} for 6 months</span>` : ''].join(''); });
-    all('.js-spots').forEach((x) => (x.textContent = `${promo.name} · 5 spots a month`));
+    all('.js-price').forEach((x) => { x.innerHTML = `${K(promo.setup)} <small>per outlet, once</small>`; x.hidden = false; });
+    all('.js-plans').forEach((x) => { x.innerHTML = CCS.promoPlans(promo, false); });
+    all('.js-spots').forEach((x) => (x.textContent = `${promo.name} · ${CCS.spotsText(promo)}`));
   });
-  const payMsg = () => { const url = planUrl(); const pk = promo ? `the ${promo.name} package (${K(promo.setup)} setup${promo.firstMonthFree ? ', first month free' : ''}, then ${K(promo.monthly)}/month)` : "this month's done-for-you package";
+  const payMsg = () => { const url = planUrl(); const pk = promo ? `the ${promo.name} package (${K(promo.setup)} setup per outlet${promo.firstMonthFree ? ', first month free' : ''}, then ${K(promo.monthly)}/month per outlet)` : "this month's done-for-you package";
     return `Hi Mwaba, ${who()}${url ? `I've seen my 30-day plan: ${url}\n\n` : ''}I'm ready to commit and start with ${pk}. Where do I send the money?${codeLine()}`; };
   const migMsg = () => `Hi Mwaba, ${who()}I'm installing CCS POS myself and I'd like you to move my stock in (${document.querySelector('.kmig').textContent}). Where do I send the money?${codeLine()}`;
   const codeLine = () => { const c = (CCS.knownLead() || {}).code; return c ? `\n\nMy setup code: ${c}` : ''; };

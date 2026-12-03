@@ -1,0 +1,30 @@
+{
+  "name": "CCS POS",
+  "short_name": "CCS POS",
+  "description": "Sell, track stock and see your profit — by Cyber City Suppliers.",
+  "start_url": "/app",
+  "scope": "/app",
+  "id": "/app",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07224A",
+  "theme_color": "#07224A",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

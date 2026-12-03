@@ -210,7 +210,7 @@ details.q p{color:var(--ink-2);margin-top:10px}
         <div class="guarantee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b style="color:#fff">Live in 7 days, guaranteed.</b><br>Your outlet live with your stock loaded within 7 days, or your first 2 months are free.</div></div>
       </div>
       <div class="side">
-        <div class="card reveal d1"><span class="pill navy">Do it yourself</span><h3>Free self-install</h3><div class="big" id="freePrice">K0</div><p>Download, install and use CCS POS free for <b id="freeDays">21</b> days. Then <b id="freeMonthly">K500</b> a month.</p><div class="btns" style="margin-top:16px"><a class="btn btn-primary" href="/downloads">Download free</a></div></div>
+        <div class="card reveal d1"><span class="pill navy">Do it yourself</span><h3>Free self-install</h3><div class="big" id="freePrice">K0</div><p>Download, install and use CCS POS free for <b id="freeDays">21</b> days. Then <b id="freeMonthly">K500</b> a month per outlet.</p><div class="btns" style="margin-top:16px"><a class="btn btn-primary" href="/downloads">Download free</a></div></div>
         <div class="card reveal d2"><span class="pill">Add-on</span><h3>We load your data</h3><div class="big">K500</div><p>Send us your stock in our Excel template and we import it for you, remotely, anywhere.</p><div class="btns" style="margin-top:16px"><a class="btn btn-ghost" id="migBtn" href="#">Ask on WhatsApp</a></div></div>
       </div>
     </div>
@@ -280,8 +280,10 @@ details.q p{color:var(--ink-2);margin-top:10px}
     if (p) {
       document.getElementById('promoTag').lastChild.textContent = ' ' + p.name + ' · ends ' + new Date(p.until + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
       document.getElementById('promoSetup').textContent = CCS.K(p.setup); document.getElementById('promoPrice').hidden = false; document.getElementById('promoAsk').hidden = true;
-      const plans = [p.firstMonthFree ? '<span><b>Month 1 free</b></span>' : '', `<span>then <b>${CCS.K(p.monthly)}</b>/month</span>`, p.m3 != null ? `<span><b>${CCS.K(p.m3)}</b> for 3 months</span>` : '', p.m6 != null ? `<span><b>${CCS.K(p.m6)}</b> for 6 months</span>` : ''];
-      document.getElementById('promoPlans').innerHTML = plans.join('');
+      document.getElementById('promoPlans').innerHTML = CCS.promoPlans(p);
+      const left = p.spotsLeft != null ? Number(p.spotsLeft) : null; const tot = Number(p.spots) || 5;
+      document.querySelectorAll('#scarce i').forEach((i, k) => i.classList.toggle('on', left == null ? true : k < left));
+      document.getElementById('scarce').previousSibling.textContent = CCS.spotsText(p) + '. After that, the price goes up for good.';
       document.getElementById('promoBtn').href = '/offer';
     }
   });

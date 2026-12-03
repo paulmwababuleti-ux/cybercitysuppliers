@@ -58,7 +58,7 @@ body{background:var(--navy)}
     <div class="plans" id="plans"></div>
     <p class="muted" id="ask">Ask us for this month's founding price.</p>
     <div class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>Live in 7 days, guaranteed.</b> Your outlet live with your stock loaded within 7 days, or your first 2 months are free.</div></div>
-    <p style="margin-top:16px;font-weight:600;color:var(--navy)">Only 5 new clients a month. When they're taken, the price goes up for good.</p>
+    <p id="spots" style="margin-top:16px;font-weight:600;color:var(--navy)">Only 5 new clients a month. When they're taken, the price goes up for good.</p>
 
     <form id="claim" novalidate style="display:grid;gap:12px;margin-top:22px;border-top:1px solid var(--line);padding-top:22px">
       <h3>Claim your place</h3>
@@ -84,7 +84,8 @@ body{background:var(--navy)}
     promo = CCS.currentPromo(d); if (!promo) return;
     $('tag').lastChild.textContent = ' ' + promo.name;
     $('setup').textContent = CCS.K(promo.setup); $('pricebox').hidden = false; $('ask').hidden = true;
-    $('plans').innerHTML = [promo.firstMonthFree ? '<span><b>Month 1 free</b></span>' : '', `<span>then <b>${CCS.K(promo.monthly)}</b>/month</span>`, promo.m3 != null ? `<span><b>${CCS.K(promo.m3)}</b> for 3 months</span>` : '', promo.m6 != null ? `<span><b>${CCS.K(promo.m6)}</b> for 6 months</span>` : ''].join('');
+    $('plans').innerHTML = CCS.promoPlans(promo);
+    $('spots').textContent = `${CCS.spotsText(promo)}. When they're taken, the price goes up for good.`;
     const end = new Date(promo.until + 'T23:59:59+02:00').getTime();
     const tick = () => { const s = Math.max(0, Math.floor((end - Date.now()) / 1000)); $('cd').textContent = Math.floor(s / 86400); $('ch').textContent = Math.floor((s % 86400) / 3600); $('cm').textContent = Math.floor((s % 3600) / 60); };
     $('count').hidden = false; tick(); setInterval(tick, 30000);

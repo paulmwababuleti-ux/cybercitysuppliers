@@ -56,7 +56,14 @@
     const t = data.today || new Date().toISOString().slice(0, 10);
     return (data.offers || []).find((o) => o.from && o.until && o.from <= t && t <= o.until && Number(o.setup) > 0) || null;
   };
-  CCS.freeOffer = (data) => (data?.offers || []).find((o) => o.id === (data.defaultOffer || 'free')) || null;
+  // The do-it-yourself plan is always the 'free' offer (the default for new sign-ups may be a promotion).
+  CCS.freeOffer = (data) => (data?.offers || []).find((o) => o.id === 'free') || (data?.offers || []).find((o) => o.id === data.defaultOffer) || null;
+  // All prices are PER OUTLET (a company pays price × its outlets).
+  CCS.promoPlans = (p, b = true) => { const B = (x) => (b ? `<b>${x}</b>` : x);
+    return [p.firstMonthFree ? `<span>${B('Month 1 free')}</span>` : '', `<span>then ${B(CCS.K(p.monthly))}/month per outlet</span>`,
+      p.m3 != null ? `<span>${B(CCS.K(p.m3))} per outlet for 3 months</span>` : '', p.m6 != null ? `<span>${B(CCS.K(p.m6))} per outlet for 6 months</span>` : ''].join(''); };
+  CCS.spotsText = (p) => { const n = Number(p?.spots) || 5; const left = p && p.spotsLeft != null ? Number(p.spotsLeft) : null;
+    return left == null ? `Only ${n} new clients a month` : left > 0 ? `${left} of ${n} spots left this month` : `All ${n} spots taken this month`; };
 
   // Header + footer
   const here = location.pathname.replace(/\/index\.html$/, '/').replace(/\/$/, '') || '/';
