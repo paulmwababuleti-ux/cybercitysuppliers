@@ -1,2 +1,6 @@
 User-agent: *
 Disallow: /owner
+Disallow: /plan
+Disallow: /app
+
+Sitemap: https://cybercitysuppliers.vercel.app/sitemap.xml
