@@ -14,9 +14,16 @@
   CCS.WA_ICON = WA_ICON;
 
   async function rpc(fn, args) {
-    const r = await fetch(`${CCS.cloud.url}/rest/v1/rpc/${fn}`, {
-      method: 'POST', headers: { apikey: CCS.cloud.key, Authorization: `Bearer ${CCS.cloud.key}`, 'Content-Type': 'application/json' }, body: JSON.stringify(args || {}),
-    });
+    // never hang on a slow connection: give up after 20 seconds with a clear message
+    const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const tm = ctl ? setTimeout(() => ctl.abort(), 20000) : null;
+    let r;
+    try {
+      r = await fetch(`${CCS.cloud.url}/rest/v1/rpc/${fn}`, {
+        method: 'POST', headers: { apikey: CCS.cloud.key, Authorization: `Bearer ${CCS.cloud.key}`, 'Content-Type': 'application/json' }, body: JSON.stringify(args || {}), signal: ctl?.signal,
+      });
+    } catch (e) { throw new Error('The internet is slow or off. Please check it and tap again.'); }
+    finally { if (tm) clearTimeout(tm); }
     const t = await r.text(); let d = null; try { d = t ? JSON.parse(t) : null; } catch { d = t; }
     if (!r.ok) throw new Error(String(d?.message || d || r.status).replace(/^CCS_[A-Z]+:\s*/, ''));
     return d;
@@ -24,10 +31,30 @@
   CCS.rpc = rpc;
 
   // Save a lead, then ask the cloud to email Mwaba (never blocks the visitor).
+  // Never keeps the visitor waiting: after 6 seconds (or with no internet) the details are kept
+  // on this device and sent in the background, now or on the next visit. Only a real "please fix
+  // this" answer from the cloud (e.g. a wrong number) is shown as an error.
+  const QKEY = 'ccs-lead-queue';
+  const qGet = () => { try { return JSON.parse(localStorage.getItem(QKEY) || '[]'); } catch { return []; } };
+  const qSet = (q) => { try { q.length ? localStorage.setItem(QKEY, JSON.stringify(q)) : localStorage.removeItem(QKEY); } catch { /* ignore */ } };
+  const notify = () => { try { fetch(`${CCS.cloud.url}/functions/v1/ccs-lead-notify`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); } catch { /* ignore */ } };
+  const remember = (lead, res) => { try { localStorage.setItem('ccs-lead', JSON.stringify({ name: lead.name, business: lead.business, whatsapp: lead.whatsapp, phone: lead.phone, email: lead.email, businessType: lead.businessType, outlets: lead.outlets, town: lead.town, years: lead.years, id: res?.id, token: res?.token, code: res?.code, at: Date.now() })); } catch { /* ignore */ } };
+  const isNetwork = (e) => /internet is slow|Failed to fetch|NetworkError|Load failed|abort/i.test(String(e?.message || e));
+  const send = (item) => rpc('ccs_lead_submit', { p: item.p }).then((res) => { qSet(qGet().filter((x) => x.k !== item.k)); notify(); return res; });
+  async function flushQueue() { for (const item of qGet()) { try { const res = await send(item); const k = CCS.knownLead(); if (k && !k.id && k.whatsapp === item.p.whatsapp) remember(item.p, res); } catch (e) { if (!isNetwork(e)) qSet(qGet().filter((x) => x.k !== item.k)); break; } } }
+  setTimeout(() => { if (qGet().length) flushQueue(); }, 1500);
+  window.addEventListener('online', () => { if (qGet().length) flushQueue(); });
   CCS.saveLead = async (lead) => {
-    const res = await rpc('ccs_lead_submit', { p: { page: location.pathname, ...lead } });
-    try { fetch(`${CCS.cloud.url}/functions/v1/ccs-lead-notify`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); } catch { /* ignore */ }
-    try { localStorage.setItem('ccs-lead', JSON.stringify({ name: lead.name, business: lead.business, whatsapp: lead.whatsapp, phone: lead.phone, email: lead.email, businessType: lead.businessType, outlets: lead.outlets, town: lead.town, years: lead.years, id: res?.id, token: res?.token, code: res?.code, at: Date.now() })); } catch { /* ignore */ }
+    const item = { k: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), p: { page: location.pathname, ...lead } };
+    qSet([...qGet(), item]);   // kept until the cloud confirms it
+    remember(lead, null);
+    const sent = send(item);
+    const slow = new Promise((resolve) => setTimeout(() => resolve({ queued: true }), 6000));
+    let res;
+    try { res = await Promise.race([sent, slow]); }
+    catch (e) { if (isNetwork(e)) return { queued: true }; qSet(qGet().filter((x) => x.k !== item.k)); throw e; }
+    if (res?.queued) { sent.then((r) => remember(lead, r)).catch(() => {}); return res; }
+    remember(lead, res);
     return res;
   };
   // Add more answers to a lead saved earlier (same visitor). Falls back to a new lead if the link is lost.

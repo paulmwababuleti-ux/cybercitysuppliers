@@ -33,6 +33,11 @@
   <h1 style="font-size:clamp(32px,5vw,52px);margin-top:12px">Try CCS POS free for <span id="days">21</span> days.</h1>
   <p class="lead" style="margin-top:16px">Install it yourself in a few minutes. After the trial it's <b id="monthly">K500</b> a month per outlet, and your data is never deleted. Prefer us to set it up? <a href="/ccs-pos#offer">See this month's done-for-you offer</a>.</p>
 
+  <a class="card" id="phoneapp" hidden href="/app" style="display:none;flex-direction:column;gap:12px;margin:18px 0;border:2px solid var(--green);text-decoration:none;color:inherit">
+    <span style="display:flex;gap:12px;align-items:center"><img src="/app/icon-192.png" alt="" width="48" height="48" style="border-radius:12px;flex:none"><b style="font-size:19px;line-height:1.25;color:var(--navy)">On a phone or tablet? Use CCS POS right here.</b></span>
+    <span class="muted" style="font-size:15px">No download. It opens in your browser, keeps working without internet, and you can add it to your home screen. Same free trial.</span>
+    <span class="btn btn-green" style="align-self:stretch;text-align:center">Open CCS POS on this phone</span></a>
+
   <form class="gate card" id="gate" novalidate>
     <h2 style="font-size:22px">Tell us who you are, then download</h2>
     <p class="muted" style="font-size:15px">So we can help if you get stuck. Takes 20 seconds.</p>
@@ -48,6 +53,11 @@
   </form>
 
   <div id="files" hidden>
+    <div class="card" id="youre-in" hidden style="border:2px solid var(--green);margin-bottom:22px">
+      <h2 style="font-size:24px">You're in<span id="yin"></span>! 🎉</h2>
+      <p class="muted" style="margin-top:6px">You're one step closer to running your business on CCS POS. We've got your details and we'll be in touch on WhatsApp if you need help.</p>
+      <p style="margin-top:10px"><b>On a computer?</b> Download below. <b>On a phone or tablet?</b> <a href="/app">Open CCS POS on this phone →</a></p>
+    </div>
     <div class="os">
       <div class="card" data-os="win"><svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7-1v7H3zM11 4.3l10-1.3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg><h3>Windows</h3><p class="muted" style="font-size:15px">Windows 10 or 11. Works on budget laptops.</p><a class="btn btn-primary" data-asset="win" href="#">Download for Windows</a><span class="size" data-size="win">CCS-POS-Setup.exe · about 88 MB</span></div>
       <div class="card" data-os="mac-intel"><svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 00-3.8-2c-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9a5 5 0 00-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.5s1.8-.8 3.3-.8 2 .8 3.4.8 2.2-1.3 3-2.5a10.4 10.4 0 001.4-2.8 4.4 4.4 0 01-2.5-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 .1-2.2.7-2.9 1.5a4.3 4.3 0 00-1.1 3.1c1.1.1 2.2-.5 3-1.4z"/></svg><h3>Mac · Intel</h3><p class="muted" style="font-size:15px">Older Macs (most before 2021). macOS 10.15 or newer.</p><a class="btn btn-primary" data-asset="x64" href="#">Download for Intel Mac</a><span class="size" data-size="x64">about 112 MB</span></div>
@@ -70,6 +80,8 @@
   const $ = (id) => document.getElementById(id);
   const ua = navigator.userAgent; const isMac = /Mac/i.test(navigator.platform || ua) && !/iPhone|iPad/.test(ua); const isWin = /Win/i.test(navigator.platform || ua);
   const rec = isWin ? 'win' : isMac ? 'mac-intel' : null;
+  const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (isMobile) { const pa = $('phoneapp'); pa.hidden = false; pa.style.display = 'flex'; }
   if (rec) document.querySelector(`[data-os="${rec}"]`).classList.add('rec');
   $('waInst').href = CCS.wa('Hi Cyber City, please send me the CCS POS installer.');
   $('waMig').href = CCS.wa('Hi Cyber City, I would like you to load my stock into CCS POS (K500). Please send the Excel template.');
@@ -88,14 +100,14 @@
     }
     $('missing').hidden = !missing;
   }
-  function open() { $('gate').hidden = true; $('files').hidden = false; links(); }
+  function open(fresh) { $('gate').hidden = true; $('files').hidden = false; if (fresh) { const k = CCS.knownLead(); $('yin').textContent = k?.name ? ', ' + k.name.split(' ')[0] : ''; $('youre-in').hidden = false; $('youre-in').scrollIntoView({ behavior: 'smooth', block: 'start' }); } links(); }
   const k = CCS.knownLead(); if (k && (k.whatsapp || k.email)) open();
   $('gate').addEventListener('submit', async (e) => {
     e.preventDefault(); const v = (id) => $(id).value.trim(); const err = $('gerr');
     if (!v('gn')) { err.textContent = 'Please type your name.'; $('gn').focus(); return; }
     if (!v('gw') && !v('ge')) { err.textContent = 'Please give a WhatsApp number or an email.'; $('gw').focus(); return; }
     const btn = e.target.querySelector('button'); btn.disabled = true; btn.textContent = 'One moment…'; err.textContent = '';
-    try { await CCS.saveLead({ source: 'download', name: v('gn'), business: v('gb'), businessType: $('gty').value, outlets: v('go'), town: v('gt'), whatsapp: v('gw'), email: v('ge'), answers: { Wants: 'Free self-install download', Device: isWin ? 'Windows' : isMac ? 'Mac' : 'Phone/other' } }); open(); }
+    try { await CCS.saveLead({ source: 'download', name: v('gn'), business: v('gb'), businessType: $('gty').value, outlets: v('go'), town: v('gt'), whatsapp: v('gw'), email: v('ge'), answers: { Wants: 'Free self-install download', Device: isWin ? 'Windows' : isMac ? 'Mac' : 'Phone/other' } }); open(true); }
     catch (ex) { err.textContent = ex.message || 'Could not continue. Check your internet and try again.'; btn.disabled = false; btn.textContent = 'Show my download'; }
   });
 })();
