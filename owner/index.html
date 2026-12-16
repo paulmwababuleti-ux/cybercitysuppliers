@@ -593,6 +593,11 @@ function companyModal(c) {
           <label class="faint">${o.ownTrial ? 'Pay by' : 'Trial until'} <input class="input" type="date" data-k="trialEnds" value="${esc(o.ownTrial ? o.trialEnds || '' : '')}" placeholder="company trial"></label>
           <button class="btn sm" data-osave="${esc(o.id)}">Save outlet</button><button class="btn sm danger" data-oret="${esc(o.id)}" title="Closed for good — stop billing it">Retire</button></div></div>`).join('') || '<div class="faint">No outlets reported yet (they appear after the first sync or licence check).</div>'}
     </div>
+    <div style="border:1px solid var(--line);border-radius:12px;padding:12px"><b>Clear test sales (setup &amp; training)</b>
+      ${s.test_reset_until && new Date(s.test_reset_until) > new Date() ? `<div style="margin:6px 0"><span class="pill warn">Switched on until ${esc(new Date(s.test_reset_until).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}</span></div>` : '<div class="faint" style="margin:6px 0">Off. Switch it on only while the shop is practising — their owner can then clear the test sales ONCE (owner PIN + typing CLEAR). It switches itself off after one use. Stock, prices and staff are kept.</div>'}
+      <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn" data-tr="2">Allow for 2 hours</button><button class="btn" data-tr="24">Allow for 24 hours</button><button class="btn danger" data-tr="0">Switch off</button></div>
+      ${(s.test_reset_log || []).slice(-4).reverse().map((x) => `<div class="faint" style="margin-top:4px">${d(x.at)} · ${esc(x.event)}${x.sales != null ? ` · ${x.sales} sales (K${esc(x.salesTotal)}) by ${esc(x.by || '')}` : ''}${x.hours ? ` · ${x.hours} h` : ''}</div>`).join('')}
+    </div>
     <div><b>Computers</b>${c.devs.map((x) => `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:5px 0"><span>${esc(x.outlet || 'Computer')}</span><span class="faint">v${esc(x.version || '?')} · first ${d(x.firstSeen)} · last online ${ago(x.lastSeen)}</span></div>`).join('') || '<div class="faint">None yet</div>'}</div>
     <div><b>Payments</b>${pays.map((p) => `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:5px 0"><span>${d(p.createdAt)} · ${K(p.amount)} · ${esc(p.method)} ${esc(p.reference || '')}</span><span class="pill ${p.status === 'confirmed' ? 'ok' : 'warn'}">${esc(p.status)}</span></div>`).join('') || '<div class="faint">None yet</div>'}</div>
     <div class="row"><span class="grow"></span><button class="btn" id="x">Close</button><button class="btn primary" id="sv">Save</button></div>`, (el, close) => {
@@ -601,6 +606,9 @@ function companyModal(c) {
       await rpc('ccs_owner_outlet_update', { p_company: c.id, p_outlet: b.dataset.osave, p_fields: { free: g('free').checked, note: g('note').value, paidUntil: g('paidUntil').value, trialEnds: g('trialEnds').value } }); close(); boot(); }));
     el.querySelectorAll('[data-oret]').forEach((b) => (b.onclick = async () => { if (!confirm('Retire this outlet? It stops being billed and its computers lock. Use this only if the outlet has closed.')) return;
       await rpc('ccs_owner_outlet_update', { p_company: c.id, p_outlet: b.dataset.oret, p_fields: { retired: true } }); close(); boot(); }));
+    el.querySelectorAll('[data-tr]').forEach((b) => (b.onclick = async () => { const hrs = Number(b.dataset.tr);
+      if (hrs && !confirm(`Let ${c.name} clear their test sales (once) in the next ${hrs} hours?`)) return;
+      await rpc('ccs_owner_test_reset', { p_company: c.id, p_hours: hrs }); close(); boot(); }));
     const lc = el.querySelector('#lconf'), lu = el.querySelector('#lun'), ll = el.querySelector('#llink');
     if (lc) lc.onclick = async () => { await rpc('ccs_owner_link_lead', { p_company: c.id, p_lead: c.lead.id, p_offer: el.querySelector('#loff').value }); close(); boot(); };
     if (lu) lu.onclick = async () => { if (!confirm('Unlink this website lead from the company?')) return; await rpc('ccs_owner_unlink_lead', { p_company: c.id }); close(); boot(); };
