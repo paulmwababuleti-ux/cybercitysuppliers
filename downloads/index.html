@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 <style>
 .dl{max-width:920px;margin:0 auto;padding:clamp(36px,6vw,72px) 20px 40px}
-.gate{max-width:620px;display:grid;gap:14px;margin-top:28px}
+.gate{max-width:620px;display:grid;gap:14px;margin-top:28px}.gate[hidden]{display:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:560px){.two{grid-template-columns:1fr}}
 .os{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
 @media (max-width:760px){.os{grid-template-columns:1fr}}
@@ -46,7 +46,11 @@
     <span class="btn btn-green" style="align-self:stretch;text-align:center">Open CCS POS on this phone</span></a>
 
   <form class="gate card" id="gate" novalidate>
-    <h2 style="font-size:22px">Tell us who you are, then download</h2>
+    <div class="returning" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--bg-2);border:1.5px solid var(--green);border-radius:14px;padding:12px 14px;margin-bottom:18px">
+      <span style="font-size:15px"><b>Already use CCS POS?</b> Updating, or installing on another computer? Skip the form.</span>
+      <button type="button" class="btn btn-green" id="skipgate">Download now</button>
+    </div>
+    <h2 style="font-size:22px">New here? Tell us who you are, then download</h2>
     <p class="muted" style="font-size:15px">So we can help if you get stuck. Takes 20 seconds.</p>
     <div class="two"><div class="field"><label for="gn">Your name</label><input class="input" id="gn" autocomplete="name"></div>
       <div class="field"><label for="gb">Business name</label><input class="input" id="gb" autocomplete="organization"></div></div>
@@ -109,7 +113,9 @@
     $('missing').hidden = !missing;
   }
   function open(fresh) { $('gate').hidden = true; $('files').hidden = false; if (isMobile) { const pa = $('phoneapp'); $('youre-in').after(pa); pa.hidden = false; pa.style.display = 'flex'; } if (fresh) { const k = CCS.knownLead(); $('yin').textContent = k?.name ? ', ' + k.name.split(' ')[0] : ''; $('youre-in').hidden = false; if (k?.code) { $('yincodev').textContent = k.code; $('yincode').hidden = false; } $('youre-in').scrollIntoView({ behavior: 'smooth', block: 'start' }); } links(); }
-  const k = CCS.knownLead(); if (k && (k.whatsapp || k.email)) open();
+  const k = CCS.knownLead(); let back = false; try { back = localStorage.getItem('ccs-returning') === '1'; } catch { /* ignore */ }
+  if ((k && (k.whatsapp || k.email)) || back) open();
+  $('skipgate').addEventListener('click', () => { try { localStorage.setItem('ccs-returning', '1'); } catch { /* ignore */ } open(); $('files').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   $('gate').addEventListener('submit', async (e) => {
     e.preventDefault(); const v = (id) => $(id).value.trim(); const err = $('gerr');
     if (!v('gn')) { err.textContent = 'Please type your name.'; $('gn').focus(); return; }
