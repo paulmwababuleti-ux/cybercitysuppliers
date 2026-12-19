@@ -1,4 +1,4 @@
-const C = 'ccs-app-0.62.5-mxtzle4z';
+const C = 'ccs-app-0.62.6-mxufzg1w';
 const PAGE = '/app';
 const SHELL = [PAGE, '/app/sql-wasm.wasm', '/app/manifest.webmanifest', '/app/icon-192.png', '/app/apple-touch-icon.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(C).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
